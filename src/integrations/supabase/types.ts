@@ -22,12 +22,14 @@ export type Database = {
           email: string
           event_id: string | null
           id: string
+          inbox_status: string
           message: string | null
           parent_name: string
           participants: number | null
           phone: string
           preferred_date: string | null
           program_slug: string | null
+          read_at: string | null
           status: string
           updated_at: string
         }
@@ -38,12 +40,14 @@ export type Database = {
           email: string
           event_id?: string | null
           id?: string
+          inbox_status?: string
           message?: string | null
           parent_name: string
           participants?: number | null
           phone: string
           preferred_date?: string | null
           program_slug?: string | null
+          read_at?: string | null
           status?: string
           updated_at?: string
         }
@@ -54,12 +58,14 @@ export type Database = {
           email?: string
           event_id?: string | null
           id?: string
+          inbox_status?: string
           message?: string | null
           parent_name?: string
           participants?: number | null
           phone?: string
           preferred_date?: string | null
           program_slug?: string | null
+          read_at?: string | null
           status?: string
           updated_at?: string
         }
@@ -81,6 +87,7 @@ export type Database = {
           message: string
           name: string
           phone: string | null
+          read_at: string | null
           status: string
           subject: string | null
           updated_at: string
@@ -92,6 +99,7 @@ export type Database = {
           message: string
           name: string
           phone?: string | null
+          read_at?: string | null
           status?: string
           subject?: string | null
           updated_at?: string
@@ -103,6 +111,7 @@ export type Database = {
           message?: string
           name?: string
           phone?: string | null
+          read_at?: string | null
           status?: string
           subject?: string | null
           updated_at?: string
@@ -242,18 +251,24 @@ export type Database = {
         Row: {
           email: string
           id: string
+          read_at: string | null
+          status: string
           subscribed_at: string
           unsubscribed_at: string | null
         }
         Insert: {
           email: string
           id?: string
+          read_at?: string | null
+          status?: string
           subscribed_at?: string
           unsubscribed_at?: string | null
         }
         Update: {
           email?: string
           id?: string
+          read_at?: string | null
+          status?: string
           subscribed_at?: string
           unsubscribed_at?: string | null
         }
@@ -396,7 +411,19 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      admin_inbox: {
+        Row: {
+          created_at: string | null
+          sender_email: string | null
+          sender_name: string | null
+          sender_phone: string | null
+          source_id: string | null
+          status: string | null
+          summary: string | null
+          type: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {

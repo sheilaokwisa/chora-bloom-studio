@@ -16,10 +16,11 @@ import {
   upsertGalleryImage,
   deleteGalleryImage,
   checkIsAdmin,
+  inboxNewCount,
   claimFirstAdmin,
 } from "@/lib/admin.functions";
 
-export const Route = createFileRoute("/_authenticated/admin")({
+export const Route = createFileRoute("/_authenticated/admin/")({
   head: () => ({
     meta: [
       { title: "Admin — ChoraNami" },
@@ -88,6 +89,7 @@ function AdminPage() {
           </button>
         </div>
         <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 pb-3 sm:px-6">
+          <InboxNavLink />
           {([
             ["overview", "Overview", Inbox],
             ["bookings", "Bookings", Calendar],
@@ -120,11 +122,26 @@ function AdminPage() {
   );
 }
 
+export function InboxNavLink() {
+  const fn = useServerFn(inboxNewCount);
+  const q = useQuery({ queryKey: ["inbox-new-count"], queryFn: () => fn(), refetchInterval: 60_000 });
+  const n = q.data?.count ?? 0;
+  return (
+    <Link to="/admin/inbox" className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-brand-brown/70 transition hover:bg-white/60" activeProps={{ className: "bg-gradient-button text-white" }}>
+      <Inbox className="h-4 w-4" /> Inbox
+      {n > 0 ? <span className="rounded-full bg-destructive px-2 py-0.5 text-xs font-bold text-destructive-foreground">{n}</span> : null}
+    </Link>
+  );
+}
+
 function Overview() {
   const fn = useServerFn(adminOverview);
+  const countFn = useServerFn(inboxNewCount);
   const q = useQuery({ queryKey: ["admin-overview"], queryFn: () => fn() });
+  const nq = useQuery({ queryKey: ["inbox-new-count"], queryFn: () => countFn(), refetchInterval: 60_000 });
   if (q.isLoading || !q.data) return <p>Loading…</p>;
-  const cards = [
+  const cards: { label: string; value: number; total?: number; color: string }[] = [
+    { label: "New messages", value: nq.data?.count ?? 0, color: "bg-destructive" },
     { label: "New bookings", value: q.data.bookings.newCount, total: q.data.bookings.total, color: "bg-brand-orange" },
     { label: "Unread messages", value: q.data.messages.newCount, total: q.data.messages.total, color: "bg-brand-turquoise" },
     { label: "Subscribers", value: q.data.subscribers, color: "bg-brand-purple" },

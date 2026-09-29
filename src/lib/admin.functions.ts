@@ -209,3 +209,77 @@ export const claimFirstAdmin = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     return { ok: true };
   });
+
+// ---------- Inbox ----------
+const INBOX_TABLES = {
+  booking: { table: "bookings", statusCol: "inbox_status" },
+  contact: { table: "contact_messages", statusCol: "status" },
+  newsletter: { table: "newsletter_subscribers", statusCol: "status" },
+} as const;
+const inboxType = z.enum(["booking", "contact", "newsletter"]);
+
+export const listInbox = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { data, error } = await (context.supabase as any)
+      .from("admin_inbox")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(2000);
+    if (error) throw new Error(error.message);
+    return (data ?? []) as Array<{
+      type: "booking" | "contact" | "newsletter";
+      source_id: string;
+      sender_name: string | null;
+      sender_email: string | null;
+      sender_phone: string | null;
+      summary: string | null;
+      created_at: string;
+      status: string;
+    }>;
+  });
+
+export const inboxNewCount = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { count, error } = await (context.supabase as any)
+      .from("admin_inbox")
+      .select("source_id", { count: "exact", head: true })
+      .eq("status", "new");
+    if (error) throw new Error(error.message);
+    return { count: count ?? 0 };
+  });
+
+export const getInboxItem = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ type: inboxType, id: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const t = INBOX_TABLES[data.type];
+    const sb = context.supabase as any;
+    const { data: row, error } = await sb.from(t.table).select("*").eq("id", data.id).maybeSingle();
+    if (error) throw new Error(error.message);
+    if (row && row[t.statusCol] === "new") {
+      await sb.from(t.table).update({ [t.statusCol]: "read", read_at: new Date().toISOString() }).eq("id", data.id);
+      row[t.statusCol] = "read";
+    }
+    return (row ?? null) as Record<string, unknown> | null;
+  });
+
+export const setInboxStatus = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z.object({ type: inboxType, id: z.string().uuid(), status: z.enum(["new", "read", "replied", "archived"]) }).parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const t = INBOX_TABLES[data.type];
+    const { error } = await (context.supabase as any)
+      .from(t.table)
+      .update({ [t.statusCol]: data.status })
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });

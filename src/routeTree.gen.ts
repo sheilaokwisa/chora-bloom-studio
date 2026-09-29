@@ -22,9 +22,10 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProgrammesClubRouteImport } from './routes/programmes.$club'
-import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ClubsClubIndexRouteImport } from './routes/clubs.$club.index'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as ClubsClubSectionRouteImport } from './routes/clubs.$club.$section'
+import { Route as AuthenticatedAdminInboxRouteImport } from './routes/_authenticated/admin.inbox'
 import { Route as ApiPublicGalleryImagePathRouteImport } from './routes/api/public/gallery-image.$path'
 
 const TestimonialsRoute = TestimonialsRouteImport.update({
@@ -91,20 +92,25 @@ const ProgrammesClubRoute = ProgrammesClubRouteImport.update({
   path: '/programmes/$club',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const ClubsClubIndexRoute = ClubsClubIndexRouteImport.update({
   id: '/clubs/$club/',
   path: '/clubs/$club/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ClubsClubSectionRoute = ClubsClubSectionRouteImport.update({
   id: '/clubs/$club/$section',
   path: '/clubs/$club/$section',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminInboxRoute = AuthenticatedAdminInboxRouteImport.update({
+  id: '/admin/inbox',
+  path: '/admin/inbox',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ApiPublicGalleryImagePathRoute =
   ApiPublicGalleryImagePathRouteImport.update({
@@ -125,9 +131,10 @@ export interface FileRoutesByFullPath {
   '/programs': typeof ProgramsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
-  '/admin': typeof AuthenticatedAdminRoute
   '/programmes/$club': typeof ProgrammesClubRoute
+  '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/clubs/$club/$section': typeof ClubsClubSectionRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/clubs/$club/': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
 }
@@ -143,9 +150,10 @@ export interface FileRoutesByTo {
   '/programs': typeof ProgramsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
-  '/admin': typeof AuthenticatedAdminRoute
   '/programmes/$club': typeof ProgrammesClubRoute
+  '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/clubs/$club/$section': typeof ClubsClubSectionRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/clubs/$club': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
 }
@@ -163,9 +171,10 @@ export interface FileRoutesById {
   '/programs': typeof ProgramsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
-  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/programmes/$club': typeof ProgrammesClubRoute
+  '/_authenticated/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/clubs/$club/$section': typeof ClubsClubSectionRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/clubs/$club/': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
 }
@@ -183,9 +192,10 @@ export interface FileRouteTypes {
     | '/programs'
     | '/sitemap.xml'
     | '/testimonials'
-    | '/admin'
     | '/programmes/$club'
+    | '/admin/inbox'
     | '/clubs/$club/$section'
+    | '/admin/'
     | '/clubs/$club/'
     | '/api/public/gallery-image/$path'
   fileRoutesByTo: FileRoutesByTo
@@ -201,9 +211,10 @@ export interface FileRouteTypes {
     | '/programs'
     | '/sitemap.xml'
     | '/testimonials'
-    | '/admin'
     | '/programmes/$club'
+    | '/admin/inbox'
     | '/clubs/$club/$section'
+    | '/admin'
     | '/clubs/$club'
     | '/api/public/gallery-image/$path'
   id:
@@ -220,9 +231,10 @@ export interface FileRouteTypes {
     | '/programs'
     | '/sitemap.xml'
     | '/testimonials'
-    | '/_authenticated/admin'
     | '/programmes/$club'
+    | '/_authenticated/admin/inbox'
     | '/clubs/$club/$section'
+    | '/_authenticated/admin/'
     | '/clubs/$club/'
     | '/api/public/gallery-image/$path'
   fileRoutesById: FileRoutesById
@@ -339,13 +351,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgrammesClubRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/admin': {
-      id: '/_authenticated/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthenticatedAdminRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/clubs/$club/': {
       id: '/clubs/$club/'
       path: '/clubs/$club'
@@ -353,12 +358,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClubsClubIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/clubs/$club/$section': {
       id: '/clubs/$club/$section'
       path: '/clubs/$club/$section'
       fullPath: '/clubs/$club/$section'
       preLoaderRoute: typeof ClubsClubSectionRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/inbox': {
+      id: '/_authenticated/admin/inbox'
+      path: '/admin/inbox'
+      fullPath: '/admin/inbox'
+      preLoaderRoute: typeof AuthenticatedAdminInboxRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/gallery-image/$path': {
       id: '/api/public/gallery-image/$path'
@@ -371,11 +390,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAdminInboxRoute: typeof AuthenticatedAdminInboxRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAdminInboxRoute: AuthenticatedAdminInboxRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
