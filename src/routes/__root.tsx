@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "ChoraNami inspires creativity, confidence and self-expression in children through engaging art programs across Kenya.",
       },
       { name: "author", content: "ChoraNami" },
-      { name: "theme-color", content: "#F58220" },
+      { name: "theme-color", content: "#3B2A20" },
       { property: "og:site_name", content: "ChoraNami" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -101,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=DM+Sans:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;600&display=swap",
       },
     ],
   }),

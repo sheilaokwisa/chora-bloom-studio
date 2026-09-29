@@ -3,7 +3,7 @@ export const site = {
   name: "ChoraNami",
   tagline: "Creative Education for Young Minds",
   description:
-    "ChoraNami inspires creativity, confidence and self-expression in children through engaging art programs across Kenya.",
+    "Art classes for children in Nairobi: weekly school clubs, homeschool lessons, group painting events and birthday parties. We bring every brush and apron.",
   phone: "+254 700 000 000",
   whatsapp: "254700000000",
   email: "hello@choranami.co.ke",
@@ -16,12 +16,9 @@ export const site = {
 };
 
 export const nav = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
   { to: "/programs", label: "Programs" },
-  { to: "/events", label: "Events" },
   { to: "/gallery", label: "Gallery" },
-  { to: "/testimonials", label: "Reviews" },
-  { to: "/faq", label: "FAQ" },
+  { to: "/about", label: "About" },
+  { to: "/events", label: "Events" },
   { to: "/contact", label: "Contact" },
 ] as const;
