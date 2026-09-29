@@ -8,7 +8,6 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { SiteLayout } from "@/components/site/Layout";
 import { PhotoPlaceholder } from "@/components/site/Placeholder";
 import { photos, galleryPhotos } from "@/lib/photos";
-import { PROGRAMS } from "@/lib/programs";
 import { CLUB_PAGES } from "@/lib/club-pages";
 import { listTestimonials } from "@/lib/data.functions";
 
@@ -34,41 +33,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const MAIN_PROGRAMS: { slug: string; title: string; line: string; image?: string; placeholder: string }[] = [
-  {
-    slug: "school-art-clubs",
-    title: "School Art Clubs",
-    line: "A weekly one-hour class at your school. We bring every paint, brush and apron.",
-    image: photos.schoolClub,
-    placeholder: "School Art Club, group at work",
-  },
-  {
-    slug: "homeschool-art-classes",
-    title: "Homeschool Art Classes",
-    line: "Small groups working through drawing, colour and painting, one term at a time.",
-    image: photos.workshopTable,
-    placeholder: "Homeschool class, children at the table",
-  },
-  {
-    slug: "artogether",
-    title: "ArTogether",
-    line: "A guided painting session for 50 or more people. Everyone leaves with a finished canvas.",
-    placeholder: "ArTogether, large group painting",
-  },
-  {
-    slug: "party-boom",
-    title: "Party Boom",
-    line: "We set up painting stations at your party and run two hours of art with the guests.",
-    image: photos.partyTable,
-    placeholder: "Party Boom, table set for painting",
-  },
-];
 
-const TRUST = [
-  { n: "30+", label: "Schools we have worked with" },
-  { n: "1,200+", label: "Children taught" },
-  { n: "5", label: "Years running" },
-];
 
 function Home() {
   return (
