@@ -9,7 +9,7 @@ import { SiteLayout } from "@/components/site/Layout";
 import { PhotoPlaceholder } from "@/components/site/Placeholder";
 import { photos, galleryPhotos } from "@/lib/photos";
 import { PROGRAMS } from "@/lib/programs";
-import { CLUB_PAGE_FOR_PROGRAM } from "@/lib/clubs";
+import { CLUB_PAGES } from "@/lib/club-pages";
 import { listTestimonials } from "@/lib/data.functions";
 
 export const Route = createFileRoute("/")({
@@ -74,7 +74,6 @@ function Home() {
   return (
     <SiteLayout>
       <Hero />
-      <TrustBar />
       <WhatWeDo />
       <GalleryPreview />
       <Testimonials />
@@ -142,20 +141,6 @@ function Hero() {
   );
 }
 
-function TrustBar() {
-  return (
-    <section className="border-y border-border bg-muted">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-border px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
-        {TRUST.map((t) => (
-          <div key={t.label} className="py-8 text-center">
-            <p className="font-display text-3xl text-brand-brown">{t.n}</p>
-            <p className="mt-1 text-sm text-brand-warm">{t.label}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 function WhatWeDo() {
   return (
