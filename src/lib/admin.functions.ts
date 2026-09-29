@@ -265,7 +265,7 @@ export const getInboxItem = createServerFn({ method: "GET" })
       await sb.from(t.table).update({ [t.statusCol]: "read", read_at: new Date().toISOString() }).eq("id", data.id);
       row[t.statusCol] = "read";
     }
-    return (row ?? null) as Record<string, unknown> | null;
+    return (row ?? null) as Record<string, string | number | boolean | null | string[]> | null;
   });
 
 export const setInboxStatus = createServerFn({ method: "POST" })
