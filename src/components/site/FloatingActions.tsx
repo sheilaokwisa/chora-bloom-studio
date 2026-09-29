@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowUp, MessageCircle } from "lucide-react";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 
 export function FloatingActions() {
   const [show, setShow] = useState(false);
@@ -24,7 +24,7 @@ export function FloatingActions() {
         </button>
       ) : null}
       <a
-        href={`https://wa.me/${site.whatsapp}`}
+        href={whatsappLink()}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

@@ -22,6 +22,8 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProgrammesClubRouteImport } from './routes/programmes.$club'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as ClubsClubIndexRouteImport } from './routes/clubs.$club.index'
+import { Route as ClubsClubSectionRouteImport } from './routes/clubs.$club.$section'
 import { Route as ApiPublicGalleryImagePathRouteImport } from './routes/api/public/gallery-image.$path'
 
 const TestimonialsRoute = TestimonialsRouteImport.update({
@@ -88,6 +90,16 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ClubsClubIndexRoute = ClubsClubIndexRouteImport.update({
+  id: '/clubs/$club/',
+  path: '/clubs/$club/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClubsClubSectionRoute = ClubsClubSectionRouteImport.update({
+  id: '/clubs/$club/$section',
+  path: '/clubs/$club/$section',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicGalleryImagePathRoute =
   ApiPublicGalleryImagePathRouteImport.update({
     id: '/api/public/gallery-image/$path',
@@ -108,6 +120,8 @@ export interface FileRoutesByFullPath {
   '/testimonials': typeof TestimonialsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/programmes/$club': typeof ProgrammesClubRoute
+  '/clubs/$club/$section': typeof ClubsClubSectionRoute
+  '/clubs/$club/': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
 }
 export interface FileRoutesByTo {
@@ -123,6 +137,8 @@ export interface FileRoutesByTo {
   '/testimonials': typeof TestimonialsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/programmes/$club': typeof ProgrammesClubRoute
+  '/clubs/$club/$section': typeof ClubsClubSectionRoute
+  '/clubs/$club': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
 }
 export interface FileRoutesById {
@@ -140,6 +156,8 @@ export interface FileRoutesById {
   '/testimonials': typeof TestimonialsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/programmes/$club': typeof ProgrammesClubRoute
+  '/clubs/$club/$section': typeof ClubsClubSectionRoute
+  '/clubs/$club/': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
 }
 export interface FileRouteTypes {
@@ -157,6 +175,8 @@ export interface FileRouteTypes {
     | '/testimonials'
     | '/admin'
     | '/programmes/$club'
+    | '/clubs/$club/$section'
+    | '/clubs/$club/'
     | '/api/public/gallery-image/$path'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -172,6 +192,8 @@ export interface FileRouteTypes {
     | '/testimonials'
     | '/admin'
     | '/programmes/$club'
+    | '/clubs/$club/$section'
+    | '/clubs/$club'
     | '/api/public/gallery-image/$path'
   id:
     | '__root__'
@@ -188,6 +210,8 @@ export interface FileRouteTypes {
     | '/testimonials'
     | '/_authenticated/admin'
     | '/programmes/$club'
+    | '/clubs/$club/$section'
+    | '/clubs/$club/'
     | '/api/public/gallery-image/$path'
   fileRoutesById: FileRoutesById
 }
@@ -204,6 +228,8 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TestimonialsRoute: typeof TestimonialsRoute
   ProgrammesClubRoute: typeof ProgrammesClubRoute
+  ClubsClubSectionRoute: typeof ClubsClubSectionRoute
+  ClubsClubIndexRoute: typeof ClubsClubIndexRoute
   ApiPublicGalleryImagePathRoute: typeof ApiPublicGalleryImagePathRoute
 }
 
@@ -300,6 +326,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/clubs/$club/': {
+      id: '/clubs/$club/'
+      path: '/clubs/$club'
+      fullPath: '/clubs/$club/'
+      preLoaderRoute: typeof ClubsClubIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clubs/$club/$section': {
+      id: '/clubs/$club/$section'
+      path: '/clubs/$club/$section'
+      fullPath: '/clubs/$club/$section'
+      preLoaderRoute: typeof ClubsClubSectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/gallery-image/$path': {
       id: '/api/public/gallery-image/$path'
       path: '/api/public/gallery-image/$path'
@@ -334,6 +374,8 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TestimonialsRoute: TestimonialsRoute,
   ProgrammesClubRoute: ProgrammesClubRoute,
+  ClubsClubSectionRoute: ClubsClubSectionRoute,
+  ClubsClubIndexRoute: ClubsClubIndexRoute,
   ApiPublicGalleryImagePathRoute: ApiPublicGalleryImagePathRoute,
 }
 export const routeTree = rootRouteImport
