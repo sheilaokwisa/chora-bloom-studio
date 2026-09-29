@@ -124,9 +124,9 @@ function Hero() {
           We teach children to draw and paint at school, at home and at parties, and we bring all the materials with us.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/contact" className="btn-pill bg-primary text-primary-foreground">Book a Program</Link>
-          <Link to="/gallery" className="btn-pill border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white">
-            See children's work
+          <a href="#clubs" className="btn-pill bg-primary text-primary-foreground">Explore Our Clubs</a>
+          <Link to="/marketplace" className="btn-pill border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white">
+            Visit the Marketplace
           </Link>
         </div>
       </motion.div>
@@ -159,45 +159,38 @@ function TrustBar() {
 
 function WhatWeDo() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+    <section id="clubs" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6">
       <Reveal>
         <SectionTitle
           kicker="What we do"
-          title="Four ways to paint with us"
-          sub="Every session is led by a trained art teacher. Prices depend on group size and location, so ask us for a quote."
+          title="ChoraNami Clubs"
+          sub="Four clubs, each led by a trained teacher. Prices depend on group size and location, so ask us for a quote."
         />
       </Reveal>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {MAIN_PROGRAMS.map((p) => {
-          const club = CLUB_PAGE_FOR_PROGRAM[p.slug];
-          const exists = PROGRAMS.some((x) => x.slug === p.slug);
-          return (
-            <Reveal key={p.slug}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card">
-                <div className="aspect-[4/3] overflow-hidden">
-                  {p.image ? (
-                    <img src={p.image} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                  ) : (
-                    <PhotoPlaceholder label={p.placeholder} />
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-display text-xl text-brand-brown">{p.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-warm">{p.line}</p>
-                  {club ? (
-                    <Link to="/programmes/$club" params={{ club }} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:underline">
-                      Learn more <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  ) : (
-                    <Link to="/programs" hash={exists ? p.slug : undefined} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:underline">
-                      Learn more <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  )}
-                </div>
-              </article>
-            </Reveal>
-          );
-        })}
+        {CLUB_PAGES.map((c) => (
+          <Reveal key={c.slug}>
+            <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card">
+              {c.comingSoon ? (
+                <span className="absolute left-3 top-3 z-10 rounded-md bg-brand-gold px-2 py-1 text-xs font-semibold text-brand-brown">Coming Soon</span>
+              ) : null}
+              <div className="aspect-[4/3] overflow-hidden">
+                {c.cover.url ? (
+                  <img src={c.cover.url} alt={c.cover.label} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                ) : (
+                  <PhotoPlaceholder label={c.cover.label} />
+                )}
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="font-display text-xl text-brand-brown">{c.name}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-warm">{c.line}</p>
+                <Link to="/clubs/$club" params={{ club: c.slug }} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:underline">
+                  Explore <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </article>
+          </Reveal>
+        ))}
       </div>
     </section>
   );
