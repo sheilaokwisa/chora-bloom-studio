@@ -16,12 +16,9 @@ export const site = {
 };
 
 export const nav = [
-  { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/programs", label: "Programs" },
   { to: "/events", label: "Events" },
   { to: "/gallery", label: "Gallery" },
-  { to: "/testimonials", label: "Reviews" },
-  { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
 ] as const;
