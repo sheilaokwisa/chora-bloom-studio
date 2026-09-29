@@ -7,7 +7,7 @@ import { Mail, Phone, MapPin, MessageCircle, Loader2, Check, Clock, ArrowRight }
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHero } from "@/components/site/PageHero";
 import { PROGRAMS, BOOKABLE_PROGRAMS } from "@/lib/programs";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 import { photos } from "@/lib/photos";
 import { submitBooking } from "@/lib/submissions.functions";
 import { toast } from "sonner";
@@ -270,8 +270,8 @@ function Contact() {
         </motion.div>
 
         <div className="space-y-4">
-          <ContactCard Icon={Phone} label="Call us" value={site.phone} href={`tel:${site.phone.replace(/\s/g, "")}`} color="bg-brand-orange text-white" />
-          <ContactCard Icon={MessageCircle} label="WhatsApp" value="Chat with us" href={`https://wa.me/${site.whatsapp}`} color="bg-[#25d366] text-white" />
+          <ContactCard Icon={Phone} label="Call us" value={site.phone} href={`tel:${site.phoneIntl}`} color="bg-brand-orange text-white" />
+          <ContactCard Icon={MessageCircle} label="WhatsApp" value="Chat with us" href={whatsappLink()} color="bg-[#25d366] text-white" />
           <ContactCard Icon={Mail} label="Email" value={site.email} href={`mailto:${site.email}`} color="bg-brand-turquoise text-white" />
           <ContactCard Icon={MapPin} label="Visit" value={site.address} color="bg-brand-purple text-white" />
           <div className="overflow-hidden rounded-3xl shadow-card ring-1 ring-border">
@@ -298,7 +298,7 @@ function SuccessScreen({ onReset }: { onReset: () => void }) {
       <h3 className="mt-5 font-display text-3xl font-black text-brand-brown">Thank you!</h3>
       <p className="mt-2 text-brand-brown/75">Your booking has been received. We'll be in touch shortly.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-pill bg-[#25d366] text-white">
+        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-pill bg-[#25d366] text-white">
           <MessageCircle className="h-4 w-4" /> Continue on WhatsApp
         </a>
         <button type="button" onClick={onReset} className="btn-pill bg-white text-brand-brown ring-1 ring-border">

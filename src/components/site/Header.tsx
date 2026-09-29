@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import logoAsset from "@/assets/choranami-logo.jpg.asset.json";
-import { nav, site } from "@/lib/site";
+import { clubNav, nav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -29,7 +29,19 @@ export function Header() {
           <span className="font-display text-xl font-semibold text-brand-brown">{site.name}</span>
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+          <div className="group relative">
+            <button type="button" className="inline-flex items-center gap-1 py-1 text-sm font-medium text-brand-warm hover:text-brand-brown">
+              Clubs <ChevronDown className="h-4 w-4" />
+            </button>
+            <div className="invisible absolute left-0 top-full z-50 w-48 rounded-md border border-border bg-background py-2 opacity-0 shadow-card transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              {clubNav.map((c) => (
+                <Link key={c.club} to="/clubs/$club" params={{ club: c.club }} className="block px-4 py-2 text-sm text-brand-warm hover:bg-muted hover:text-brand-brown">
+                  {c.label}
+                </Link>
+              ))}
+            </div>
+          </div>
           {nav.map((item) => (
             <Link
               key={item.to}
@@ -59,6 +71,12 @@ export function Header() {
 
       {open ? (
         <nav className="border-t border-border bg-background px-4 pb-4 lg:hidden" aria-label="Mobile">
+          <p className="pt-3 text-xs font-semibold text-brand-gold">Clubs</p>
+          {clubNav.map((c) => (
+            <Link key={c.club} to="/clubs/$club" params={{ club: c.club }} onClick={() => setOpen(false)} className="block border-b border-border py-3 pl-3 text-base font-medium text-brand-warm">
+              {c.label}
+            </Link>
+          ))}
           {nav.map((item) => (
             <Link
               key={item.to}

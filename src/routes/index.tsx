@@ -8,8 +8,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { SiteLayout } from "@/components/site/Layout";
 import { PhotoPlaceholder } from "@/components/site/Placeholder";
 import { photos, galleryPhotos } from "@/lib/photos";
-import { PROGRAMS } from "@/lib/programs";
-import { CLUB_PAGE_FOR_PROGRAM } from "@/lib/clubs";
+import { CLUB_PAGES } from "@/lib/club-pages";
 import { listTestimonials } from "@/lib/data.functions";
 
 export const Route = createFileRoute("/")({
@@ -34,47 +33,12 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const MAIN_PROGRAMS: { slug: string; title: string; line: string; image?: string; placeholder: string }[] = [
-  {
-    slug: "school-art-clubs",
-    title: "School Art Clubs",
-    line: "A weekly one-hour class at your school. We bring every paint, brush and apron.",
-    image: photos.schoolClub,
-    placeholder: "School Art Club, group at work",
-  },
-  {
-    slug: "homeschool-art-classes",
-    title: "Homeschool Art Classes",
-    line: "Small groups working through drawing, colour and painting, one term at a time.",
-    image: photos.workshopTable,
-    placeholder: "Homeschool class, children at the table",
-  },
-  {
-    slug: "artogether",
-    title: "ArTogether",
-    line: "A guided painting session for 50 or more people. Everyone leaves with a finished canvas.",
-    placeholder: "ArTogether, large group painting",
-  },
-  {
-    slug: "party-boom",
-    title: "Party Boom",
-    line: "We set up painting stations at your party and run two hours of art with the guests.",
-    image: photos.partyTable,
-    placeholder: "Party Boom, table set for painting",
-  },
-];
 
-const TRUST = [
-  { n: "30+", label: "Schools we have worked with" },
-  { n: "1,200+", label: "Children taught" },
-  { n: "5", label: "Years running" },
-];
 
 function Home() {
   return (
     <SiteLayout>
       <Hero />
-      <TrustBar />
       <WhatWeDo />
       <GalleryPreview />
       <Testimonials />
@@ -124,9 +88,9 @@ function Hero() {
           We teach children to draw and paint at school, at home and at parties, and we bring all the materials with us.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/contact" className="btn-pill bg-primary text-primary-foreground">Book a Program</Link>
-          <Link to="/gallery" className="btn-pill border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white">
-            See children's work
+          <a href="#clubs" className="btn-pill bg-primary text-primary-foreground">Explore Our Clubs</a>
+          <Link to="/marketplace" className="btn-pill border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white">
+            Visit the Marketplace
           </Link>
         </div>
       </motion.div>
@@ -142,62 +106,41 @@ function Hero() {
   );
 }
 
-function TrustBar() {
-  return (
-    <section className="border-y border-border bg-muted">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-border px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
-        {TRUST.map((t) => (
-          <div key={t.label} className="py-8 text-center">
-            <p className="font-display text-3xl text-brand-brown">{t.n}</p>
-            <p className="mt-1 text-sm text-brand-warm">{t.label}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 function WhatWeDo() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+    <section id="clubs" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6">
       <Reveal>
         <SectionTitle
           kicker="What we do"
-          title="Four ways to paint with us"
-          sub="Every session is led by a trained art teacher. Prices depend on group size and location, so ask us for a quote."
+          title="ChoraNami Clubs"
+          sub="Four clubs, each led by a trained teacher. Prices depend on group size and location, so ask us for a quote."
         />
       </Reveal>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {MAIN_PROGRAMS.map((p) => {
-          const club = CLUB_PAGE_FOR_PROGRAM[p.slug];
-          const exists = PROGRAMS.some((x) => x.slug === p.slug);
-          return (
-            <Reveal key={p.slug}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card">
-                <div className="aspect-[4/3] overflow-hidden">
-                  {p.image ? (
-                    <img src={p.image} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                  ) : (
-                    <PhotoPlaceholder label={p.placeholder} />
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-display text-xl text-brand-brown">{p.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-warm">{p.line}</p>
-                  {club ? (
-                    <Link to="/programmes/$club" params={{ club }} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:underline">
-                      Learn more <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  ) : (
-                    <Link to="/programs" hash={exists ? p.slug : undefined} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:underline">
-                      Learn more <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  )}
-                </div>
-              </article>
-            </Reveal>
-          );
-        })}
+        {CLUB_PAGES.map((c) => (
+          <Reveal key={c.slug}>
+            <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card">
+              {c.comingSoon ? (
+                <span className="absolute left-3 top-3 z-10 rounded-md bg-brand-gold px-2 py-1 text-xs font-semibold text-brand-brown">Coming Soon</span>
+              ) : null}
+              <div className="aspect-[4/3] overflow-hidden">
+                {c.cover.url ? (
+                  <img src={c.cover.url} alt={c.cover.label} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                ) : (
+                  <PhotoPlaceholder label={c.cover.label} />
+                )}
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="font-display text-xl text-brand-brown">{c.name}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-warm">{c.line}</p>
+                <Link to="/clubs/$club" params={{ club: c.slug }} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:underline">
+                  Explore <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </article>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

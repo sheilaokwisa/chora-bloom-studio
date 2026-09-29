@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Instagram, Facebook, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
-import { nav, site } from "@/lib/site";
+import { nav, site, whatsappLink } from "@/lib/site";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -28,7 +28,7 @@ export function Footer() {
           <div className="mt-6 flex gap-2">
             <a href={site.socials.instagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer" className={social}><Instagram className="h-4 w-4" /></a>
             <a href={site.socials.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer" className={social}><Facebook className="h-4 w-4" /></a>
-            <a href={`https://wa.me/${site.whatsapp}`} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" className={social}><MessageCircle className="h-4 w-4" /></a>
+            <a href={whatsappLink()} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" className={social}><MessageCircle className="h-4 w-4" /></a>
           </div>
         </div>
 
@@ -46,10 +46,9 @@ export function Footer() {
         <div className="md:col-span-3">
           <h2 className="font-sans text-xs font-semibold tracking-wider text-brand-gold">Contact</h2>
           <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-            <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-white">{site.phone}</a></li>
+            <li><a href={`tel:${site.phoneIntl}`} className="hover:text-white">{site.phone}</a></li>
             <li><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></li>
             <li>{site.address}</li>
-            <li>Mon to Sat, 8am to 5pm</li>
           </ul>
         </div>
 
