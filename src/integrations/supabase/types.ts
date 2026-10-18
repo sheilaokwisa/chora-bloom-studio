@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          detail: string | null
+          entity: string
+          entity_id: string | null
+          id: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          detail?: string | null
+          entity: string
+          entity_id?: string | null
+          id?: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          detail?: string | null
+          entity?: string
+          entity_id?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
       bookings: {
         Row: {
           admin_notes: string | null
@@ -79,6 +109,44 @@ export type Database = {
           },
         ]
       }
+      consent_records: {
+        Row: {
+          creator_id: string
+          decided_at: string
+          granted: boolean
+          guardian_id: string
+          id: string
+          purpose: string
+          terms_version: string
+        }
+        Insert: {
+          creator_id: string
+          decided_at?: string
+          granted: boolean
+          guardian_id: string
+          id?: string
+          purpose: string
+          terms_version?: string
+        }
+        Update: {
+          creator_id?: string
+          decided_at?: string
+          granted?: boolean
+          guardian_id?: string
+          id?: string
+          purpose?: string
+          terms_version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consent_records_creator_id_fkey"
+            columns: ["creator_id"]
+            isOneToOne: false
+            referencedRelation: "creator_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contact_messages: {
         Row: {
           created_at: string
@@ -114,6 +182,48 @@ export type Database = {
           read_at?: string | null
           status?: string
           subject?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      creator_profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          display_name: string
+          guardian_id: string
+          id: string
+          interests: string | null
+          moderation_note: string | null
+          slug: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_name: string
+          guardian_id: string
+          id?: string
+          interests?: string | null
+          moderation_note?: string | null
+          slug: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_name?: string
+          guardian_id?: string
+          id?: string
+          interests?: string | null
+          moderation_note?: string | null
+          slug?: string
+          status?: string
           updated_at?: string
         }
         Relationships: []
@@ -247,6 +357,210 @@ export type Database = {
         }
         Relationships: []
       }
+      marketplace_categories: {
+        Row: {
+          active: boolean
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      marketplace_orders: {
+        Row: {
+          buyer_contact: string
+          buyer_name: string
+          commission_kes: number
+          commission_rate: number
+          created_at: string
+          creator_id: string | null
+          creator_share_kes: number
+          delivery_details: string | null
+          delivery_preference: string | null
+          id: string
+          order_ref: string
+          payment_status: string
+          product_id: string | null
+          product_title: string
+          quantity: number
+          settlement_status: string
+          status: string
+          total_kes: number
+          unit_price_kes: number
+          updated_at: string
+        }
+        Insert: {
+          buyer_contact: string
+          buyer_name: string
+          commission_kes: number
+          commission_rate?: number
+          created_at?: string
+          creator_id?: string | null
+          creator_share_kes: number
+          delivery_details?: string | null
+          delivery_preference?: string | null
+          id?: string
+          order_ref: string
+          payment_status?: string
+          product_id?: string | null
+          product_title: string
+          quantity?: number
+          settlement_status?: string
+          status?: string
+          total_kes: number
+          unit_price_kes: number
+          updated_at?: string
+        }
+        Update: {
+          buyer_contact?: string
+          buyer_name?: string
+          commission_kes?: number
+          commission_rate?: number
+          created_at?: string
+          creator_id?: string | null
+          creator_share_kes?: number
+          delivery_details?: string | null
+          delivery_preference?: string | null
+          id?: string
+          order_ref?: string
+          payment_status?: string
+          product_id?: string | null
+          product_title?: string
+          quantity?: number
+          settlement_status?: string
+          status?: string
+          total_kes?: number
+          unit_price_kes?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_orders_creator_id_fkey"
+            columns: ["creator_id"]
+            isOneToOne: false
+            referencedRelation: "creator_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketplace_orders_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_products: {
+        Row: {
+          approved_at: string | null
+          category_id: string | null
+          cover_url: string | null
+          created_at: string
+          creator_id: string
+          description: string | null
+          id: string
+          price_kes: number
+          product_type: string
+          rejection_reason: string | null
+          slug: string
+          status: string
+          stock: number
+          story: string | null
+          submitted_at: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          approved_at?: string | null
+          category_id?: string | null
+          cover_url?: string | null
+          created_at?: string
+          creator_id: string
+          description?: string | null
+          id?: string
+          price_kes?: number
+          product_type?: string
+          rejection_reason?: string | null
+          slug: string
+          status?: string
+          stock?: number
+          story?: string | null
+          submitted_at?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          approved_at?: string | null
+          category_id?: string | null
+          cover_url?: string | null
+          created_at?: string
+          creator_id?: string
+          description?: string | null
+          id?: string
+          price_kes?: number
+          product_type?: string
+          rejection_reason?: string | null
+          slug?: string
+          status?: string
+          stock?: number
+          story?: string | null
+          submitted_at?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketplace_products_creator_id_fkey"
+            columns: ["creator_id"]
+            isOneToOne: false
+            referencedRelation: "creator_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_settings: {
+        Row: {
+          key: string
+          value: string
+        }
+        Insert: {
+          key: string
+          value: string
+        }
+        Update: {
+          key?: string
+          value?: string
+        }
+        Relationships: []
+      }
       newsletter_subscribers: {
         Row: {
           email: string
@@ -273,6 +587,41 @@ export type Database = {
           unsubscribed_at?: string | null
         }
         Relationships: []
+      }
+      order_status_history: {
+        Row: {
+          changed_by: string | null
+          created_at: string
+          id: string
+          note: string | null
+          order_id: string
+          status: string
+        }
+        Insert: {
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          order_id: string
+          status: string
+        }
+        Update: {
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          order_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_status_history_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
