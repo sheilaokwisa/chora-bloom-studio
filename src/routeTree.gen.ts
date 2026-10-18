@@ -26,6 +26,7 @@ import { Route as ClubsClubIndexRouteImport } from './routes/clubs.$club.index'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as ClubsClubSectionRouteImport } from './routes/clubs.$club.$section'
 import { Route as AuthenticatedAdminInboxRouteImport } from './routes/_authenticated/admin.inbox'
+import { Route as ApiPublicMarketplaceImagePathRouteImport } from './routes/api/public/marketplace-image.$path'
 import { Route as ApiPublicGalleryImagePathRouteImport } from './routes/api/public/gallery-image.$path'
 
 const TestimonialsRoute = TestimonialsRouteImport.update({
@@ -112,6 +113,12 @@ const AuthenticatedAdminInboxRoute = AuthenticatedAdminInboxRouteImport.update({
   path: '/admin/inbox',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicMarketplaceImagePathRoute =
+  ApiPublicMarketplaceImagePathRouteImport.update({
+    id: '/api/public/marketplace-image/$path',
+    path: '/api/public/marketplace-image/$path',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicGalleryImagePathRoute =
   ApiPublicGalleryImagePathRouteImport.update({
     id: '/api/public/gallery-image/$path',
@@ -137,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/clubs/$club/': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
+  '/api/public/marketplace-image/$path': typeof ApiPublicMarketplaceImagePathRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -156,6 +164,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/clubs/$club': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
+  '/api/public/marketplace-image/$path': typeof ApiPublicMarketplaceImagePathRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -177,6 +186,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/clubs/$club/': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
+  '/api/public/marketplace-image/$path': typeof ApiPublicMarketplaceImagePathRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/clubs/$club/'
     | '/api/public/gallery-image/$path'
+    | '/api/public/marketplace-image/$path'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/clubs/$club'
     | '/api/public/gallery-image/$path'
+    | '/api/public/marketplace-image/$path'
   id:
     | '__root__'
     | '/'
@@ -237,6 +249,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/'
     | '/clubs/$club/'
     | '/api/public/gallery-image/$path'
+    | '/api/public/marketplace-image/$path'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -256,6 +269,7 @@ export interface RootRouteChildren {
   ClubsClubSectionRoute: typeof ClubsClubSectionRoute
   ClubsClubIndexRoute: typeof ClubsClubIndexRoute
   ApiPublicGalleryImagePathRoute: typeof ApiPublicGalleryImagePathRoute
+  ApiPublicMarketplaceImagePathRoute: typeof ApiPublicMarketplaceImagePathRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -379,6 +393,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminInboxRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/marketplace-image/$path': {
+      id: '/api/public/marketplace-image/$path'
+      path: '/api/public/marketplace-image/$path'
+      fullPath: '/api/public/marketplace-image/$path'
+      preLoaderRoute: typeof ApiPublicMarketplaceImagePathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/gallery-image/$path': {
       id: '/api/public/gallery-image/$path'
       path: '/api/public/gallery-image/$path'
@@ -419,6 +440,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClubsClubSectionRoute: ClubsClubSectionRoute,
   ClubsClubIndexRoute: ClubsClubIndexRoute,
   ApiPublicGalleryImagePathRoute: ApiPublicGalleryImagePathRoute,
+  ApiPublicMarketplaceImagePathRoute: ApiPublicMarketplaceImagePathRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
