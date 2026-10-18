@@ -228,7 +228,7 @@ export const adminSetProductStatus = createServerFn({ method: "POST" })
     await assertAdmin(context.supabase, context.userId);
     const patch: Record<string, unknown> = { status: data.status, rejection_reason: data.status === "rejected" ? data.reason ?? "Please revise and resubmit." : null };
     if (data.status === "approved") patch.approved_at = new Date().toISOString();
-    const { error } = await context.supabase.from("marketplace_products").update(patch).eq("id", data.id);
+    const { error } = await context.supabase.from("marketplace_products").update(patch as any).eq("id", data.id);
     if (error) throw new Error(error.message);
     await audit(context.supabase, context.userId, `product_${data.status}`, "product", data.id, data.reason);
     return { ok: true };
@@ -253,7 +253,7 @@ export const adminUpdateOrder = createServerFn({ method: "POST" })
     if (data.status) patch.status = data.status;
     if (data.payment_status) patch.payment_status = data.payment_status;
     if (data.settlement_status) patch.settlement_status = data.settlement_status;
-    const { error } = await sb.from("marketplace_orders").update(patch).eq("id", data.id);
+    const { error } = await sb.from("marketplace_orders").update(patch as any).eq("id", data.id);
     if (error) throw new Error(error.message);
     // Restore stock once when an order is cancelled/refunded
     const releasing = (s?: string) => s === "cancelled" || s === "refunded";
