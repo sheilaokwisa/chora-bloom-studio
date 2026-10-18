@@ -1,0 +1,4 @@
+CREATE POLICY "Marketplace: guardian upload own folder" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'marketplace' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "Marketplace: guardian read own folder" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'marketplace' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "Marketplace: guardian delete own folder" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'marketplace' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "Marketplace: admin all" ON storage.objects FOR ALL TO authenticated USING (bucket_id = 'marketplace' AND public.has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (bucket_id = 'marketplace' AND public.has_role(auth.uid(), 'admin'::app_role));
