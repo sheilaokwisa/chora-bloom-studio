@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Marketplace routes use a shared Query cache and server functions; the marketplace parent renders only Outlet so detail routes remain independent.
+- Guardian records live under the managed authenticated layout; moderation and ledger actions always validate the admin role server-side.
