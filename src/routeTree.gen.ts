@@ -21,9 +21,13 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MarketplaceIndexRouteImport } from './routes/marketplace.index'
 import { Route as ProgrammesClubRouteImport } from './routes/programmes.$club'
 import { Route as ClubsClubIndexRouteImport } from './routes/clubs.$club.index'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as MarketplaceProductSlugRouteImport } from './routes/marketplace.product.$slug'
+import { Route as MarketplaceCreatorSlugRouteImport } from './routes/marketplace.creator.$slug'
+import { Route as MarketplaceCategorySlugRouteImport } from './routes/marketplace.category.$slug'
 import { Route as ClubsClubSectionRouteImport } from './routes/clubs.$club.$section'
 import { Route as AuthenticatedAdminInboxRouteImport } from './routes/_authenticated/admin.inbox'
 import { Route as ApiPublicMarketplaceImagePathRouteImport } from './routes/api/public/marketplace-image.$path'
@@ -88,6 +92,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarketplaceIndexRoute = MarketplaceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MarketplaceRoute,
+} as any)
 const ProgrammesClubRoute = ProgrammesClubRouteImport.update({
   id: '/programmes/$club',
   path: '/programmes/$club',
@@ -102,6 +111,21 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const MarketplaceProductSlugRoute = MarketplaceProductSlugRouteImport.update({
+  id: '/product/$slug',
+  path: '/product/$slug',
+  getParentRoute: () => MarketplaceRoute,
+} as any)
+const MarketplaceCreatorSlugRoute = MarketplaceCreatorSlugRouteImport.update({
+  id: '/creator/$slug',
+  path: '/creator/$slug',
+  getParentRoute: () => MarketplaceRoute,
+} as any)
+const MarketplaceCategorySlugRoute = MarketplaceCategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => MarketplaceRoute,
 } as any)
 const ClubsClubSectionRoute = ClubsClubSectionRouteImport.update({
   id: '/clubs/$club/$section',
@@ -134,13 +158,17 @@ export interface FileRoutesByFullPath {
   '/events': typeof EventsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
-  '/marketplace': typeof MarketplaceRoute
+  '/marketplace': typeof MarketplaceRouteWithChildren
   '/programs': typeof ProgramsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/programmes/$club': typeof ProgrammesClubRoute
+  '/marketplace/': typeof MarketplaceIndexRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/clubs/$club/$section': typeof ClubsClubSectionRoute
+  '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
+  '/marketplace/creator/$slug': typeof MarketplaceCreatorSlugRoute
+  '/marketplace/product/$slug': typeof MarketplaceProductSlugRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/clubs/$club/': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
@@ -154,13 +182,16 @@ export interface FileRoutesByTo {
   '/events': typeof EventsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
-  '/marketplace': typeof MarketplaceRoute
   '/programs': typeof ProgramsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/programmes/$club': typeof ProgrammesClubRoute
+  '/marketplace': typeof MarketplaceIndexRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/clubs/$club/$section': typeof ClubsClubSectionRoute
+  '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
+  '/marketplace/creator/$slug': typeof MarketplaceCreatorSlugRoute
+  '/marketplace/product/$slug': typeof MarketplaceProductSlugRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/clubs/$club': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
@@ -176,13 +207,17 @@ export interface FileRoutesById {
   '/events': typeof EventsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
-  '/marketplace': typeof MarketplaceRoute
+  '/marketplace': typeof MarketplaceRouteWithChildren
   '/programs': typeof ProgramsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/programmes/$club': typeof ProgrammesClubRoute
+  '/marketplace/': typeof MarketplaceIndexRoute
   '/_authenticated/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/clubs/$club/$section': typeof ClubsClubSectionRoute
+  '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
+  '/marketplace/creator/$slug': typeof MarketplaceCreatorSlugRoute
+  '/marketplace/product/$slug': typeof MarketplaceProductSlugRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/clubs/$club/': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
@@ -203,8 +238,12 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/testimonials'
     | '/programmes/$club'
+    | '/marketplace/'
     | '/admin/inbox'
     | '/clubs/$club/$section'
+    | '/marketplace/category/$slug'
+    | '/marketplace/creator/$slug'
+    | '/marketplace/product/$slug'
     | '/admin/'
     | '/clubs/$club/'
     | '/api/public/gallery-image/$path'
@@ -218,13 +257,16 @@ export interface FileRouteTypes {
     | '/events'
     | '/faq'
     | '/gallery'
-    | '/marketplace'
     | '/programs'
     | '/sitemap.xml'
     | '/testimonials'
     | '/programmes/$club'
+    | '/marketplace'
     | '/admin/inbox'
     | '/clubs/$club/$section'
+    | '/marketplace/category/$slug'
+    | '/marketplace/creator/$slug'
+    | '/marketplace/product/$slug'
     | '/admin'
     | '/clubs/$club'
     | '/api/public/gallery-image/$path'
@@ -244,8 +286,12 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/testimonials'
     | '/programmes/$club'
+    | '/marketplace/'
     | '/_authenticated/admin/inbox'
     | '/clubs/$club/$section'
+    | '/marketplace/category/$slug'
+    | '/marketplace/creator/$slug'
+    | '/marketplace/product/$slug'
     | '/_authenticated/admin/'
     | '/clubs/$club/'
     | '/api/public/gallery-image/$path'
@@ -261,7 +307,7 @@ export interface RootRouteChildren {
   EventsRoute: typeof EventsRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
-  MarketplaceRoute: typeof MarketplaceRoute
+  MarketplaceRoute: typeof MarketplaceRouteWithChildren
   ProgramsRoute: typeof ProgramsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TestimonialsRoute: typeof TestimonialsRoute
@@ -358,6 +404,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/marketplace/': {
+      id: '/marketplace/'
+      path: '/'
+      fullPath: '/marketplace/'
+      preLoaderRoute: typeof MarketplaceIndexRouteImport
+      parentRoute: typeof MarketplaceRoute
+    }
     '/programmes/$club': {
       id: '/programmes/$club'
       path: '/programmes/$club'
@@ -378,6 +431,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/marketplace/product/$slug': {
+      id: '/marketplace/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/marketplace/product/$slug'
+      preLoaderRoute: typeof MarketplaceProductSlugRouteImport
+      parentRoute: typeof MarketplaceRoute
+    }
+    '/marketplace/creator/$slug': {
+      id: '/marketplace/creator/$slug'
+      path: '/creator/$slug'
+      fullPath: '/marketplace/creator/$slug'
+      preLoaderRoute: typeof MarketplaceCreatorSlugRouteImport
+      parentRoute: typeof MarketplaceRoute
+    }
+    '/marketplace/category/$slug': {
+      id: '/marketplace/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/marketplace/category/$slug'
+      preLoaderRoute: typeof MarketplaceCategorySlugRouteImport
+      parentRoute: typeof MarketplaceRoute
     }
     '/clubs/$club/$section': {
       id: '/clubs/$club/$section'
@@ -423,6 +497,24 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface MarketplaceRouteChildren {
+  MarketplaceIndexRoute: typeof MarketplaceIndexRoute
+  MarketplaceCategorySlugRoute: typeof MarketplaceCategorySlugRoute
+  MarketplaceCreatorSlugRoute: typeof MarketplaceCreatorSlugRoute
+  MarketplaceProductSlugRoute: typeof MarketplaceProductSlugRoute
+}
+
+const MarketplaceRouteChildren: MarketplaceRouteChildren = {
+  MarketplaceIndexRoute: MarketplaceIndexRoute,
+  MarketplaceCategorySlugRoute: MarketplaceCategorySlugRoute,
+  MarketplaceCreatorSlugRoute: MarketplaceCreatorSlugRoute,
+  MarketplaceProductSlugRoute: MarketplaceProductSlugRoute,
+}
+
+const MarketplaceRouteWithChildren = MarketplaceRoute._addFileChildren(
+  MarketplaceRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -432,7 +524,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventsRoute: EventsRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
-  MarketplaceRoute: MarketplaceRoute,
+  MarketplaceRoute: MarketplaceRouteWithChildren,
   ProgramsRoute: ProgramsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TestimonialsRoute: TestimonialsRoute,
