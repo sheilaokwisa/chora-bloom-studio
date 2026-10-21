@@ -11,12 +11,18 @@ export const Route = createFileRoute("/api/public/marketplace-image/$path")({
           return new Response("Bad request", { status: 400 });
         }
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const imageUrl = `/api/public/marketplace-image/${encodeURIComponent(path)}`;
+        const { data: approved } = await supabaseAdmin.from("marketplace_products")
+          .select("id,creator:creator_profiles!inner(status)")
+          .eq("cover_url", imageUrl).eq("status", "approved")
+          .eq("creator.status", "approved").limit(1);
+        if (!approved?.length) return new Response("Not found", { status: 404 });
         const { data, error } = await supabaseAdmin.storage.from("marketplace").download(path);
         if (error || !data) return new Response("Not found", { status: 404 });
         return new Response(await data.arrayBuffer(), {
           headers: {
             "content-type": data.type || "image/jpeg",
-            "cache-control": "public, max-age=31536000, immutable",
+            "cache-control": "no-store",
           },
         });
       },

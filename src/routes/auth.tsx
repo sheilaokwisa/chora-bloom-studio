@@ -28,7 +28,7 @@ function AuthPage() {
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
-      if (data.user) navigate({ to: "/admin" });
+      if (data.user) navigate({ to: "/dashboard" });
     });
   }, [navigate]);
 
@@ -40,7 +40,7 @@ function AuthPage() {
         const { error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: `${window.location.origin}/admin` },
+          options: { emailRedirectTo: `${window.location.origin}/auth` },
         });
         if (error) throw error;
         toast.success("Account created! Check your email if confirmation is required.");
@@ -48,7 +48,7 @@ function AuthPage() {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         toast.success("Welcome back!");
-        navigate({ to: "/admin" });
+        navigate({ to: "/dashboard" });
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong");
@@ -70,9 +70,9 @@ function AuthPage() {
   return (
     <SiteLayout transparentHeader>
       <PageHero
-        kicker="Team Access"
+        kicker="Guardian & Team Access"
         title={<><span className="text-gradient-splash">Sign in</span> to ChoraNami</>}
-        subtitle="For staff and administrators."
+        subtitle="For parents, guardians and the ChoraNami team."
         accent="turquoise"
       />
       <section className="mx-auto max-w-md px-4 py-10 sm:px-6">

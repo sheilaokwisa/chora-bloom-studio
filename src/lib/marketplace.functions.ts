@@ -33,7 +33,7 @@ export const getPublicProduct = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => z.object({ slug: z.string().max(100) }).parse(d))
   .handler(async ({ data }) => {
     const { data: row } = await getPublicSupabase().from("marketplace_products").select(PUBLIC_PRODUCT).eq("slug", data.slug).eq("status", "approved").eq("creator.status", "approved").maybeSingle();
-    return (row ?? null) as any;
+    return (row ?? null) as { id: string; title: string; slug: string; description: string | null; story: string | null; price_kes: number; product_type: string; stock: number; cover_url: string | null; creator: { display_name: string; slug: string } } | null;
   });
 
 export const getPublicCreator = createServerFn({ method: "GET" })
