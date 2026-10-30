@@ -46,7 +46,7 @@ after(async () => {
 });
 
 const uid = async (c: SupabaseClient) => (await c.auth.getUser()).data.user!.id;
-const product = (status: string, n: string) => ({ creator_id: ownCreatorId, title: 'Authz painting', slug: `authz-${tag}-${n}`, price: 1000, status });
+const product = (status: string, n: string) => ({ creator_id: ownCreatorId, title: 'Authz painting', slug: `authz-${tag}-${n}`, price_kes: 1000, status });
 
 test('Signed-in users cannot make themselves admin', { skip }, async () => {
   const { error } = await g1.from('user_roles').insert({ user_id: await uid(g1), role: 'admin' });
