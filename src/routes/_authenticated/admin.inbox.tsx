@@ -42,7 +42,7 @@ function InboxPage() {
   }, [q.data, search, type, status]);
 
   function exportCsv() {
-    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const esc = (v: unknown) => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
     const csv = [
       "type,name,email,phone,summary,date,status",
       ...rows.map((r) => [r.type, r.sender_name, r.sender_email, r.sender_phone, r.summary, r.created_at, r.status].map(esc).join(",")),
