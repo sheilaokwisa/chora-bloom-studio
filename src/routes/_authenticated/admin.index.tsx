@@ -17,7 +17,6 @@ import {
   deleteGalleryImage,
   checkIsAdmin,
   inboxNewCount,
-  claimFirstAdmin,
 } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
@@ -36,7 +35,6 @@ function AdminPage() {
   const navigate = useNavigate();
   const [tab, setTab] = useState<Tab>("overview");
   const checkAdmin = useServerFn(checkIsAdmin);
-  const claim = useServerFn(claimFirstAdmin);
 
   const roleQ = useQuery({ queryKey: ["is-admin"], queryFn: () => checkAdmin() });
 
@@ -56,21 +54,8 @@ function AdminPage() {
           <Crown className="mx-auto h-10 w-10 text-brand-orange" />
           <h1 className="mt-3 font-display text-2xl font-black text-brand-brown">Admin access required</h1>
           <p className="mt-2 text-sm text-brand-brown/70">
-            Your account isn't an admin yet. If you're the first ChoraNami admin, claim access now.
+            Your account doesn't have admin access. Ask an existing ChoraNami admin to grant it.
           </p>
-          <button
-            type="button"
-            onClick={async () => {
-              try {
-                const r = await claim();
-                if (r.ok) { toast.success("You're now an admin!"); roleQ.refetch(); }
-                else toast.error(r.reason ?? "Cannot claim");
-              } catch (e) { toast.error(e instanceof Error ? e.message : "Failed"); }
-            }}
-            className="btn-pill mt-5 bg-gradient-button text-white shadow-glow-orange"
-          >
-            Claim first admin
-          </button>
           <button type="button" onClick={signOut} className="mt-3 block w-full text-xs text-brand-brown/60 hover:underline">Sign out</button>
         </div>
       </div>
@@ -243,7 +228,8 @@ function SubscribersTab() {
   const list = useServerFn(listSubscribers);
   const q = useQuery({ queryKey: ["admin-subs"], queryFn: () => list() });
   if (q.isLoading || !q.data) return <p>Loading…</p>;
-  const csv = ["email,subscribed_at", ...q.data.map((s: any) => `${s.email},${s.subscribed_at}`)].join("\n");
+  const cell = (v: unknown) => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+  const csv = ["email,subscribed_at", ...q.data.map((s: any) => `${cell(s.email)},${cell(s.subscribed_at)}`)].join("\n");
   return (
     <div className="glass-card rounded-3xl p-5 shadow-glass">
       <div className="mb-3 flex items-center justify-between">

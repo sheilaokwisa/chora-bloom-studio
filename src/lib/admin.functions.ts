@@ -191,25 +191,6 @@ export const checkIsAdmin = createServerFn({ method: "GET" })
     return { isAdmin: Boolean(data), userId: context.userId };
   });
 
-// Bootstrap: grants admin role to the current user if there are no admins yet.
-// Safe because it's callable only by an authenticated user, and only takes effect on empty user_roles admin set.
-export const claimFirstAdmin = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { count, error: countErr } = await supabaseAdmin
-      .from("user_roles")
-      .select("id", { count: "exact", head: true })
-      .eq("role", "admin");
-    if (countErr) throw new Error(countErr.message);
-    if ((count ?? 0) > 0) return { ok: false, reason: "Admin already exists" };
-    const { error } = await supabaseAdmin
-      .from("user_roles")
-      .insert({ user_id: context.userId, role: "admin" });
-    if (error) throw new Error(error.message);
-    return { ok: true };
-  });
-
 // ---------- Inbox ----------
 const INBOX_TABLES = {
   booking: { table: "bookings", statusCol: "inbox_status" },
