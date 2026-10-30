@@ -53,7 +53,7 @@ test('Guardians can submit a pending creation', { skip: !hasDb }, () => {
 });
 
 test("Guardians cannot add creations to another guardian's child", { skip: !hasDb }, () => {
-  strictEqual(asUser(other, `${seedCreator.replace(`SET LOCAL ROLE authenticated`, `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claims','{"sub":"${other}","role":"authenticated"}',true)`)}; ${product('pending')}`).ok, false);
+  strictEqual(asUser(other, `${seedCreator}; ${product('pending')}`).ok, false);
 });
 
 test('Guardians cannot approve their own creation', { skip: !hasDb }, () => {
