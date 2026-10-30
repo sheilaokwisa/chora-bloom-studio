@@ -29,6 +29,13 @@
       "when": 1793350611116,
       "tag": "0003_protect_creator_moderation_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793353044397,
+      "tag": "0004_harden_marketplace_moderation",
+      "breakpoints": true
     }
   ]
 }
