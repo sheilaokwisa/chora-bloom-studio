@@ -5,8 +5,8 @@ import { Heart, Sparkles, Compass, GraduationCap, Users, Palette, ArrowRight } f
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHero } from "@/components/site/PageHero";
 import { SplashBlob } from "@/components/site/Splash";
-import logoAsset from "@/assets/choranami-logo.jpg.asset.json";
-import brushesAsset from "@/assets/choranami-brushes.jpg.asset.json";
+import logoAsset from "@/assets/choranami-logo.jpg";
+import brushesAsset from "@/assets/choranami-brushes.jpg";
 import { photos } from "@/lib/photos";
 
 export const Route = createFileRoute("/about")({
@@ -24,8 +24,8 @@ export const Route = createFileRoute("/about")({
         content: "Our story, mission and vision — every child is an artist.",
       },
       { property: "og:type", content: "article" },
-      { property: "og:image", content: brushesAsset.url },
-      { name: "twitter:image", content: brushesAsset.url },
+      { property: "og:image", content: brushesAsset },
+      { name: "twitter:image", content: brushesAsset },
     ],
     links: [{ rel: "canonical", href: "/about" }],
   }),
@@ -75,7 +75,7 @@ function About() {
           >
             <div className="absolute -inset-4 rounded-[3rem] bg-gradient-to-br from-brand-orange/20 via-brand-yellow/20 to-brand-purple/20 blur-2xl" />
             <img
-              src={logoAsset.url}
+              src={logoAsset}
               alt="ChoraNami — creative education for young minds in Kenya"
               className="relative mx-auto w-72 rounded-[2rem] shadow-splash ring-4 ring-white"
               width={288}
