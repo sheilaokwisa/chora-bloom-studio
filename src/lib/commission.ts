@@ -1,4 +1,5 @@
 // Commission on the full gross sale amount (before expenses). Whole KES.
+export const COMMISSION_RATE = 5;
 export function calcCommission(grossKes: number, ratePercent: number) {
   const commission = Math.round((grossKes * ratePercent) / 100);
   return { gross: grossKes, commission, creatorShare: grossKes - commission };
