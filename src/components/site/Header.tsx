@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
-import logoAsset from "@/assets/choranami-logo.jpg.asset.json";
+import logoAsset from "@/assets/choranami-logo.jpg";
 import { clubNav, nav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,7 @@ export function Header() {
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <img src={logoAsset.url} alt={`${site.name} logo`} className="h-10 w-10 rounded-md object-cover" />
+          <img src={logoAsset} alt={`${site.name} logo`} className="h-10 w-10 rounded-md object-cover" />
           <span className="font-display text-xl font-semibold text-brand-brown">{site.name}</span>
         </Link>
 

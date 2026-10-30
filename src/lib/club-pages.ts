@@ -1,7 +1,7 @@
 import { photos } from "@/lib/photos";
 import { crochetPhotos } from "@/lib/crochet-photos";
 import { fashionPhotos } from "@/lib/fashion-photos";
-import brochure from "@/assets/programmes-brochure.pdf.asset.json";
+import brochure from "@/assets/programmes-brochure.pdf";
 
 export type Photo = { url?: string; label: string };
 export type Faq = { q: string; a: string };
@@ -57,7 +57,7 @@ const crochetGallery: Photo[] = Object.values(crochetPhotos)
   .slice(0, 6)
   .map((url) => ({ url, label: "Crochet club work" }));
 
-const B = brochure.url;
+const B = brochure;
 
 export const CLUB_PAGES: ClubPage[] = [
   {

@@ -1,26 +1,26 @@
-import studioPartyTable from "@/assets/studio-party-table.png.asset.json";
-import outdoorArtParty from "@/assets/outdoor-art-party.png.asset.json";
-import schoolArtClub from "@/assets/school-art-club.png.asset.json";
-import workshopTable from "@/assets/workshop-table.png.asset.json";
-import miniCanvasArtwork from "@/assets/mini-canvas-artwork.png.asset.json";
-import handprintFlowers from "@/assets/handprint-flowers.png.asset.json";
-import handprintTree from "@/assets/handprint-tree.png.asset.json";
-import fingerprintBalloon from "@/assets/fingerprint-balloon.png.asset.json";
-import tshirtLeaves from "@/assets/tshirt-leaves.png.asset.json";
-import tshirtWave from "@/assets/tshirt-wave.png.asset.json";
+import studioPartyTable from "@/assets/studio-party-table.png";
+import outdoorArtParty from "@/assets/outdoor-art-party.png";
+import schoolArtClub from "@/assets/school-art-club.png";
+import workshopTable from "@/assets/workshop-table.png";
+import miniCanvasArtwork from "@/assets/mini-canvas-artwork.png";
+import handprintFlowers from "@/assets/handprint-flowers.png";
+import handprintTree from "@/assets/handprint-tree.png";
+import fingerprintBalloon from "@/assets/fingerprint-balloon.png";
+import tshirtLeaves from "@/assets/tshirt-leaves.png";
+import tshirtWave from "@/assets/tshirt-wave.png";
 
 /** Real ChoraNami photography, grouped by what each image actually shows. */
 export const photos = {
-  partyTable: studioPartyTable.url,
-  outdoorParty: outdoorArtParty.url,
-  schoolClub: schoolArtClub.url,
-  workshopTable: workshopTable.url,
-  miniCanvases: miniCanvasArtwork.url,
-  handprintFlowers: handprintFlowers.url,
-  handprintTree: handprintTree.url,
-  fingerprintBalloon: fingerprintBalloon.url,
-  tshirtLeaves: tshirtLeaves.url,
-  tshirtWave: tshirtWave.url,
+  partyTable: studioPartyTable,
+  outdoorParty: outdoorArtParty,
+  schoolClub: schoolArtClub,
+  workshopTable: workshopTable,
+  miniCanvases: miniCanvasArtwork,
+  handprintFlowers: handprintFlowers,
+  handprintTree: handprintTree,
+  fingerprintBalloon: fingerprintBalloon,
+  tshirtLeaves: tshirtLeaves,
+  tshirtWave: tshirtWave,
 } as const;
 
 export const galleryPhotos = [
