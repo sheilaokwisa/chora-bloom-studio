@@ -12,6 +12,10 @@ export const Route = createFileRoute("/auth")({
     meta: [
       { title: "Sign In — ChoraNami" },
       { name: "description", content: "Sign in to ChoraNami." },
+      { property: "og:title", content: "Guardian Sign In & Sign Up | ChoraNami" },
+      { property: "og:description", content: "Access your ChoraNami guardian account and manage your child's creations." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
     links: [{ rel: "canonical", href: "/auth" }],

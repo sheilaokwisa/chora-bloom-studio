@@ -4,6 +4,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import logoAsset from "@/assets/choranami-logo.jpg.asset.json";
 import { clubNav, nav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -54,7 +55,8 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-4 lg:flex">
+          <Button asChild variant="link" className="px-0 text-brand-blue"><Link to="/auth">Guardian Sign Up</Link></Button>
           <Link to="/contact" className="btn-pill bg-primary text-primary-foreground">Book Now</Link>
         </div>
 
@@ -88,6 +90,7 @@ export function Header() {
               {item.label}
             </Link>
           ))}
+          <Button asChild variant="link" className="mt-3 px-0 text-brand-blue"><Link to="/auth" onClick={() => setOpen(false)}>Guardian Sign Up</Link></Button>
           <Link to="/contact" onClick={() => setOpen(false)} className="btn-pill mt-4 w-full bg-primary text-primary-foreground">
             Book Now
           </Link>

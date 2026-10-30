@@ -11,3 +11,4 @@
 
 - Marketplace routes use a shared Query cache and server functions; the marketplace parent renders only Outlet so detail routes remain independent.
 - Guardian records live under the managed authenticated layout; moderation and ledger actions always validate the admin role server-side.
+- Guardian exports use only authenticated, owner-scoped Query data and escape portfolio HTML and spreadsheet cells to prevent exported content execution.

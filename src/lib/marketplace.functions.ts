@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { getPublicSupabase } from "@/lib/supabase-server";
-import { calcCommission, makeOrderRef, slugify, ORDER_STATUSES, PRODUCT_STATUSES, CREATOR_STATUSES, CONSENT_PURPOSES } from "@/lib/commission";
+import { calcCommission, makeOrderRef, slugify, ORDER_STATUSES, PRODUCT_STATUSES, CREATOR_STATUSES, CONSENT_PURPOSES, COMMISSION_RATE } from "@/lib/commission";
 
 const PUBLIC_PRODUCT = "id,title,slug,description,story,price_kes,product_type,stock,cover_url,created_at,category:marketplace_categories(slug,name),creator:creator_profiles!inner(display_name,slug,status)";
 
@@ -59,8 +59,7 @@ export const createOrderRequest = createServerFn({ method: "POST" })
     const { data: p } = await supabaseAdmin.from("marketplace_products").select("id,title,price_kes,stock,status,creator_id,creator:creator_profiles(status)").eq("slug", data.slug).maybeSingle();
     if (!p || p.status !== "approved" || (p as any).creator?.status !== "approved") throw new Error("This creation is not available.");
     if (p.stock < data.quantity) throw new Error(`Only ${p.stock} available.`);
-    const { data: setting } = await supabaseAdmin.from("marketplace_settings").select("value").eq("key", "commission_rate").maybeSingle();
-    const rate = Number(setting?.value ?? 5);
+    const rate = COMMISSION_RATE;
     const total = p.price_kes * data.quantity;
     const c = calcCommission(total, rate);
     // Reserve stock (guarded on current value to avoid overselling)
@@ -105,6 +104,18 @@ export const createCreator = createServerFn({ method: "POST" })
     const { data: c, error } = await context.supabase.from("creator_profiles").insert({ guardian_id: context.userId, display_name: data.display_name, slug, bio: data.bio ?? null, interests: data.interests ?? null }).select("id").single();
     if (error) throw new Error(error.message);
     await context.supabase.from("consent_records").insert(CONSENT_PURPOSES.map((p) => ({ guardian_id: context.userId, creator_id: c.id, purpose: p.key, granted: Boolean(data.consents[p.key]) })));
+    return { ok: true };
+  });
+
+export const updateMyCreator = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ id: z.string().uuid(), display_name: z.string().trim().min(2).max(40), bio: z.string().max(400), interests: z.string().max(200) }).parse(d))
+  .handler(async ({ context, data }) => {
+    const { data: owner, error: readError } = await context.supabase.from("creator_profiles").select("id,status").eq("id", data.id).eq("guardian_id", context.userId).maybeSingle();
+    if (readError || !owner) throw new Error("Not your creator profile.");
+    if (["suspended", "closed", "rejected"].includes(owner.status)) throw new Error("Please contact ChoraNami about this profile before editing it.");
+    const { data: saved, error } = await context.supabase.from("creator_profiles").update({ display_name: data.display_name, bio: data.bio, interests: data.interests, status: "pending" }).eq("id", data.id).eq("guardian_id", context.userId).select("id").single();
+    if (error || !saved) throw new Error("Could not save this profile.");
     return { ok: true };
   });
 
@@ -268,7 +279,7 @@ export const adminUpdateOrder = createServerFn({ method: "POST" })
 
 export const adminSetCommission = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ rate: z.number().min(0).max(50) }).parse(d))
+  .inputValidator((d: unknown) => z.object({ rate: z.literal(COMMISSION_RATE) }).parse(d))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await context.supabase.from("marketplace_settings").upsert({ key: "commission_rate", value: String(data.rate) });
