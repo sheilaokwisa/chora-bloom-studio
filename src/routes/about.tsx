@@ -6,7 +6,6 @@ import { SiteLayout } from "@/components/site/Layout";
 import { PageHero } from "@/components/site/PageHero";
 import { SplashBlob } from "@/components/site/Splash";
 import logoAsset from "@/assets/choranami-logo.jpg";
-import brushesAsset from "@/assets/choranami-brushes.jpg";
 import { photos } from "@/lib/photos";
 
 export const Route = createFileRoute("/about")({
@@ -24,8 +23,7 @@ export const Route = createFileRoute("/about")({
         content: "Our story, mission and vision — every child is an artist.",
       },
       { property: "og:type", content: "article" },
-      { property: "og:image", content: brushesAsset },
-      { name: "twitter:image", content: brushesAsset },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/about" }],
   }),

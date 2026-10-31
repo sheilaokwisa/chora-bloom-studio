@@ -27,6 +27,8 @@ export const Route = createFileRoute("/faq")({
       },
       { property: "og:title", content: "ChoraNami FAQ" },
       { property: "og:description", content: "Everything you need to know before booking a ChoraNami program." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/faq" }],
     scripts: [

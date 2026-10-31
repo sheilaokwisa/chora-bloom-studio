@@ -1,4 +1,6 @@
 # ChoraNami remaining work
+- [x] Validate local assets and public nested routes; prepare conditional Vercel server build and valid sharing metadata without changing assets
+- [ ] Verify a completed Vercel production build/deployment and guardian-uploaded product image on that host (requires Vercel deployment access and external server credentials)
 - [x] Marketplace shop, product, category and creator pages
 - [x] Guardian profiles, consent, creations and orders
 - [x] Admin marketplace moderation and ledger
