@@ -8,7 +8,15 @@ import { listInbox, getInboxItem, setInboxStatus, checkIsAdmin } from "@/lib/adm
 import { InboxNavLink } from "./admin.index";
 
 export const Route = createFileRoute("/_authenticated/admin/inbox")({
-  head: () => ({ meta: [{ title: "Inbox — ChoraNami Admin" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Inbox — ChoraNami Admin" },
+    { name: "description", content: "Review and respond to ChoraNami form submissions." },
+    { property: "og:title", content: "Inbox — ChoraNami Admin" },
+    { property: "og:description", content: "ChoraNami team inbox." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: InboxPage,
 });
 

@@ -24,6 +24,8 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Book a ChoraNami program or get in touch. We reply within one business day." },
       { property: "og:title", content: "Contact ChoraNami" },
       { property: "og:description", content: "Book a program or send us a message — we'd love to hear from you." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
   }),

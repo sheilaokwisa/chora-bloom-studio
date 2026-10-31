@@ -29,6 +29,8 @@ export const Route = createFileRoute("/testimonials")({
       },
       { property: "og:title", content: "ChoraNami Reviews" },
       { property: "og:description", content: "Real stories from families and schools across Kenya." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/testimonials" }],
   }),
