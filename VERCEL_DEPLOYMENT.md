@@ -26,7 +26,9 @@ The managed Lovable Cloud service-role credential is not available for export. T
 - No page exceptions, browser console errors or broken rendered images were observed. Navigation cancelled some development prefetch requests; these were not broken rendered images.
 - Assets and favicon were not renamed, replaced, deleted or modified.
 - Removed relative `og:image`/`twitter:image` values from About, Programs, Gallery and Events. Bundled asset URLs are not valid absolute sharing URLs. No replacement sharing image is claimed; add matching absolute images only after the production origin is known.
-- Guardian-uploaded marketplace photos retain the existing approved-product backend proxy. No approved product image was rendered during this check, so its actual image bytes and Vercel behavior remain unverified.
+- Guardian-uploaded marketplace photos retain the existing approved-product backend proxy. A read-only database check found zero approved products with approved creators and a cover image, so actual uploaded image bytes and Vercel behavior remain unverified.
+- Final browser recheck: 29 public routes passed, with no broken images, console errors, page exceptions or failed network requests.
+- The automatic project build reported `build OK` at 2026-10-31 06:20:34 UTC. This is a managed project build, not a Vercel-target build.
 
 ## Release gate
 
