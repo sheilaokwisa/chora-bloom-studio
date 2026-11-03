@@ -34,6 +34,7 @@ import { Route as MarketplaceCreatorSlugRouteImport } from './routes/marketplace
 import { Route as MarketplaceProductSlugRouteImport } from './routes/marketplace.product.$slug'
 import { Route as ApiPublicGalleryImagePathRouteImport } from './routes/api/public/gallery-image.$path'
 import { Route as ApiPublicMarketplaceImagePathRouteImport } from './routes/api/public/marketplace-image.$path'
+import { Route as ApiPublicShopImagePathRouteImport } from './routes/api/public/shop-image.$path'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -162,6 +163,11 @@ const ApiPublicMarketplaceImagePathRoute =
     path: '/api/public/marketplace-image/$path',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicShopImagePathRoute = ApiPublicShopImagePathRouteImport.update({
+  id: '/api/public/shop-image/$path',
+  path: '/api/public/shop-image/$path',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -188,6 +194,7 @@ export interface FileRoutesByFullPath {
   '/clubs/$club/': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
   '/api/public/marketplace-image/$path': typeof ApiPublicMarketplaceImagePathRoute
+  '/api/public/shop-image/$path': typeof ApiPublicShopImagePathRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -213,6 +220,7 @@ export interface FileRoutesByTo {
   '/clubs/$club': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
   '/api/public/marketplace-image/$path': typeof ApiPublicMarketplaceImagePathRoute
+  '/api/public/shop-image/$path': typeof ApiPublicShopImagePathRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -241,6 +249,7 @@ export interface FileRoutesById {
   '/clubs/$club/': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
   '/api/public/marketplace-image/$path': typeof ApiPublicMarketplaceImagePathRoute
+  '/api/public/shop-image/$path': typeof ApiPublicShopImagePathRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -269,6 +278,7 @@ export interface FileRouteTypes {
     | '/clubs/$club/'
     | '/api/public/gallery-image/$path'
     | '/api/public/marketplace-image/$path'
+    | '/api/public/shop-image/$path'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -294,6 +304,7 @@ export interface FileRouteTypes {
     | '/clubs/$club'
     | '/api/public/gallery-image/$path'
     | '/api/public/marketplace-image/$path'
+    | '/api/public/shop-image/$path'
   id:
     | '__root__'
     | '/'
@@ -321,6 +332,7 @@ export interface FileRouteTypes {
     | '/clubs/$club/'
     | '/api/public/gallery-image/$path'
     | '/api/public/marketplace-image/$path'
+    | '/api/public/shop-image/$path'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -341,6 +353,7 @@ export interface RootRouteChildren {
   ClubsClubIndexRoute: typeof ClubsClubIndexRoute
   ApiPublicGalleryImagePathRoute: typeof ApiPublicGalleryImagePathRoute
   ApiPublicMarketplaceImagePathRoute: typeof ApiPublicMarketplaceImagePathRoute
+  ApiPublicShopImagePathRoute: typeof ApiPublicShopImagePathRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -520,6 +533,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMarketplaceImagePathRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/shop-image/$path': {
+      id: '/api/public/shop-image/$path'
+      path: '/api/public/shop-image/$path'
+      fullPath: '/api/public/shop-image/$path'
+      preLoaderRoute: typeof ApiPublicShopImagePathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -576,6 +596,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClubsClubIndexRoute: ClubsClubIndexRoute,
   ApiPublicGalleryImagePathRoute: ApiPublicGalleryImagePathRoute,
   ApiPublicMarketplaceImagePathRoute: ApiPublicMarketplaceImagePathRoute,
+  ApiPublicShopImagePathRoute: ApiPublicShopImagePathRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
