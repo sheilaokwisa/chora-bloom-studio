@@ -29,6 +29,7 @@ export const whatsappLink = (topic = "your clubs") =>
 export const nav = [
   { to: "/gallery", label: "Gallery" },
   { to: "/marketplace", label: "Marketplace" },
+  { to: "/shop", label: "Shop With Us" },
   { to: "/about", label: "About" },
   { to: "/events", label: "Events" },
   { to: "/contact", label: "Contact" },

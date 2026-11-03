@@ -19,6 +19,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as ProgramsRouteImport } from './routes/programs'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -83,6 +84,11 @@ const MarketplaceRoute = MarketplaceRouteImport.update({
 const ProgramsRoute = ProgramsRouteImport.update({
   id: '/programs',
   path: '/programs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -179,6 +185,7 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/programs': typeof ProgramsRoute
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -205,6 +212,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/programs': typeof ProgramsRoute
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -234,6 +242,7 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/programs': typeof ProgramsRoute
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -263,6 +272,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/marketplace'
     | '/programs'
+    | '/shop'
     | '/sitemap.xml'
     | '/testimonials'
     | '/dashboard'
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/gallery'
     | '/programs'
+    | '/shop'
     | '/sitemap.xml'
     | '/testimonials'
     | '/dashboard'
@@ -317,6 +328,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/marketplace'
     | '/programs'
+    | '/shop'
     | '/sitemap.xml'
     | '/testimonials'
     | '/_authenticated/dashboard'
@@ -346,6 +358,7 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   MarketplaceRoute: typeof MarketplaceRouteWithChildren
   ProgramsRoute: typeof ProgramsRoute
+  ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TestimonialsRoute: typeof TestimonialsRoute
   ProgrammesClubRoute: typeof ProgrammesClubRoute
@@ -426,6 +439,13 @@ declare module '@tanstack/react-router' {
       path: '/programs'
       fullPath: '/programs'
       preLoaderRoute: typeof ProgramsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -589,6 +609,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   MarketplaceRoute: MarketplaceRouteWithChildren,
   ProgramsRoute: ProgramsRoute,
+  ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TestimonialsRoute: TestimonialsRoute,
   ProgrammesClubRoute: ProgrammesClubRoute,

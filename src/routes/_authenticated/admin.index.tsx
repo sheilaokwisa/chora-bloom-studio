@@ -81,6 +81,7 @@ function AdminPage() {
         <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 pb-3 sm:px-6">
           <InboxNavLink />
           <Link to="/admin/marketplace" className="px-4 py-2 text-sm font-semibold text-brand-blue">Marketplace</Link>
+          <Link to="/admin/shop" className="px-4 py-2 text-sm font-semibold text-brand-blue">Shop</Link>
           {([
             ["overview", "Overview", Inbox],
             ["bookings", "Bookings", Calendar],
