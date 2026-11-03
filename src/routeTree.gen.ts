@@ -19,6 +19,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as ProgramsRouteImport } from './routes/programs'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -27,6 +28,7 @@ import { Route as ProgrammesClubRouteImport } from './routes/programmes.$club'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminInboxRouteImport } from './routes/_authenticated/admin.inbox'
 import { Route as AuthenticatedAdminMarketplaceRouteImport } from './routes/_authenticated/admin.marketplace'
+import { Route as AuthenticatedAdminShopRouteImport } from './routes/_authenticated/admin.shop'
 import { Route as ClubsClubIndexRouteImport } from './routes/clubs.$club.index'
 import { Route as ClubsClubSectionRouteImport } from './routes/clubs.$club.$section'
 import { Route as MarketplaceCategorySlugRouteImport } from './routes/marketplace.category.$slug'
@@ -34,6 +36,7 @@ import { Route as MarketplaceCreatorSlugRouteImport } from './routes/marketplace
 import { Route as MarketplaceProductSlugRouteImport } from './routes/marketplace.product.$slug'
 import { Route as ApiPublicGalleryImagePathRouteImport } from './routes/api/public/gallery-image.$path'
 import { Route as ApiPublicMarketplaceImagePathRouteImport } from './routes/api/public/marketplace-image.$path'
+import { Route as ApiPublicShopImagePathRouteImport } from './routes/api/public/shop-image.$path'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -84,6 +87,11 @@ const ProgramsRoute = ProgramsRouteImport.update({
   path: '/programs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -125,6 +133,11 @@ const AuthenticatedAdminMarketplaceRoute =
     path: '/admin/marketplace',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminShopRoute = AuthenticatedAdminShopRouteImport.update({
+  id: '/admin/shop',
+  path: '/admin/shop',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ClubsClubIndexRoute = ClubsClubIndexRouteImport.update({
   id: '/clubs/$club/',
   path: '/clubs/$club/',
@@ -162,6 +175,11 @@ const ApiPublicMarketplaceImagePathRoute =
     path: '/api/public/marketplace-image/$path',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicShopImagePathRoute = ApiPublicShopImagePathRouteImport.update({
+  id: '/api/public/shop-image/$path',
+  path: '/api/public/shop-image/$path',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -173,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/programs': typeof ProgramsRoute
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -180,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/marketplace/': typeof MarketplaceIndexRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/admin/marketplace': typeof AuthenticatedAdminMarketplaceRoute
+  '/admin/shop': typeof AuthenticatedAdminShopRoute
   '/clubs/$club/$section': typeof ClubsClubSectionRoute
   '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
   '/marketplace/creator/$slug': typeof MarketplaceCreatorSlugRoute
@@ -188,6 +208,7 @@ export interface FileRoutesByFullPath {
   '/clubs/$club/': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
   '/api/public/marketplace-image/$path': typeof ApiPublicMarketplaceImagePathRoute
+  '/api/public/shop-image/$path': typeof ApiPublicShopImagePathRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -198,6 +219,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/programs': typeof ProgramsRoute
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -205,6 +227,7 @@ export interface FileRoutesByTo {
   '/marketplace': typeof MarketplaceIndexRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/admin/marketplace': typeof AuthenticatedAdminMarketplaceRoute
+  '/admin/shop': typeof AuthenticatedAdminShopRoute
   '/clubs/$club/$section': typeof ClubsClubSectionRoute
   '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
   '/marketplace/creator/$slug': typeof MarketplaceCreatorSlugRoute
@@ -213,6 +236,7 @@ export interface FileRoutesByTo {
   '/clubs/$club': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
   '/api/public/marketplace-image/$path': typeof ApiPublicMarketplaceImagePathRoute
+  '/api/public/shop-image/$path': typeof ApiPublicShopImagePathRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -226,6 +250,7 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/programs': typeof ProgramsRoute
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -233,6 +258,7 @@ export interface FileRoutesById {
   '/marketplace/': typeof MarketplaceIndexRoute
   '/_authenticated/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/_authenticated/admin/marketplace': typeof AuthenticatedAdminMarketplaceRoute
+  '/_authenticated/admin/shop': typeof AuthenticatedAdminShopRoute
   '/clubs/$club/$section': typeof ClubsClubSectionRoute
   '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
   '/marketplace/creator/$slug': typeof MarketplaceCreatorSlugRoute
@@ -241,6 +267,7 @@ export interface FileRoutesById {
   '/clubs/$club/': typeof ClubsClubIndexRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
   '/api/public/marketplace-image/$path': typeof ApiPublicMarketplaceImagePathRoute
+  '/api/public/shop-image/$path': typeof ApiPublicShopImagePathRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -254,6 +281,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/marketplace'
     | '/programs'
+    | '/shop'
     | '/sitemap.xml'
     | '/testimonials'
     | '/dashboard'
@@ -261,6 +289,7 @@ export interface FileRouteTypes {
     | '/marketplace/'
     | '/admin/inbox'
     | '/admin/marketplace'
+    | '/admin/shop'
     | '/clubs/$club/$section'
     | '/marketplace/category/$slug'
     | '/marketplace/creator/$slug'
@@ -269,6 +298,7 @@ export interface FileRouteTypes {
     | '/clubs/$club/'
     | '/api/public/gallery-image/$path'
     | '/api/public/marketplace-image/$path'
+    | '/api/public/shop-image/$path'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -279,6 +309,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/gallery'
     | '/programs'
+    | '/shop'
     | '/sitemap.xml'
     | '/testimonials'
     | '/dashboard'
@@ -286,6 +317,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/admin/inbox'
     | '/admin/marketplace'
+    | '/admin/shop'
     | '/clubs/$club/$section'
     | '/marketplace/category/$slug'
     | '/marketplace/creator/$slug'
@@ -294,6 +326,7 @@ export interface FileRouteTypes {
     | '/clubs/$club'
     | '/api/public/gallery-image/$path'
     | '/api/public/marketplace-image/$path'
+    | '/api/public/shop-image/$path'
   id:
     | '__root__'
     | '/'
@@ -306,6 +339,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/marketplace'
     | '/programs'
+    | '/shop'
     | '/sitemap.xml'
     | '/testimonials'
     | '/_authenticated/dashboard'
@@ -313,6 +347,7 @@ export interface FileRouteTypes {
     | '/marketplace/'
     | '/_authenticated/admin/inbox'
     | '/_authenticated/admin/marketplace'
+    | '/_authenticated/admin/shop'
     | '/clubs/$club/$section'
     | '/marketplace/category/$slug'
     | '/marketplace/creator/$slug'
@@ -321,6 +356,7 @@ export interface FileRouteTypes {
     | '/clubs/$club/'
     | '/api/public/gallery-image/$path'
     | '/api/public/marketplace-image/$path'
+    | '/api/public/shop-image/$path'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -334,6 +370,7 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   MarketplaceRoute: typeof MarketplaceRouteWithChildren
   ProgramsRoute: typeof ProgramsRoute
+  ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TestimonialsRoute: typeof TestimonialsRoute
   ProgrammesClubRoute: typeof ProgrammesClubRoute
@@ -341,6 +378,7 @@ export interface RootRouteChildren {
   ClubsClubIndexRoute: typeof ClubsClubIndexRoute
   ApiPublicGalleryImagePathRoute: typeof ApiPublicGalleryImagePathRoute
   ApiPublicMarketplaceImagePathRoute: typeof ApiPublicMarketplaceImagePathRoute
+  ApiPublicShopImagePathRoute: typeof ApiPublicShopImagePathRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -415,6 +453,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -471,6 +516,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminMarketplaceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/shop': {
+      id: '/_authenticated/admin/shop'
+      path: '/admin/shop'
+      fullPath: '/admin/shop'
+      preLoaderRoute: typeof AuthenticatedAdminShopRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/clubs/$club/': {
       id: '/clubs/$club/'
       path: '/clubs/$club'
@@ -520,6 +572,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMarketplaceImagePathRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/shop-image/$path': {
+      id: '/api/public/shop-image/$path'
+      path: '/api/public/shop-image/$path'
+      fullPath: '/api/public/shop-image/$path'
+      preLoaderRoute: typeof ApiPublicShopImagePathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -527,6 +586,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedAdminInboxRoute: typeof AuthenticatedAdminInboxRoute
   AuthenticatedAdminMarketplaceRoute: typeof AuthenticatedAdminMarketplaceRoute
+  AuthenticatedAdminShopRoute: typeof AuthenticatedAdminShopRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
@@ -534,6 +594,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedAdminInboxRoute: AuthenticatedAdminInboxRoute,
   AuthenticatedAdminMarketplaceRoute: AuthenticatedAdminMarketplaceRoute,
+  AuthenticatedAdminShopRoute: AuthenticatedAdminShopRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 
@@ -569,6 +630,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   MarketplaceRoute: MarketplaceRouteWithChildren,
   ProgramsRoute: ProgramsRoute,
+  ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TestimonialsRoute: TestimonialsRoute,
   ProgrammesClubRoute: ProgrammesClubRoute,
@@ -576,6 +638,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClubsClubIndexRoute: ClubsClubIndexRoute,
   ApiPublicGalleryImagePathRoute: ApiPublicGalleryImagePathRoute,
   ApiPublicMarketplaceImagePathRoute: ApiPublicMarketplaceImagePathRoute,
+  ApiPublicShopImagePathRoute: ApiPublicShopImagePathRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -36,6 +36,13 @@
       "when": 1793353044397,
       "tag": "0004_harden_marketplace_moderation",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793712911672,
+      "tag": "0005_create_shop",
+      "breakpoints": true
     }
   ]
 }
