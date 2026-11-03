@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -155,7 +155,7 @@ function Page() {
             <thead><tr>{["Order", "Customer", "Total", "Date", "Order status", "Payment"].map((h) => <th key={h} className="p-2">{h}</th>)}</tr></thead>
             <tbody>
               {data.orders.map((o) => (
-                <>
+                <Fragment key={o.id}>
                   <tr key={o.id} className={`cursor-pointer border-t border-border ${o.order_status === "new" ? "font-semibold" : ""}`} onClick={() => setOpenOrder(openOrder === o.id ? null : o.id)}>
                     <td className="p-2 text-brand-blue">{o.order_number}</td>
                     <td className="p-2">{o.customer_name}<br />{o.customer_phone}{o.customer_email && <><br />{o.customer_email}</>}</td>
@@ -170,7 +170,7 @@ function Page() {
                       <ul>{o.items.map((i: any) => <li key={i.id}>{i.product_name}{i.variant_label ? ` (${i.variant_label})` : ""} × {i.quantity} @ {kes(i.unit_price)} = {kes(i.subtotal)}</li>)}</ul>
                     </td></tr>
                   )}
-                </>
+                </Fragment>
               ))}
             </tbody>
           </table>
