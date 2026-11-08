@@ -11,7 +11,10 @@ export function mergePrograms(rows: Row[]) {
   return PROGRAMS.map(p => {
     const row = rows.find(r => r.slug === p.slug);
     return p.slug === 'textile-bead-art' && row ? { ...p, title: row.title, short: row.short, description: row.description, features: row.features, cta: row.cta } : p;
-  }).concat(rows.filter(r => TEXTILE_SLUGS.slice(1).some(s => s === r.slug)).map(r => ({ ...PROGRAMS.find(p => p.slug === 'textile-bead-art') ?? PROGRAMS[0], ...r })));
+  }).concat(rows.filter(r => TEXTILE_SLUGS.slice(1).some(s => s === r.slug)).map(r => ({
+    ...(PROGRAMS.find(p => p.slug === 'textile-bead-art') ?? PROGRAMS[0]),
+    slug: r.slug, title: r.title, short: r.short, description: r.description, features: r.features, cta: r.cta,
+  })));
 }
 
 export function textileClub(club: ClubPage, rows: Row[]): ClubPage {
