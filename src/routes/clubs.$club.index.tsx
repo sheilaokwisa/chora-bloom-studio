@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { SiteLayout } from "@/components/site/Layout";
-import { ActionRow, FaqList, GalleryStrip, Heading, PhotoBox } from "@/components/site/club/ClubBlocks";
+import { ActionRow, FaqList, GalleryStrip, Heading } from "@/components/site/club/ClubBlocks";
 import { CLUB_PAGE_BY_SLUG, type ClubPage } from "@/lib/club-pages";
 import { programsQuery, textileClub } from '@/lib/textile';
 import { PageHero } from '@/components/site/PageHero';
