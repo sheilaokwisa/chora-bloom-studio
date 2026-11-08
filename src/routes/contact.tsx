@@ -11,10 +11,13 @@ import { site, whatsappLink } from "@/lib/site";
 import { photos } from "@/lib/photos";
 import { submitBooking } from "@/lib/submissions.functions";
 import { toast } from "sonner";
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { programsQuery, mergePrograms } from '@/lib/textile';
 
 type ContactSearch = { service?: string };
 
 export const Route = createFileRoute("/contact")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(programsQuery),
   validateSearch: (search: Record<string, unknown>): ContactSearch => ({
     service: typeof search.service === "string" ? search.service : undefined,
   }),
@@ -48,6 +51,8 @@ const bookingSchema = z.object({
 type BookingForm = z.infer<typeof bookingSchema>;
 
 function Contact() {
+  const { data: programmeRows } = useSuspenseQuery(programsQuery);
+  const availablePrograms = mergePrograms(programmeRows).filter(p => p.slug !== 'textile-bead-art' || programmeRows.some(r => r.slug === p.slug));
   const { service } = Route.useSearch();
   const submit = useServerFn(submitBooking);
   const [step, setStep] = useState(0);
@@ -173,7 +178,7 @@ function Contact() {
               <div className="mt-6 space-y-4">
                 {step === 0 ? (
                   <div className="grid gap-3 sm:grid-cols-2">
-                    {BOOKABLE_PROGRAMS.map((p) => (
+                    {availablePrograms.filter(p => !p.comingSoon).map((p) => (
                       <button
                         key={p.slug}
                         type="button"
@@ -226,7 +231,7 @@ function Contact() {
 
                 {step === 3 ? (
                   <div className="space-y-2 rounded-2xl bg-white/70 p-5 text-sm">
-                    <ReviewRow label="Program" value={PROGRAMS.find((p) => p.slug === form.program_slug)?.title ?? "—"} />
+                    <ReviewRow label="Program" value={availablePrograms.find((p) => p.slug === form.program_slug)?.title ?? "—"} />
                     <ReviewRow label="Name" value={form.parent_name} />
                     <ReviewRow label="Email" value={form.email} />
                     <ReviewRow label="Phone" value={form.phone} />

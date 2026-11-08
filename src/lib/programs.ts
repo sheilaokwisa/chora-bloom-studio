@@ -4,6 +4,7 @@ import { photos } from "@/lib/photos";
 import { crochetPhotos } from "@/lib/crochet-photos";
 import { fashionPhotos } from "@/lib/fashion-photos";
 import aiForTeens from "@/assets/ai-for-teens.jpg";
+import textilePhoto from "@/assets/textile-bead-art.jpg";
 
 export type Program = {
   slug: string;
@@ -23,6 +24,12 @@ export type Program = {
 };
 
 export const PROGRAMS: Program[] = [
+  {
+    slug: "textile-bead-art", title: "Textile & Bead Art", short: "Beading, embroidery and bead-and-thread artwork.",
+    description: "Children make jewellery, stitch decorative patterns and combine beads with thread on fabric.",
+    features: ["Beading Club", "Embroidery Club", "Beaded Embroidery"], cta: "Request a quote", Icon: Sparkles,
+    color: "yellow", image: textilePhoto, badge: "Textile & Bead Art", emoji: "", hue: "",
+  },
   {
     slug: "school-art-clubs",
     title: "School Art Clubs",

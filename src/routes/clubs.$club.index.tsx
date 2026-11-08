@@ -5,15 +5,18 @@ import { toast } from "sonner";
 import { SiteLayout } from "@/components/site/Layout";
 import { ActionRow, FaqList, GalleryStrip, Heading, PhotoBox } from "@/components/site/club/ClubBlocks";
 import { CLUB_PAGE_BY_SLUG, type ClubPage } from "@/lib/club-pages";
+import { programsQuery, textileClub } from '@/lib/textile';
 
 export const Route = createFileRoute("/clubs/$club/")({
-  loader: ({ params }) => {
+  loader: async ({ params, context }) => {
     const club = CLUB_PAGE_BY_SLUG[params.club];
     if (!club) throw notFound();
-    return { slug: club.slug };
+    const rows = club.slug === 'textile-bead-art' ? await context.queryClient.ensureQueryData(programsQuery) : [];
+    if (club.slug === 'textile-bead-art' && !rows.some(r => r.slug === club.slug)) throw notFound();
+    return { club: textileClub(club, rows) };
   },
   head: ({ loaderData }) => {
-    const c = loaderData ? CLUB_PAGE_BY_SLUG[loaderData.slug] : undefined;
+    const c = loaderData?.club;
     if (!c) return { meta: [{ title: "Club not found | ChoraNami" }, { name: "robots", content: "noindex" }] };
     const title = `${c.name} Club | ChoraNami Nairobi`;
     return {
@@ -34,8 +37,7 @@ export const Route = createFileRoute("/clubs/$club/")({
 });
 
 function ClubIndex() {
-  const { slug } = Route.useLoaderData();
-  const club = CLUB_PAGE_BY_SLUG[slug];
+  const { club } = Route.useLoaderData();
   return (
     <SiteLayout>
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -54,7 +56,7 @@ function ClubIndex() {
         {club.comingSoon ? <NotifyMe /> : <Sections club={club} />}
         <GalleryStrip photos={club.photos} />
         <FaqList faqs={club.faqs} />
-        {club.comingSoon ? null : <ActionRow brochureUrl={club.brochureUrl} />}
+        {club.comingSoon ? null : <ActionRow brochureUrl={club.brochureUrl} service={club.slug === 'textile-bead-art' ? club.slug : undefined} />}
       </div>
     </SiteLayout>
   );

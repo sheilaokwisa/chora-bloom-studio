@@ -28,6 +28,7 @@ import { Route as ProgrammesClubRouteImport } from './routes/programmes.$club'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminInboxRouteImport } from './routes/_authenticated/admin.inbox'
 import { Route as AuthenticatedAdminMarketplaceRouteImport } from './routes/_authenticated/admin.marketplace'
+import { Route as AuthenticatedAdminProgramsRouteImport } from './routes/_authenticated/admin.programs'
 import { Route as AuthenticatedAdminShopRouteImport } from './routes/_authenticated/admin.shop'
 import { Route as ClubsClubIndexRouteImport } from './routes/clubs.$club.index'
 import { Route as ClubsClubSectionRouteImport } from './routes/clubs.$club.$section'
@@ -133,6 +134,12 @@ const AuthenticatedAdminMarketplaceRoute =
     path: '/admin/marketplace',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminProgramsRoute =
+  AuthenticatedAdminProgramsRouteImport.update({
+    id: '/admin/programs',
+    path: '/admin/programs',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminShopRoute = AuthenticatedAdminShopRouteImport.update({
   id: '/admin/shop',
   path: '/admin/shop',
@@ -199,6 +206,7 @@ export interface FileRoutesByFullPath {
   '/marketplace/': typeof MarketplaceIndexRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/admin/marketplace': typeof AuthenticatedAdminMarketplaceRoute
+  '/admin/programs': typeof AuthenticatedAdminProgramsRoute
   '/admin/shop': typeof AuthenticatedAdminShopRoute
   '/clubs/$club/$section': typeof ClubsClubSectionRoute
   '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
@@ -227,6 +235,7 @@ export interface FileRoutesByTo {
   '/marketplace': typeof MarketplaceIndexRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/admin/marketplace': typeof AuthenticatedAdminMarketplaceRoute
+  '/admin/programs': typeof AuthenticatedAdminProgramsRoute
   '/admin/shop': typeof AuthenticatedAdminShopRoute
   '/clubs/$club/$section': typeof ClubsClubSectionRoute
   '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
@@ -258,6 +267,7 @@ export interface FileRoutesById {
   '/marketplace/': typeof MarketplaceIndexRoute
   '/_authenticated/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/_authenticated/admin/marketplace': typeof AuthenticatedAdminMarketplaceRoute
+  '/_authenticated/admin/programs': typeof AuthenticatedAdminProgramsRoute
   '/_authenticated/admin/shop': typeof AuthenticatedAdminShopRoute
   '/clubs/$club/$section': typeof ClubsClubSectionRoute
   '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
     | '/marketplace/'
     | '/admin/inbox'
     | '/admin/marketplace'
+    | '/admin/programs'
     | '/admin/shop'
     | '/clubs/$club/$section'
     | '/marketplace/category/$slug'
@@ -317,6 +328,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/admin/inbox'
     | '/admin/marketplace'
+    | '/admin/programs'
     | '/admin/shop'
     | '/clubs/$club/$section'
     | '/marketplace/category/$slug'
@@ -347,6 +359,7 @@ export interface FileRouteTypes {
     | '/marketplace/'
     | '/_authenticated/admin/inbox'
     | '/_authenticated/admin/marketplace'
+    | '/_authenticated/admin/programs'
     | '/_authenticated/admin/shop'
     | '/clubs/$club/$section'
     | '/marketplace/category/$slug'
@@ -516,6 +529,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminMarketplaceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/programs': {
+      id: '/_authenticated/admin/programs'
+      path: '/admin/programs'
+      fullPath: '/admin/programs'
+      preLoaderRoute: typeof AuthenticatedAdminProgramsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/shop': {
       id: '/_authenticated/admin/shop'
       path: '/admin/shop'
@@ -586,6 +606,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedAdminInboxRoute: typeof AuthenticatedAdminInboxRoute
   AuthenticatedAdminMarketplaceRoute: typeof AuthenticatedAdminMarketplaceRoute
+  AuthenticatedAdminProgramsRoute: typeof AuthenticatedAdminProgramsRoute
   AuthenticatedAdminShopRoute: typeof AuthenticatedAdminShopRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
@@ -594,6 +615,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedAdminInboxRoute: AuthenticatedAdminInboxRoute,
   AuthenticatedAdminMarketplaceRoute: AuthenticatedAdminMarketplaceRoute,
+  AuthenticatedAdminProgramsRoute: AuthenticatedAdminProgramsRoute,
   AuthenticatedAdminShopRoute: AuthenticatedAdminShopRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }

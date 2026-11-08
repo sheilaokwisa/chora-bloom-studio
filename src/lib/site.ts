@@ -20,6 +20,7 @@ export const clubNav = [
   { club: "art", label: "Art" },
   { club: "fashion", label: "Fashion" },
   { club: "crochet", label: "Crochet" },
+  { club: "textile-bead-art", label: "Textile & Bead Art" },
   { club: "ai-teens", label: "AI for Teens" },
 ] as const;
 

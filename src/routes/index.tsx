@@ -10,8 +10,11 @@ import { PhotoPlaceholder } from "@/components/site/Placeholder";
 import { photos, galleryPhotos } from "@/lib/photos";
 import { CLUB_PAGES } from "@/lib/club-pages";
 import { listTestimonials } from "@/lib/data.functions";
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { programsQuery, textileClub } from '@/lib/textile';
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(programsQuery),
   head: () => ({
     meta: [
       { title: "ChoraNami | Art Classes for Children in Nairobi" },
@@ -108,17 +111,19 @@ function Hero() {
 
 
 function WhatWeDo() {
+  const { data } = useSuspenseQuery(programsQuery);
+  const clubs = CLUB_PAGES.filter(c => c.slug !== 'textile-bead-art' || data.some(r => r.slug === c.slug)).map(c => textileClub(c, data));
   return (
     <section id="clubs" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6">
       <Reveal>
         <SectionTitle
           kicker="What we do"
           title="ChoraNami Clubs"
-          sub="Four clubs, each led by a trained teacher. Prices depend on group size and location, so ask us for a quote."
+          sub="Clubs for schools and families. Prices depend on group size and location, so ask us for a quote."
         />
       </Reveal>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {CLUB_PAGES.map((c) => (
+        {clubs.map((c) => (
           <Reveal key={c.slug}>
             <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card">
               {c.comingSoon ? (

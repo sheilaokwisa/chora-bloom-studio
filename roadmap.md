@@ -1,4 +1,5 @@
 # ChoraNami remaining work
+- [x] Integrate Textile & Bead Art with three areas, editable programme content and bookings; verified images/links, mobile menu/layout, admin save, real enquiry readback in Bookings and Inbox; 10 unit tests pass
 - [x] Validate local assets and public nested routes; prepare conditional Vercel server build and valid sharing metadata without changing assets
 - [ ] Verify a completed Vercel production build/deployment and guardian-uploaded product image on that host (requires Vercel deployment access and external server credentials)
 - [x] Marketplace shop, product, category and creator pages
