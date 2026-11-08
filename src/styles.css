@@ -6,7 +6,7 @@
 
 /*
  * ChoraNami design system
- * Playful, colorful, kid-first — anchored by the C$N splash logo.
+ * Premium creative studio — warm ivory, brown, brushed gold and photography.
  * All color values live as oklch tokens; components must use semantic classes.
  */
 
@@ -56,31 +56,33 @@
 
   /* Brand palette (from the redesign brief) */
   --brand-white: oklch(1 0 0);            /* #FFFFFF */
-  --brand-cream: oklch(0.978 0.008 80);   /* #FAF7F2 */
+  --brand-cream: oklch(0.975 0.014 85);
   --brand-brown: oklch(0.29 0.035 50);    /* #3B2A20 deep brown */
   --brand-warm: oklch(0.43 0.055 50);     /* #6B4A35 warm brown */
-  --brand-gold: oklch(0.72 0.13 90);      /* #C9A227 */
+  --brand-gold: oklch(0.58 0.105 80);
+  --brand-yellow: oklch(0.84 0.145 88);
+  --on-dark: oklch(0.98 0.015 85);
+  --hero-scrim: linear-gradient(90deg, color-mix(in oklab, var(--brand-brown) 94%, transparent) 0%, color-mix(in oklab, var(--brand-brown) 84%, transparent) 38%, color-mix(in oklab, var(--brand-brown) 16%, transparent) 100%);
   --brand-red: oklch(0.5 0.18 27);        /* #B3261E */
   --brand-blue: oklch(0.44 0.12 255);     /* #1F4E8C */
   --brand-ink: var(--brand-brown);
 
   /* Legacy names mapped onto the new palette so older pages follow the theme */
-  --brand-orange: var(--brand-red);
-  --brand-yellow: var(--brand-gold);
-  --brand-turquoise: var(--brand-blue);
+  --brand-orange: var(--brand-gold);
+  --brand-turquoise: var(--brand-warm);
   --brand-purple: var(--brand-warm);
 
-  --background: var(--brand-white);
+  --background: var(--brand-cream);
   --foreground: var(--brand-brown);
   --card: var(--brand-white);
   --card-foreground: var(--brand-brown);
   --popover: var(--brand-white);
   --popover-foreground: var(--brand-brown);
-  --primary: var(--brand-red);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: var(--brand-blue);
-  --secondary-foreground: oklch(1 0 0);
-  --muted: var(--brand-cream);
+  --primary: var(--brand-yellow);
+  --primary-foreground: var(--brand-brown);
+  --secondary: var(--brand-brown);
+  --secondary-foreground: var(--on-dark);
+  --muted: oklch(0.943 0.023 85);
   --muted-foreground: oklch(0.46 0.04 50);
   --accent: var(--brand-gold);
   --accent-foreground: var(--brand-brown);
@@ -88,11 +90,11 @@
   --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.91 0.012 70);
   --input: oklch(0.88 0.015 70);
-  --ring: var(--brand-blue);
+  --ring: var(--brand-gold);
   --placeholder: oklch(0.93 0.004 70);
 
   --shadow-splash: 0 1px 2px color-mix(in oklab, var(--brand-brown) 10%, transparent);
-  --shadow-card: 0 1px 2px color-mix(in oklab, var(--brand-brown) 8%, transparent);
+  --shadow-card: 0 8px 28px -12px color-mix(in oklab, var(--brand-brown) 20%, transparent);
   --shadow-glass: var(--shadow-card);
   --shadow-glow-orange: none;
 
@@ -107,7 +109,8 @@
   --color-brand-warm: var(--brand-warm);
   --color-brand-gold: var(--brand-gold);
   --color-brand-red: var(--brand-red);
-  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue: var(--brand-warm);
+  --color-on-dark: var(--on-dark);
   --color-placeholder: var(--placeholder);
 }
 
@@ -118,7 +121,7 @@
 @utility shadow-glass { box-shadow: var(--shadow-glass); }
 @utility shadow-glow-orange { box-shadow: none; }
 @utility bg-gradient-brown { background-color: var(--brand-brown); }
-@utility bg-gradient-button { background-color: var(--brand-red); }
+@utility bg-gradient-button { background-color: var(--primary); }
 @utility glass-card { background: var(--card); border: 1px solid var(--border); }
 @utility glass-dark { background: color-mix(in oklab, var(--brand-brown) 70%, transparent); border: 1px solid color-mix(in oklab, white 20%, transparent); }
 @utility btn-pill {
@@ -143,8 +146,44 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
+}
+
+/* Shared presentation treatments leave data and form behaviour untouched. */
+.site-shell main article {
+  box-shadow: var(--shadow-card);
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+.site-shell main article:hover { border-color: var(--brand-gold); }
+.site-shell main :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.studio-hero { position: relative; isolation: isolate; background: var(--brand-brown); color: var(--on-dark); }
+.studio-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hero-scrim); }
+.studio-hero > .studio-cover { position: absolute; inset: 0; z-index: -2; height: 100%; width: 100%; object-fit: cover; object-position: center 55%; }
+.studio-hero .hero-content { min-height: 440px; padding-block: 64px; }
+.studio-hero h1 { max-width: 620px; }
+.studio-kicker { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; }
+.studio-kicker::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+.studio-heading::before { content: ""; display: block; height: 3px; width: 42px; margin-bottom: 16px; background: var(--brand-gold); }
+.studio-nav a { transition: color .2s ease; }
+.studio-nav a:hover { color: var(--brand-gold); }
+.studio-gallery { grid-auto-flow: dense; }
+.studio-gallery figure:nth-child(1), .studio-gallery figure:nth-child(4) { grid-row: span 2; }
+.studio-gallery img { height: 100%; min-height: 0; }
+.studio-gallery figure { position: relative; display: flex; flex-direction: column; }
+.studio-gallery figure img { flex: 1; object-fit: cover; }
+.studio-gallery figcaption { flex: 0; background: var(--card); }
+.boutique-categories a { border-bottom: 1px solid var(--border); padding: 12px 0; }
+.boutique-categories a:hover { border-color: var(--brand-gold); }
+.club-details > section { border-top: 1px solid var(--border); padding-top: 24px; }
+@media (max-width: 639px) {
+  .studio-hero .hero-content { min-height: 440px; padding-block: 40px; }
+  .studio-hero::after { background: color-mix(in oklab, var(--brand-brown) 78%, transparent); }
+  .studio-gallery figure:nth-child(1), .studio-gallery figure:nth-child(4) { grid-row: auto; }
+  .studio-gallery img { aspect-ratio: 1; }
 }
 
 @keyframes float-slow {
