@@ -3,9 +3,10 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { getPublicSupabase } from "@/lib/supabase-server";
+import { requireCategoryAvailable } from '@/lib/category-availability';
 import { calcCommission, makeOrderRef, slugify, ORDER_STATUSES, PRODUCT_STATUSES, CREATOR_STATUSES, CONSENT_PURPOSES, COMMISSION_RATE } from "@/lib/commission";
 
-const PUBLIC_PRODUCT = "id,title,slug,description,story,price_kes,product_type,stock,cover_url,created_at,category:marketplace_categories(slug,name),creator:creator_profiles!inner(display_name,slug,status)";
+const PUBLIC_PRODUCT = "id,title,slug,description,story,price_kes,product_type,stock,cover_url,created_at,category:marketplace_categories(slug,name,status,active),creator:creator_profiles!inner(display_name,slug,status)";
 
 async function assertAdmin(sb: any, userId: string) {
   const { data } = await sb.rpc("has_role", { _user_id: userId, _role: "admin" });
@@ -14,7 +15,7 @@ async function assertAdmin(sb: any, userId: string) {
 
 // ---------- Public ----------
 export const listCategories = createServerFn({ method: "GET" }).handler(async () => {
-  const { data } = await getPublicSupabase().from("marketplace_categories").select("id,slug,name,description").order("sort_order");
+  const { data } = await getPublicSupabase().from("marketplace_categories").select("id,slug,name,description,status,active").eq('active', true).order("sort_order");
   return data ?? [];
 });
 
@@ -24,7 +25,7 @@ export const listPublicProducts = createServerFn({ method: "GET" })
     let q: any = getPublicSupabase().from("marketplace_products").select(PUBLIC_PRODUCT).eq("status", "approved").eq("creator.status", "approved").order("created_at", { ascending: false }).limit(200);
     if (data.creator) q = q.eq("creator.slug", data.creator);
     const { data: rows } = await q;
-    let list = (rows ?? []) as any[];
+    let list = ((rows ?? []) as any[]).filter(r => !r.category || (r.category.active && r.category.status === 'available'));
     if (data.category) list = list.filter((r) => r.category?.slug === data.category);
     return list as Array<{ id: string; title: string; slug: string; description: string | null; story: string | null; price_kes: number; product_type: string; stock: number; cover_url: string | null; created_at: string; category: { slug: string; name: string } | null; creator: { display_name: string; slug: string } }>;
   });
@@ -33,6 +34,7 @@ export const getPublicProduct = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => z.object({ slug: z.string().max(100) }).parse(d))
   .handler(async ({ data }) => {
     const { data: row } = await getPublicSupabase().from("marketplace_products").select(PUBLIC_PRODUCT).eq("slug", data.slug).eq("status", "approved").eq("creator.status", "approved").maybeSingle();
+    if (row?.category && !((row.category as any).active && (row.category as any).status === 'available')) return null;
     return (row ?? null) as { id: string; title: string; slug: string; description: string | null; story: string | null; price_kes: number; product_type: string; stock: number; cover_url: string | null; creator: { display_name: string; slug: string } } | null;
   });
 
@@ -56,8 +58,9 @@ export const createOrderRequest = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: p } = await supabaseAdmin.from("marketplace_products").select("id,title,price_kes,stock,status,creator_id,creator:creator_profiles(status)").eq("slug", data.slug).maybeSingle();
+    const { data: p } = await supabaseAdmin.from("marketplace_products").select("id,title,price_kes,stock,status,creator_id,category_id,category:marketplace_categories(active,status),creator:creator_profiles(status)").eq("slug", data.slug).maybeSingle();
     if (!p || p.status !== "approved" || (p as any).creator?.status !== "approved") throw new Error("This creation is not available.");
+    if (p.category_id) requireCategoryAvailable(p.category);
     if (p.stock < data.quantity) throw new Error(`Only ${p.stock} available.`);
     const rate = COMMISSION_RATE;
     const total = p.price_kes * data.quantity;
@@ -157,6 +160,8 @@ export const saveProduct = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => productInput.parse(d))
   .handler(async ({ context, data }) => {
     const sb = context.supabase;
+    const { data: category } = await sb.from('marketplace_categories').select('active,status').eq('id', data.category_id).maybeSingle();
+    requireCategoryAvailable(category);
     const { data: owner } = await sb.from("creator_profiles").select("id").eq("id", data.creator_id).eq("guardian_id", context.userId).maybeSingle();
     if (!owner) throw new Error("Not your creator profile.");
     const fields = {
@@ -205,14 +210,15 @@ export const adminMarketplace = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const sb = context.supabase;
     await assertAdmin(sb, context.userId);
-    const [creators, products, orders, settings, logs] = await Promise.all([
+    const [creators, products, orders, settings, logs, categories] = await Promise.all([
       sb.from("creator_profiles").select("id,guardian_id,display_name,slug,bio,interests,status,moderation_note,created_at").order("created_at", { ascending: false }),
       sb.from("marketplace_products").select("id,title,slug,price_kes,stock,status,rejection_reason,cover_url,description,created_at,creator:creator_profiles(display_name)").order("created_at", { ascending: false }),
       sb.from("marketplace_orders").select("*").order("created_at", { ascending: false }),
       sb.from("marketplace_settings").select("key,value"),
       sb.from("audit_logs").select("action,entity,detail,created_at").order("created_at", { ascending: false }).limit(100),
+      sb.from('marketplace_categories').select('id,name,status,active').order('sort_order'),
     ]);
-    return { creators: creators.data ?? [], products: (products.data ?? []) as any[], orders: orders.data ?? [], settings: settings.data ?? [], logs: logs.data ?? [] };
+    return { creators: creators.data ?? [], products: (products.data ?? []) as any[], orders: orders.data ?? [], settings: settings.data ?? [], logs: logs.data ?? [], categories: categories.data ?? [] };
   });
 
 export const adminSetCreatorStatus = createServerFn({ method: "POST" })
@@ -285,5 +291,16 @@ export const adminSetCommission = createServerFn({ method: "POST" })
     const { error } = await context.supabase.from("marketplace_settings").upsert({ key: "commission_rate", value: String(data.rate) });
     if (error) throw new Error(error.message);
     await audit(context.supabase, context.userId, "commission_rate_changed", "setting", "00000000-0000-0000-0000-000000000000", String(data.rate));
+    return { ok: true };
+  });
+
+export const adminSetCategoryStatus = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ id: z.string().uuid(), status: z.enum(['available', 'coming_soon']) }).parse(d))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await context.supabase.from('marketplace_categories').update({ status: data.status }).eq('id', data.id);
+    if (error) throw new Error(error.message);
+    await audit(context.supabase, context.userId, 'category_status_changed', 'category', data.id, data.status);
     return { ok: true };
   });
