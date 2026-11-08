@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useState, type ReactNode } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { SiteLayout } from "@/components/site/Layout";
 import { PhotoPlaceholder } from "@/components/site/Placeholder";
 import { photos, galleryPhotos } from "@/lib/photos";
@@ -66,7 +67,7 @@ function Reveal({ children, className }: { children: ReactNode; className?: stri
 
 function SectionTitle({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
   return (
-    <div className="max-w-2xl">
+    <div className="studio-heading max-w-2xl">
       <p className="text-sm font-semibold text-brand-gold">{kicker}</p>
       <h2 className="mt-2 font-display text-3xl font-medium text-brand-brown md:text-4xl">{title}</h2>
       {sub ? <p className="mt-3 leading-relaxed text-brand-warm">{sub}</p> : null}
@@ -76,35 +77,20 @@ function SectionTitle({ kicker, title, sub }: { kicker: string; title: string; s
 
 function Hero() {
   return (
-    <section className="mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-10 sm:px-6 md:grid-cols-12 md:items-center md:pt-16">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="md:col-span-5"
-      >
-        <p className="text-sm font-semibold text-brand-gold">Art classes in Nairobi</p>
-        <h1 className="mt-3 font-display text-4xl font-medium leading-[1.1] text-brand-brown sm:text-5xl lg:text-6xl">
-          Creative Education for Young Minds
-        </h1>
-        <p className="mt-5 max-w-md text-lg leading-relaxed text-brand-warm">
-          We teach children to draw and paint at school, at home and at parties, and we bring all the materials with us.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#clubs" className="btn-pill bg-primary text-primary-foreground">Explore Our Clubs</a>
-          <Link to="/marketplace" className="btn-pill border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white">
-            Visit the Marketplace
-          </Link>
-        </div>
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.1 }}
-        className="aspect-[4/3] overflow-hidden rounded-lg md:col-span-7"
-      >
-        <img src={photos.schoolClub} alt="Easels and paint set out for a ChoraNami school art club" className="h-full w-full object-cover" />
-      </motion.div>
+    <section className="studio-hero">
+      <img src={photos.schoolClub} alt="Easels and paint set out for a ChoraNami school art club" className="studio-cover" fetchPriority="high" />
+      <div className="hero-content mx-auto flex max-w-7xl items-center px-4 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-2xl">
+          <p className="studio-kicker text-brand-yellow">Art classes in Nairobi</p>
+          <h1 className="mt-4 font-display text-5xl font-medium leading-[1.05] text-on-dark sm:text-6xl">ChoraNami</h1>
+          <p className="mt-4 font-display text-2xl text-on-dark sm:text-3xl">Creative Education for Young Minds</p>
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-on-dark/85 sm:text-lg">We teach children to draw and paint at school, at home and at parties, and we bring all the materials with us.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg"><a href="#clubs">Explore Our Clubs <ArrowRight /></a></Button>
+            <Button asChild size="lg" variant="outline" className="border-on-dark/40 bg-transparent text-on-dark hover:bg-on-dark hover:text-brand-brown"><Link to="/marketplace">Visit the Marketplace</Link></Button>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }
@@ -122,7 +108,7 @@ function WhatWeDo() {
           sub="Clubs for schools and families. Prices depend on group size and location, so ask us for a quote."
         />
       </Reveal>
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {clubs.map((c) => (
           <Reveal key={c.slug}>
             <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card">
@@ -136,8 +122,8 @@ function WhatWeDo() {
                   <PhotoPlaceholder label={c.cover.label} />
                 )}
               </div>
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-display text-xl text-brand-brown">{c.name}</h3>
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="font-display text-2xl text-brand-brown">{c.name}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-warm">{c.line}</p>
                 <Link to="/clubs/$club" params={{ club: c.slug }} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:underline">
                   Explore <ArrowRight className="h-4 w-4" />
@@ -162,10 +148,10 @@ function GalleryPreview() {
             View the full gallery <ArrowRight className="h-4 w-4" />
           </Link>
         </Reveal>
-        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
+        <div className="studio-gallery mt-10 grid grid-cols-2 gap-4 md:auto-rows-[180px] md:grid-cols-4">
           {items.map((g) => (
             <figure key={g.url} className="overflow-hidden rounded-lg bg-card">
-              <img src={g.url} alt={g.title} loading="lazy" className="aspect-square w-full object-cover" />
+              <img src={g.url} alt={g.title} loading="lazy" className="w-full object-cover" />
               <figcaption className="px-3 py-2 text-xs text-brand-warm">{g.title}</figcaption>
             </figure>
           ))}
@@ -194,13 +180,13 @@ function Testimonials() {
       </motion.blockquote>
       {list.length > 1 ? (
         <div className="mt-8 flex items-center justify-center gap-3">
-          <button type="button" aria-label="Previous review" onClick={() => setI((v) => (v - 1 + list.length) % list.length)} className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border hover:border-brand-brown">
+          <Button variant="outline" size="icon" type="button" aria-label="Previous review" onClick={() => setI((v) => (v - 1 + list.length) % list.length)} className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border hover:border-brand-brown">
             <ChevronLeft className="h-4 w-4" />
-          </button>
+          </Button>
           <span className="text-xs text-muted-foreground">{(i % list.length) + 1} / {list.length}</span>
-          <button type="button" aria-label="Next review" onClick={() => setI((v) => (v + 1) % list.length)} className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border hover:border-brand-brown">
+          <Button variant="outline" size="icon" type="button" aria-label="Next review" onClick={() => setI((v) => (v + 1) % list.length)} className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border hover:border-brand-brown">
             <ChevronRight className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
       ) : null}
     </section>
@@ -209,14 +195,14 @@ function Testimonials() {
 
 function ClosingCta() {
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6">
-      <div className="rounded-lg bg-muted px-6 py-14 text-center md:px-16">
+    <section className="border-y border-border bg-muted px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-6 py-16 text-center md:px-16">
         <div className="mx-auto h-px w-12 bg-brand-gold" />
         <h2 className="mt-6 font-display text-3xl font-medium text-brand-brown md:text-4xl">Tell us about your school, class or party</h2>
         <p className="mx-auto mt-3 max-w-xl text-brand-warm">
           Send us a few details and we will reply within one working day with dates and a quote.
         </p>
-        <Link to="/contact" className="btn-pill mt-8 bg-primary text-primary-foreground">Request a quote</Link>
+        <Button asChild size="lg" className="mt-8"><Link to="/contact">Request a quote <ArrowRight /></Link></Button>
       </div>
     </section>
   );
