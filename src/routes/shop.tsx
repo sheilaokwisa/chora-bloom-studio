@@ -69,9 +69,9 @@ function ShopPage() {
 
   return (
     <SiteLayout>
-      <section className="border-b border-border bg-secondary/40">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-12 text-center">
-          <img src={logo} alt="ChoraNami logo" className="h-20 w-20 rounded-full object-cover" />
+      <section className="border-b border-brand-gold/30 bg-muted">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-14 text-center">
+          <img src={logo} alt="ChoraNami logo" className="h-16 w-16 rounded-md object-cover ring-1 ring-border" />
           <p className="text-sm font-semibold uppercase tracking-wide text-brand-gold">Shop With Us</p>
           <h1 className="font-display text-4xl text-brand-brown md:text-5xl">ChoraNami Creative Store</h1>
           <p className="font-display text-xl italic text-brand-warm">Imagine it. Find it. Create it.</p>
@@ -80,7 +80,7 @@ function ShopPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-8">
-        <div className="mb-6 flex flex-wrap items-center gap-3">
+        <div className="mb-8 flex flex-wrap items-center gap-3 border-b border-border pb-6">
           <div className="flex flex-wrap gap-2">
             <Button variant={cat === "all" ? "default" : "outline"} size="sm" onClick={() => setCat("all")}>All</Button>
             {data.categories.map((c) => <Button key={c.id} variant={cat === c.slug ? "default" : "outline"} size="sm" onClick={() => setCat(c.slug)}>{c.name}{c.status === "coming_soon" ? " · Soon" : ""}</Button>)}
@@ -102,12 +102,12 @@ function ShopPage() {
                     {p.image_url ? <img src={p.image_url} alt={p.name} className="aspect-[4/3] w-full object-cover" loading="lazy" />
                       : <div className="flex aspect-[4/3] items-center justify-center bg-muted px-4 text-center text-sm text-muted-foreground">Photo coming: {p.name}</div>}
                   </button>
-                  <div className="flex flex-1 flex-col gap-2 p-4">
+                  <div className="flex flex-1 flex-col gap-2 p-6">
                     <p className="text-xs uppercase tracking-wide text-muted-foreground">{c?.name}</p>
                     {p.is_original && <span className="w-fit rounded-md bg-brand-gold px-2 py-0.5 text-xs font-semibold text-brand-brown">Original ChoraNami product</span>}
                     <h2 className="font-display text-xl text-brand-brown">{p.name}</h2>
                     <p className="text-sm text-brand-warm">{p.description}</p>
-                    <div className="mt-auto flex items-center justify-between pt-2">
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">
                       <span className="font-semibold">{p.price != null ? kes(p.price) : "Price coming soon"}</span>
                       <Availability p={p} />
                     </div>
