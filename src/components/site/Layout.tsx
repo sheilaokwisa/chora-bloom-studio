@@ -5,9 +5,9 @@ import { FloatingActions } from "./FloatingActions";
 
 export function SiteLayout({ children, transparentHeader = false }: { children: ReactNode; transparentHeader?: boolean }) {
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip">
+    <div className="site-shell flex min-h-screen flex-col overflow-x-clip">
       <Header />
-      <main className={transparentHeader ? "flex-1" : "flex-1 pt-20"}>{children}</main>
+      <main className="flex-1 pt-20">{children}</main>
       <Footer />
       <FloatingActions />
     </div>

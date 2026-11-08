@@ -8,7 +8,6 @@ import "swiper/css";
 import "swiper/css/effect-cards";
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHero } from "@/components/site/PageHero";
-import { SplashBlob } from "@/components/site/Splash";
 import { PROGRAMS, programColorClasses } from "@/lib/programs";
 import { CLUB_PAGE_FOR_PROGRAM } from "@/lib/clubs";
 import { photos } from "@/lib/photos";
@@ -64,7 +63,7 @@ function Programs() {
             <a
               key={p.slug}
               href={`#${p.slug}`}
-              className="rounded-full bg-white/70 px-4 py-2 text-sm font-semibold text-brand-brown shadow-card ring-1 ring-white transition hover:bg-white hover:-translate-y-0.5"
+              className="rounded-md bg-card/90 px-4 py-2 text-sm font-semibold text-brand-brown shadow-card ring-1 ring-border transition hover:bg-card hover:-translate-y-0.5"
             >
               {p.title}
             </a>
@@ -83,12 +82,12 @@ function Programs() {
           className="h-72"
         >
           {programmes.map((p) => (
-            <SwiperSlide key={p.slug} className="!rounded-3xl overflow-hidden">
+            <SwiperSlide key={p.slug} className="!rounded-lg overflow-hidden">
               <img src={p.image} alt={p.title} className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-              <div className="absolute bottom-0 p-6 text-white">
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-brown/70 to-transparent" />
+              <div className="absolute bottom-0 p-6 text-on-dark">
                 <p className="text-xs uppercase tracking-widest text-brand-yellow">{p.badge}</p>
-                <h3 className="font-display text-2xl font-black">{p.title}</h3>
+                <h3 className="font-display text-2xl font-medium">{p.title}</h3>
               </div>
             </SwiperSlide>
           ))}
@@ -108,36 +107,35 @@ function Programs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7 }}
-              className={`relative grid gap-10 md:grid-cols-2 md:items-center scroll-mt-32 ${
+              className={`program-slab relative grid gap-10 md:grid-cols-2 md:items-center scroll-mt-32 ${
                 i % 2 ? "md:[&>*:first-child]:order-2" : ""
               }`}
             >
               <div className="relative">
-                <SplashBlob className="pointer-events-none absolute -left-8 -top-8 h-72 w-72 opacity-30" color={`var(--brand-${p.color})`} />
-                <div className="relative overflow-hidden rounded-[2rem] shadow-splash ring-1 ring-white">
-                  <img src={p.image} alt={p.title} className="h-[420px] w-full object-cover transition-transform duration-700 hover:scale-110" loading="lazy" />
+                <div className="relative overflow-hidden rounded-lg shadow-splash ring-1 ring-border">
+                  <img src={p.image} alt={p.title} className="h-[420px] w-full object-cover transition-transform duration-700 hover:scale-[1.03]" loading="lazy" />
                   <div className={`absolute top-5 left-5 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-widest ${programColorClasses[p.color]}`}>
                     {p.badge}
                   </div>
                   {p.comingSoon ? (
-                    <div className="absolute top-5 right-5 inline-flex items-center gap-1.5 rounded-full bg-brand-brown px-3 py-1.5 text-xs font-black uppercase tracking-widest text-white shadow-card animate-pulse">
+                    <div className="absolute top-5 right-5 inline-flex items-center gap-1.5 rounded-full bg-brand-brown px-3 py-1.5 text-xs font-medium uppercase tracking-widest text-on-dark shadow-card ">
                       Coming Soon
                     </div>
                   ) : null}
                 </div>
               </div>
               <div>
-                <div className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${programColorClasses[p.color]} shadow-card`}>
+                <div className={`inline-flex h-14 w-14 items-center justify-center rounded-lg ${programColorClasses[p.color]} shadow-card`}>
                   <Icon className="h-7 w-7" />
                 </div>
-                <h2 className="mt-4 font-display text-4xl font-black text-brand-brown md:text-5xl">{p.title}</h2>
+                <h2 className="mt-4 font-display text-4xl font-medium text-brand-brown md:text-5xl">{p.title}</h2>
                 {p.tagline ? (
                   <p className="mt-2 font-display text-lg font-bold text-brand-orange">{p.tagline}</p>
                 ) : null}
                 <p className="mt-3 text-lg text-foreground/75">{p.description}</p>
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                   {p.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 rounded-xl bg-white/60 p-3 text-sm shadow-card ring-1 ring-border">
+                    <li key={f} className="flex items-start gap-2 border-b border-border py-3 text-sm">
                       <Check className="mt-0.5 h-4 w-4 flex-none text-brand-turquoise" />
                       <span>{f}</span>
                     </li>
@@ -145,14 +143,14 @@ function Programs() {
                 </ul>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {p.comingSoon ? (
-                    <Link to="/contact" className="btn-pill bg-brand-brown text-white shadow-card">
+                    <Link to="/contact" className="btn-pill bg-brand-brown text-on-dark shadow-card">
                       {p.cta} <ArrowRight className="h-4 w-4" />
                     </Link>
                   ) : (
                     <Link
                       to="/contact"
                       search={{ service: p.slug }}
-                      className="btn-pill bg-gradient-button text-white shadow-glow-orange"
+                      className="btn-pill bg-primary text-primary-foreground shadow-glow-orange"
                     >
                       {p.cta} <ArrowRight className="h-4 w-4" />
                     </Link>
@@ -161,12 +159,12 @@ function Programs() {
                     <Link
                       to="/programmes/$club"
                       params={{ club: CLUB_PAGE_FOR_PROGRAM[p.slug] }}
-                      className="btn-pill bg-brand-turquoise text-white shadow-card"
+                      className="btn-pill bg-brand-turquoise text-on-dark shadow-card"
                     >
                       Explore More <ArrowRight className="h-4 w-4" />
                     </Link>
                   ) : null}
-                  <Link to="/gallery" className="btn-pill bg-white text-brand-brown ring-1 ring-border">
+                  <Link to="/gallery" className="btn-pill bg-card text-brand-brown ring-1 ring-border">
                     See it in action
                   </Link>
                 </div>

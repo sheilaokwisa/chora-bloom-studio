@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 
 type Cta = { to: string; label: string };
 
-/** Quiet page heading: small gold kicker, serif title, one line of subtext. Optional photo on the right. */
+/** Shared photographic studio cover, or an unframed editorial title band. */
 export function PageHero({
   kicker,
   title,
@@ -27,34 +28,28 @@ export function PageHero({
 }) {
   const centered = align === "center" && !image;
   return (
-    <section className="border-b border-border bg-muted">
-      <div className={`mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:py-20 ${image ? "md:grid-cols-2 md:items-center" : ""}`}>
+    <section className={image ? "studio-hero border-b border-border" : "border-b border-border bg-muted"}>
+      {image ? <img src={image} alt="" className="studio-cover" fetchPriority="high" /> : null}
+      <div className={`mx-auto max-w-7xl px-4 sm:px-6 ${image ? "hero-content flex items-center" : "py-14 md:py-20"}`}>
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className={centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}
         >
-          <p className="text-sm font-semibold text-brand-gold">{kicker}</p>
-          <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-brand-brown md:text-5xl">{title}</h1>
-          {subtitle ? <p className="mt-4 text-lg leading-relaxed text-brand-warm">{subtitle}</p> : null}
+          <p className={`studio-kicker ${image ? "text-brand-yellow" : "text-brand-gold"}`}>{kicker}</p>
+          <h1 className={`mt-4 font-display text-4xl font-medium leading-tight md:text-5xl ${image ? "text-on-dark" : "text-brand-brown"}`}>{title}</h1>
+          {subtitle ? <p className={`mt-5 max-w-xl text-lg leading-relaxed ${image ? "text-on-dark/85" : "text-brand-warm"}`}>{subtitle}</p> : null}
           {ctaPrimary || ctaSecondary || children ? (
             <div className={`mt-8 flex flex-wrap gap-3 ${centered ? "justify-center" : ""}`}>
-              {ctaPrimary ? <Link to={ctaPrimary.to} className="btn-pill bg-primary text-primary-foreground">{ctaPrimary.label}</Link> : null}
+              {ctaPrimary ? <Button asChild size="lg"><Link to={ctaPrimary.to}>{ctaPrimary.label}</Link></Button> : null}
               {ctaSecondary ? (
-                <Link to={ctaSecondary.to} className="btn-pill border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white">
-                  {ctaSecondary.label}
-                </Link>
+                <Button asChild size="lg" variant="outline" className={image ? "border-on-dark/40 bg-transparent text-on-dark hover:bg-on-dark hover:text-brand-brown" : ""}><Link to={ctaSecondary.to}>{ctaSecondary.label}</Link></Button>
               ) : null}
               {children}
             </div>
           ) : null}
         </motion.div>
-        {image ? (
-          <div className="aspect-[4/3] overflow-hidden rounded-lg">
-            <img src={image} alt="" className="h-full w-full object-cover" />
-          </div>
-        ) : null}
       </div>
     </section>
   );

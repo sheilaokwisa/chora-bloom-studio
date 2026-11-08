@@ -20,21 +20,21 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b bg-background transition-colors",
+        "fixed inset-x-0 top-0 z-50 border-b bg-background transition-colors shadow-card",
         scrolled ? "border-border" : "border-transparent",
       )}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <img src={logoAsset} alt={`${site.name} logo`} className="h-10 w-10 rounded-md object-cover" />
-          <span className="font-display text-xl font-semibold text-brand-brown">{site.name}</span>
+          <img src={logoAsset} alt={`${site.name} logo`} className="h-14 w-14 rounded-md object-cover ring-1 ring-border" />
+          <span className="font-display text-2xl font-semibold text-brand-brown">{site.name}</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-3 xl:gap-6 lg:flex" aria-label="Main">
           <div className="group relative">
-            <button type="button" className="inline-flex items-center gap-1 py-1 text-sm font-medium text-brand-warm hover:text-brand-brown">
+            <Button variant="ghost" className="h-auto gap-1 px-0 py-1 text-sm font-medium text-brand-warm">
               Clubs <ChevronDown className="h-4 w-4" />
-            </button>
+            </Button>
             <div className="invisible absolute left-0 top-full z-50 w-48 rounded-md border border-border bg-background py-2 opacity-0 shadow-card transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
               {clubNav.map((c) => (
                 <Link key={c.club} to="/clubs/$club" params={{ club: c.club }} className="block px-4 py-2 text-sm text-brand-warm hover:bg-muted hover:text-brand-brown">
@@ -55,12 +55,14 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <Button asChild variant="link" className="px-0 text-brand-blue"><Link to="/auth">Guardian Sign Up</Link></Button>
-          <Link to="/contact" className="btn-pill bg-primary text-primary-foreground">Book Now</Link>
+          <Button asChild size="lg"><Link to="/contact">Book Now</Link></Button>
         </div>
 
-        <button
+        <Button
+          variant="outline"
+          size="icon"
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -68,11 +70,11 @@ export function Header() {
           className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-brand-brown lg:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        </Button>
       </div>
 
       {open ? (
-        <nav className="border-t border-border bg-background px-4 pb-4 lg:hidden" aria-label="Mobile">
+        <nav className="max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-border bg-background px-4 pb-4 lg:hidden" aria-label="Mobile">
           <p className="pt-3 text-xs font-semibold text-brand-gold">Clubs</p>
           {clubNav.map((c) => (
             <Link key={c.club} to="/clubs/$club" params={{ club: c.club }} onClick={() => setOpen(false)} className="block border-b border-border py-3 pl-3 text-base font-medium text-brand-warm">
@@ -91,9 +93,7 @@ export function Header() {
             </Link>
           ))}
           <Button asChild variant="link" className="mt-3 px-0 text-brand-blue"><Link to="/auth" onClick={() => setOpen(false)}>Guardian Sign Up</Link></Button>
-          <Link to="/contact" onClick={() => setOpen(false)} className="btn-pill mt-4 w-full bg-primary text-primary-foreground">
-            Book Now
-          </Link>
+          <Button asChild size="lg" className="mt-4 w-full"><Link to="/contact" onClick={() => setOpen(false)}>Book Now</Link></Button>
         </nav>
       ) : null}
     </header>

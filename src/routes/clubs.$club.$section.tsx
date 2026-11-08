@@ -61,7 +61,7 @@ function SectionPage() {
         <h1 className="mt-2 font-display text-4xl font-medium text-brand-brown md:text-5xl">{s.name}</h1>
         <p className="mt-4 max-w-2xl text-lg text-brand-warm">{s.line}</p>
 
-        <div className="mt-12 grid gap-10 md:grid-cols-2">
+        <div className="club-details mt-12 grid gap-10 md:grid-cols-2">
           <section><Heading>Who it is for</Heading><p className="mt-4 text-brand-warm">{s.whoFor}</p></section>
           <section><Heading>What children do</Heading><List items={s.whatTheyDo} /></section>
           <section>

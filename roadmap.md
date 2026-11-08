@@ -1,4 +1,5 @@
 # ChoraNami remaining work
+- [x] Premium visual upgrade across shared styling, homepage, clubs, marketplace/shop, gallery, events, About and navigation; 19 public pages checked without broken images or page errors; desktop/tablet/mobile checks, menu/gallery/store controls and brochure verified; 10 existing tests pass; authenticated selling/payment flows unchanged, not rerun
 - [x] Integrate Textile & Bead Art with three areas, editable programme content and bookings; verified images/links, mobile menu/layout, admin save, real enquiry readback in Bookings and Inbox; 10 unit tests pass
 - [x] Validate local assets and public nested routes; prepare conditional Vercel server build and valid sharing metadata without changing assets
 - [ ] Verify a completed Vercel production build/deployment and guardian-uploaded product image on that host (requires Vercel deployment access and external server credentials)

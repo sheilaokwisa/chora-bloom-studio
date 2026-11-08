@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Download } from "lucide-react";
 import { PhotoPlaceholder } from "@/components/site/Placeholder";
 import type { Faq, Photo } from "@/lib/club-pages";
+import { Button } from "@/components/ui/button";
 
 export function PhotoBox({ photo, className = "aspect-[4/3]" }: { photo: Photo; className?: string }) {
   return (
@@ -16,7 +17,7 @@ export function PhotoBox({ photo, className = "aspect-[4/3]" }: { photo: Photo; 
 }
 
 export function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-2xl font-medium text-brand-brown md:text-3xl">{children}</h2>;
+  return <h2 className="studio-heading font-display text-2xl font-medium text-brand-brown md:text-3xl">{children}</h2>;
 }
 
 export function GalleryStrip({ photos }: { photos: Photo[] }) {
@@ -53,17 +54,17 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
 
 export function ActionRow({ brochureUrl, service }: { brochureUrl?: string; service?: string }) {
   return (
-    <div className="mt-16 flex flex-wrap gap-3 rounded-lg bg-muted p-8">
+    <div className="mt-16 flex flex-wrap items-center gap-3 border-y border-brand-gold/30 py-8">
       <div className="mr-auto">
         <p className="font-display text-xl text-brand-brown">Ready to book?</p>
         <p className="mt-1 text-sm text-brand-warm">Send a request and we will reply with a quote.</p>
       </div>
       {brochureUrl ? (
-        <a href={brochureUrl} target="_blank" rel="noopener noreferrer" className="btn-pill border border-brand-blue text-brand-blue">
+        <Button asChild variant="outline" size="lg"><a href={brochureUrl} target="_blank" rel="noopener noreferrer">
           <Download className="h-4 w-4" /> Download Brochure
-        </a>
+        </a></Button>
       ) : null}
-      <Link to="/contact" search={{ service }} className="btn-pill bg-primary text-primary-foreground">Book Now</Link>
+      <Button asChild size="lg"><Link to="/contact" search={{ service }}>Book Now</Link></Button>
     </div>
   );
 }
