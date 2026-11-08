@@ -15,9 +15,10 @@ import artImg from "@/assets/club-art-hero.jpg";
 import crochetImg from "@/assets/club-crochet-hero.jpg";
 import fashionImg from "@/assets/club-fashion-hero.jpg";
 import aiImg from "@/assets/club-ai-hero.jpg";
+import textileImg from '@/assets/textile-bead-art.jpg';
 
 const shopQuery = queryOptions({ queryKey: ["shop"], queryFn: () => getShop() });
-const fallbackImg: Record<string, string> = { "art-pottery": artImg, "crochet-corner": crochetImg, "fashion-essentials": fashionImg, "ai-for-teens": aiImg };
+const fallbackImg: Record<string, string> = { "art-pottery": artImg, "crochet-corner": crochetImg, "fashion-essentials": fashionImg, "ai-for-teens": aiImg, 'textile-bead-art': textileImg };
 
 export const Route = createFileRoute("/shop")({
   head: () => ({ meta: [
