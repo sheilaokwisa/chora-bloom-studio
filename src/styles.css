@@ -115,6 +115,7 @@
 }
 
 @utility text-gradient-splash { color: var(--brand-warm); font-style: italic; }
+.studio-hero .text-gradient-splash { color: var(--brand-yellow); }
 @utility bg-hero-wash { background-color: var(--brand-cream); }
 @utility shadow-splash { box-shadow: var(--shadow-splash); }
 @utility shadow-card { box-shadow: var(--shadow-card); }
@@ -151,7 +152,7 @@
 }
 
 /* Shared presentation treatments leave data and form behaviour untouched. */
-.site-shell main article {
+.site-shell main article:not(.program-slab) {
   box-shadow: var(--shadow-card);
   transition: box-shadow .25s ease, border-color .25s ease;
 }
@@ -168,6 +169,7 @@
 .studio-kicker { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; }
 .studio-kicker::before { content: ""; width: 32px; height: 1px; background: currentColor; }
 .studio-heading::before { content: ""; display: block; height: 3px; width: 42px; margin-bottom: 16px; background: var(--brand-gold); }
+.program-slab { box-shadow: none; }
 .studio-nav a { transition: color .2s ease; }
 .studio-nav a:hover { color: var(--brand-gold); }
 .studio-gallery { grid-auto-flow: dense; }

@@ -9,6 +9,7 @@ import { Autoplay, EffectFade, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/pagination";
+import { Button } from "@/components/ui/button";
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHero } from "@/components/site/PageHero";
 import { listEvents } from "@/lib/data.functions";
@@ -39,7 +40,7 @@ export const Route = createFileRoute("/events")({
   loader: ({ context }) => context.queryClient.ensureQueryData(eventsQuery),
   component: EventsPage,
   errorComponent: ({ reset }) => (
-    <div className="p-10 text-center"><p>Failed to load.</p><button onClick={reset} className="underline">Retry</button></div>
+    <div className="p-10 text-center"><p>Failed to load.</p><Button onClick={reset} className="underline">Retry</Button></div>
   ),
   notFoundComponent: () => <div className="p-10 text-center">Not found</div>,
 });
@@ -88,21 +89,21 @@ function EventsPage() {
             {featured.map((e, i) => (
               <SwiperSlide key={e.id}>
                 <div className="mx-auto max-w-6xl px-4 sm:px-6">
-                  <div className="relative overflow-hidden rounded-[2rem] shadow-splash">
+                  <div className="relative overflow-hidden rounded-lg shadow-splash">
                     <img src={e.cover_url ?? FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]} alt={e.title} className="h-[440px] w-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-8 text-white md:p-12">
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand-brown/85 via-brand-brown/40 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-8 text-on-dark md:p-12">
                       <span className="inline-flex items-center gap-2 rounded-full glass-dark px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-yellow">
                         <Sparkles className="h-3.5 w-3.5" /> Featured
                       </span>
-                      <h3 className="mt-3 font-display text-3xl font-black md:text-5xl">{e.title}</h3>
-                      <p className="mt-2 max-w-xl text-white/85">{e.description}</p>
-                      <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-white/80">
+                      <h3 className="mt-3 font-display text-3xl font-medium md:text-5xl">{e.title}</h3>
+                      <p className="mt-2 max-w-xl text-on-dark/85">{e.description}</p>
+                      <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-on-dark/80">
                         <span className="inline-flex items-center gap-2"><Calendar className="h-4 w-4" /> {format(new Date(e.starts_at), "PPP")}</span>
                         {e.location ? <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" /> {e.location}</span> : null}
                         {e.price_text ? <span className="inline-flex items-center gap-2"><Ticket className="h-4 w-4" /> {e.price_text}</span> : null}
                       </div>
-                      <Link to="/contact" search={{ service: `event:${e.slug}` }} className="btn-pill mt-5 bg-gradient-button text-white shadow-glow-orange">
+                      <Link to="/contact" search={{ service: `event:${e.slug}` }} className="btn-pill mt-5 bg-primary text-primary-foreground shadow-glow-orange">
                         Reserve a Spot <ArrowRight className="h-4 w-4" />
                       </Link>
                     </div>
@@ -118,16 +119,16 @@ function EventsPage() {
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="flex justify-center gap-2">
           {(["upcoming", "past"] as const).map((t) => (
-            <button
+            <Button variant="ghost"
               key={t}
               type="button"
               onClick={() => setTab(t)}
-              className={`rounded-full px-6 py-2.5 text-sm font-semibold capitalize transition ${
-                tab === t ? "bg-gradient-button text-white shadow-glow-orange" : "glass-card text-brand-brown/80 hover:text-brand-brown"
+              className={`rounded-md px-6 py-2.5 text-sm font-semibold capitalize transition ${
+                tab === t ? "bg-primary text-primary-foreground shadow-glow-orange" : "glass-card text-brand-brown/80 hover:text-brand-brown"
               }`}
             >
               {t} ({t === "upcoming" ? upcoming.length : past.length})
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -140,21 +141,21 @@ function EventsPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: (i % 6) * 0.06 }}
               whileHover={{ y: -6 }}
-              className="group overflow-hidden rounded-3xl bg-card shadow-card ring-1 ring-border transition hover:shadow-splash"
+              className="group overflow-hidden rounded-lg bg-card shadow-card ring-1 ring-border transition hover:shadow-splash"
             >
               <div className="relative h-48 overflow-hidden">
                 <img
                   src={e.cover_url ?? FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]}
                   alt={e.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full glass-dark px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full glass-dark px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-on-dark">
                   <Calendar className="h-3 w-3" /> {format(new Date(e.starts_at), "MMM d")}
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="font-display text-xl font-black text-brand-brown">{e.title}</h3>
+                <h3 className="font-display text-xl font-medium text-brand-brown">{e.title}</h3>
                 <p className="mt-1 line-clamp-2 text-sm text-brand-brown/70">{e.description}</p>
                 <div className="mt-4 space-y-1.5 text-xs text-brand-brown/75">
                   {e.location ? <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-brand-orange" /> {e.location}</p> : null}
