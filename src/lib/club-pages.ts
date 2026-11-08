@@ -2,6 +2,7 @@ import { photos } from "@/lib/photos";
 import { crochetPhotos } from "@/lib/crochet-photos";
 import { fashionPhotos } from "@/lib/fashion-photos";
 import brochure from "@/assets/programmes-brochure.pdf";
+import textilePhoto from "@/assets/textile-bead-art.jpg";
 
 export type Photo = { url?: string; label: string };
 export type Faq = { q: string; a: string };
@@ -23,7 +24,7 @@ export type Section = {
 };
 
 export type ClubPage = {
-  slug: "art" | "fashion" | "crochet" | "ai-teens";
+  slug: "art" | "fashion" | "crochet" | "ai-teens" | "textile-bead-art";
   name: string;
   line: string;
   intro: string;
@@ -60,6 +61,23 @@ const crochetGallery: Photo[] = Object.values(crochetPhotos)
 const B = brochure;
 
 export const CLUB_PAGES: ClubPage[] = [
+  {
+    slug: "textile-bead-art", name: "Textile & Bead Art", line: "Beading, embroidery and bead-and-thread artwork.",
+    intro: "Children make jewellery, stitch decorative patterns and combine beads with thread on fabric. Ask us about a session for your family or school.",
+    cover: { url: textilePhoto, label: "Illustrative bead jewellery, hand embroidery and beaded embroidery" },
+    photos: [{ url: textilePhoto, label: "Illustrative textile and bead craft projects" }],
+    faqs: [{ q: "How do I book?", a: "Choose a programme area and send an enquiry. We will confirm suitable activities, materials and a quote for your group." }],
+    sections: [
+      ["beading", "Beading Club", "textile-beading"],
+      ["embroidery", "Embroidery Club", "textile-embroidery"],
+      ["beaded-embroidery", "Beaded Embroidery", "textile-beaded-embroidery"],
+    ].map(([slug, name, programSlug]) => ({
+      slug, name, programSlug, line: "Hands-on bead and textile projects.", whoFor: "Children and young creators interested in making with beads and thread.",
+      whatTheyDo: [], session: ["Discuss a design", "Practise the technique with guidance", "Work on a personal piece", "Share the work and tidy up"],
+      included: ["Ask us to confirm materials and session arrangements when booking."], logistics: draftLogistics,
+      photos: [{ url: textilePhoto, label: "Illustrative bead and textile projects" }], faqs: [],
+    })),
+  },
   {
     slug: "art",
     name: "Art",

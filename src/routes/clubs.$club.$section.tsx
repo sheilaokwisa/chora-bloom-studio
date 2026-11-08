@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { SiteLayout } from "@/components/site/Layout";
 import { ActionRow, FaqList, GalleryStrip, Heading } from "@/components/site/club/ClubBlocks";
 import { CLUB_PAGE_BY_SLUG } from "@/lib/club-pages";
+import { programsQuery, textileClub } from '@/lib/textile';
 
 function find(club: string, section: string) {
   const c = CLUB_PAGE_BY_SLUG[club];
@@ -11,12 +12,17 @@ function find(club: string, section: string) {
 }
 
 export const Route = createFileRoute("/clubs/$club/$section")({
-  loader: ({ params }) => {
-    if (!find(params.club, params.section)) throw notFound();
-    return { club: params.club, section: params.section };
+  loader: async ({ params, context }) => {
+    const found = find(params.club, params.section);
+    if (!found) throw notFound();
+    const rows = params.club === 'textile-bead-art' ? await context.queryClient.ensureQueryData(programsQuery) : [];
+    const c = textileClub(found.c, rows);
+    const s = c.sections.find(s => s.slug === params.section);
+    if (!s) throw notFound();
+    return { c, s };
   },
   head: ({ loaderData }) => {
-    const f = loaderData ? find(loaderData.club, loaderData.section) : null;
+    const f = loaderData;
     if (!f) return { meta: [{ title: "Not found | ChoraNami" }, { name: "robots", content: "noindex" }] };
     const title = `${f.s.name} | ChoraNami ${f.c.name} Club`;
     return {
@@ -47,8 +53,7 @@ function List({ items }: { items: string[] }) {
 }
 
 function SectionPage() {
-  const d = Route.useLoaderData();
-  const { c, s } = find(d.club, d.section)!;
+  const { c, s } = Route.useLoaderData();
   return (
     <SiteLayout>
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">

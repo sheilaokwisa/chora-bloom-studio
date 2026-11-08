@@ -312,6 +312,7 @@ export const CLUB_BY_SLUG: Record<string, Club> = Object.fromEntries(
 export const CLUB_PAGE_FOR_PROGRAM: Record<string, string> = Object.fromEntries(
   CLUBS.map((c) => [c.programSlug, c.slug]),
 );
+CLUB_PAGE_FOR_PROGRAM['textile-bead-art'] = 'textile-bead-art';
 
 export const clubAccentClasses: Record<Club["accent"], string> = {
   orange: "bg-brand-orange text-primary-foreground",
