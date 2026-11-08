@@ -66,7 +66,7 @@ function GalleryPage() {
 
 
   const categories = useMemo(() => {
-    const set = new Set<string>(["All"]);
+    const set = new Set<string>(["All", "Textile & Bead Art"]);
     items.forEach((i) => set.add(i.category ?? "General"));
     return Array.from(set);
   }, [items]);

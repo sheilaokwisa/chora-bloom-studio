@@ -12,6 +12,8 @@ import { SplashBlob } from "@/components/site/Splash";
 import { PROGRAMS, programColorClasses } from "@/lib/programs";
 import { CLUB_PAGE_FOR_PROGRAM } from "@/lib/clubs";
 import { photos } from "@/lib/photos";
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { programsQuery, mergePrograms } from '@/lib/textile';
 
 const heroKids = photos.schoolClub;
 const heroParty = photos.outdoorParty;
@@ -19,6 +21,7 @@ const heroCanvas = photos.partyTable;
 const heroStudent = photos.miniCanvases;
 
 export const Route = createFileRoute("/programs")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(programsQuery),
   head: () => ({
     meta: [
       { title: "Programs — ChoraNami Art Experiences for Kids in Kenya" },
@@ -44,6 +47,8 @@ const iconMap: Record<string, LucideIcon> = { GraduationCap, Palette, Users, Par
 
 
 function Programs() {
+  const { data } = useSuspenseQuery(programsQuery);
+  const programmes = mergePrograms(data).filter(p => !p.slug.startsWith('textile-') || (p.slug === 'textile-bead-art' && data.some(r => r.slug === p.slug)));
   return (
     <SiteLayout transparentHeader>
       <PageHero
@@ -55,7 +60,7 @@ function Programs() {
         ctaPrimary={{ to: "/contact", label: "Book a Program" }}
       >
         <div className="flex flex-wrap justify-center gap-2">
-          {PROGRAMS.map((p) => (
+          {programmes.map((p) => (
             <a
               key={p.slug}
               href={`#${p.slug}`}
@@ -77,7 +82,7 @@ function Programs() {
           loop
           className="h-72"
         >
-          {PROGRAMS.map((p) => (
+          {programmes.map((p) => (
             <SwiperSlide key={p.slug} className="!rounded-3xl overflow-hidden">
               <img src={p.image} alt={p.title} className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
@@ -92,7 +97,7 @@ function Programs() {
 
       {/* Program showcase slabs */}
       <section className="mx-auto max-w-7xl space-y-24 px-4 py-16 sm:px-6 md:py-24">
-        {PROGRAMS.map((p, i) => {
+        {programmes.map((p, i) => {
           const Icon = p.Icon;
           void iconMap;
           return (
