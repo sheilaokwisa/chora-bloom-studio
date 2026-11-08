@@ -43,6 +43,13 @@
       "when": 1793712911672,
       "tag": "0005_create_shop",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794133115722,
+      "tag": "0006_marketplace_category_availability",
+      "breakpoints": true
     }
   ]
 }

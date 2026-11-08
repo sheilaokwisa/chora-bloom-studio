@@ -366,6 +366,7 @@ export type Database = {
           name: string
           slug: string
           sort_order: number
+          status: string
         }
         Insert: {
           active?: boolean
@@ -375,6 +376,7 @@ export type Database = {
           name: string
           slug: string
           sort_order?: number
+          status?: string
         }
         Update: {
           active?: boolean
@@ -384,6 +386,7 @@ export type Database = {
           name?: string
           slug?: string
           sort_order?: number
+          status?: string
         }
         Relationships: []
       }
