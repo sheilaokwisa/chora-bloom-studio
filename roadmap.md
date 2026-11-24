@@ -1,5 +1,6 @@
 # ChoraNami remaining work
-- [ ] Stage 2 Learning Hub Super Admin Dashboard — blocked: Stage 1 database/authentication/RLS design is still awaiting approval and has not been implemented; uploaded brief requires stopping until Stage 1 is complete
+- [ ] Stage 1 Learning Hub foundation — approved design; implement schema, roles, RLS, private file access and account/auth boundaries before Stage 2
+- [ ] Stage 2 Learning Hub Super Admin Dashboard — blocked until Stage 1 foundation is implemented and verified; uploaded brief forbids building against assumed structures
 - [x] Add independent coming-soon Textile & Bead Art categories to Shop and Marketplace with existing local photo, no products; server/database availability safeguards, disabled guardian option and separate admin activation; desktop/mobile and signed-in admin save/readback verified, 13 tests pass
 - [x] Premium visual upgrade across shared styling, homepage, clubs, marketplace/shop, gallery, events, About and navigation; 19 public pages checked without broken images or page errors; desktop/tablet/mobile checks, menu/gallery/store controls and brochure verified; 10 existing tests pass; authenticated selling/payment flows unchanged, not rerun
 - [x] Integrate Textile & Bead Art with three areas, editable programme content and bookings; verified images/links, mobile menu/layout, admin save, real enquiry readback in Bookings and Inbox; 10 unit tests pass

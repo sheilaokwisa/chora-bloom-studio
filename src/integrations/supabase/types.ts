@@ -357,6 +357,471 @@ export type Database = {
         }
         Relationships: []
       }
+      learning_classes: {
+        Row: {
+          created_at: string
+          ends_on: string | null
+          facilitator_id: string
+          id: string
+          name: string
+          program_slug: string | null
+          school_id: string
+          starts_on: string | null
+          status: string
+          term_label: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          ends_on?: string | null
+          facilitator_id: string
+          id?: string
+          name: string
+          program_slug?: string | null
+          school_id: string
+          starts_on?: string | null
+          status?: string
+          term_label: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          ends_on?: string | null
+          facilitator_id?: string
+          id?: string
+          name?: string
+          program_slug?: string | null
+          school_id?: string
+          starts_on?: string | null
+          status?: string
+          term_label?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_classes_facilitator_id_fkey"
+            columns: ["facilitator_id"]
+            isOneToOne: false
+            referencedRelation: "learning_facilitators"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_classes_program_slug_fkey"
+            columns: ["program_slug"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["slug"]
+          },
+          {
+            foreignKeyName: "learning_classes_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "learning_schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_enrollments: {
+        Row: {
+          class_id: string
+          enrolled_at: string
+          id: string
+          learner_id: string
+          status: string
+        }
+        Insert: {
+          class_id: string
+          enrolled_at?: string
+          id?: string
+          learner_id: string
+          status?: string
+        }
+        Update: {
+          class_id?: string
+          enrolled_at?: string
+          id?: string
+          learner_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_enrollments_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "learning_classes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_enrollments_learner_id_fkey"
+            columns: ["learner_id"]
+            isOneToOne: false
+            referencedRelation: "learning_learners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_facilitators: {
+        Row: {
+          active: boolean
+          created_at: string
+          display_name: string
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          display_name: string
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          display_name?: string
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      learning_learners: {
+        Row: {
+          auth_user_id: string
+          created_at: string
+          display_name: string
+          id: string
+          learner_code: string
+          school_id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          auth_user_id: string
+          created_at?: string
+          display_name: string
+          id?: string
+          learner_code: string
+          school_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          auth_user_id?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          learner_code?: string
+          school_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_learners_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "learning_schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_lessons: {
+        Row: {
+          class_id: string
+          content: string | null
+          created_at: string
+          id: string
+          sort_order: number
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          class_id: string
+          content?: string | null
+          created_at?: string
+          id?: string
+          sort_order?: number
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          class_id?: string
+          content?: string | null
+          created_at?: string
+          id?: string
+          sort_order?: number
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_lessons_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "learning_classes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_portfolio_items: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          learner_id: string
+          storage_key: string | null
+          submission_id: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          learner_id: string
+          storage_key?: string | null
+          submission_id?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          learner_id?: string
+          storage_key?: string | null
+          submission_id?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_portfolio_items_learner_id_fkey"
+            columns: ["learner_id"]
+            isOneToOne: false
+            referencedRelation: "learning_learners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_portfolio_items_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "learning_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_progress: {
+        Row: {
+          facilitator_notes: string | null
+          id: string
+          learner_id: string
+          lesson_id: string
+          progress_state: string
+          recorded_by: string | null
+          updated_at: string
+        }
+        Insert: {
+          facilitator_notes?: string | null
+          id?: string
+          learner_id: string
+          lesson_id: string
+          progress_state?: string
+          recorded_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          facilitator_notes?: string | null
+          id?: string
+          learner_id?: string
+          lesson_id?: string
+          progress_state?: string
+          recorded_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_progress_learner_id_fkey"
+            columns: ["learner_id"]
+            isOneToOne: false
+            referencedRelation: "learning_learners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_progress_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "learning_lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_progress_recorded_by_fkey"
+            columns: ["recorded_by"]
+            isOneToOne: false
+            referencedRelation: "learning_facilitators"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_resources: {
+        Row: {
+          created_at: string
+          id: string
+          lesson_id: string
+          media_type: string
+          sort_order: number
+          storage_key: string
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          lesson_id: string
+          media_type: string
+          sort_order?: number
+          storage_key: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          lesson_id?: string
+          media_type?: string
+          sort_order?: number
+          storage_key?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_resources_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "learning_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_roles: {
+        Row: {
+          assigned_at: string
+          assigned_by: string
+          id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          assigned_at?: string
+          assigned_by: string
+          id?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          assigned_at?: string
+          assigned_by?: string
+          id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      learning_schools: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      learning_submissions: {
+        Row: {
+          body_text: string | null
+          created_at: string
+          facilitator_feedback: string | null
+          id: string
+          learner_id: string
+          lesson_id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          storage_key: string | null
+          submitted_at: string
+          updated_at: string
+        }
+        Insert: {
+          body_text?: string | null
+          created_at?: string
+          facilitator_feedback?: string | null
+          id?: string
+          learner_id: string
+          lesson_id: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          storage_key?: string | null
+          submitted_at?: string
+          updated_at?: string
+        }
+        Update: {
+          body_text?: string | null
+          created_at?: string
+          facilitator_feedback?: string | null
+          id?: string
+          learner_id?: string
+          lesson_id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          storage_key?: string | null
+          submitted_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_submissions_learner_id_fkey"
+            columns: ["learner_id"]
+            isOneToOne: false
+            referencedRelation: "learning_learners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_submissions_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "learning_lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_submissions_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "learning_facilitators"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       marketplace_categories: {
         Row: {
           active: boolean
@@ -1030,6 +1495,33 @@ export type Database = {
         }
         Returns: boolean
       }
+      learning_can_manage_object: { Args: { _path: string }; Returns: boolean }
+      learning_can_read_lesson: {
+        Args: { _lesson_id: string }
+        Returns: boolean
+      }
+      learning_can_read_object: { Args: { _path: string }; Returns: boolean }
+      learning_can_upload_object: { Args: { _path: string }; Returns: boolean }
+      learning_current_learner_id: { Args: never; Returns: string }
+      learning_facilitator_can_access_learner: {
+        Args: { _learner_id: string }
+        Returns: boolean
+      }
+      learning_facilitator_can_access_lesson: {
+        Args: { _learner_id: string; _lesson_id: string }
+        Returns: boolean
+      }
+      learning_has_role: { Args: { _role: string }; Returns: boolean }
+      learning_is_admin: { Args: never; Returns: boolean }
+      learning_is_class_facilitator: {
+        Args: { _class_id: string }
+        Returns: boolean
+      }
+      learning_is_enrolled_in_class: {
+        Args: { _class_id: string }
+        Returns: boolean
+      }
+      learning_try_uuid: { Args: { _value: string }; Returns: string }
     }
     Enums: {
       app_role: "admin" | "editor" | "viewer"
