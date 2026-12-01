@@ -1,6 +1,6 @@
 # ChoraNami remaining work
-- [ ] Stage 1 Learning Hub foundation — approved design; implement schema, roles, RLS, private file access and account/auth boundaries before Stage 2
-- [ ] Stage 2 Learning Hub Super Admin Dashboard — blocked until Stage 1 foundation is implemented and verified; uploaded brief forbids building against assumed structures
+- [ ] Stage 1 Learning Hub security verification — audit the existing 11 tables, RLS policies, facilitator access, learner isolation, and private storage; preserve all existing schema and keep learner sign-in disabled
+- [ ] Stage 2 Learning Hub Super Admin Dashboard — build only after Stage 1 access checks pass; include schools, learners, facilitators, programmes, classes/terms, lessons/materials, assignments/projects, attendance and progress; keep AI for Teens as the only active learner programme
 - [x] Add independent coming-soon Textile & Bead Art categories to Shop and Marketplace with existing local photo, no products; server/database availability safeguards, disabled guardian option and separate admin activation; desktop/mobile and signed-in admin save/readback verified, 13 tests pass
 - [x] Premium visual upgrade across shared styling, homepage, clubs, marketplace/shop, gallery, events, About and navigation; 19 public pages checked without broken images or page errors; desktop/tablet/mobile checks, menu/gallery/store controls and brochure verified; 10 existing tests pass; authenticated selling/payment flows unchanged, not rerun
 - [x] Integrate Textile & Bead Art with three areas, editable programme content and bookings; verified images/links, mobile menu/layout, admin save, real enquiry readback in Bookings and Inbox; 10 unit tests pass
