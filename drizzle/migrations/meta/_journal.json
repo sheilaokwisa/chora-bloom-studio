@@ -57,6 +57,13 @@
       "when": 1795522858789,
       "tag": "0007_create_learning_hub_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796651193805,
+      "tag": "0008_verify_learning_hub_access",
+      "breakpoints": true
     }
   ]
 }

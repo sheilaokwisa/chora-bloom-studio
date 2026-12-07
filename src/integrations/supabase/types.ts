@@ -24,6 +24,7 @@ export type Database = {
           entity_id: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -63,6 +64,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           child_age?: string | null
@@ -119,6 +121,7 @@ export type Database = {
           purpose: string
           terms_version: string
         }
+        ComputedFields: never
         Insert: {
           creator_id: string
           decided_at?: string
@@ -160,6 +163,7 @@ export type Database = {
           subject: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -200,6 +204,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -246,6 +251,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           capacity?: number | null
           cover_url?: string | null
@@ -293,6 +299,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           category?: string
@@ -329,6 +336,7 @@ export type Database = {
           url: string
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           category?: string
@@ -371,6 +379,7 @@ export type Database = {
           term_label: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ends_on?: string | null
@@ -429,6 +438,7 @@ export type Database = {
           learner_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           enrolled_at?: string
@@ -469,6 +479,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -498,6 +509,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_user_id: string
           created_at?: string
@@ -539,6 +551,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           content?: string | null
@@ -580,6 +593,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -627,6 +641,7 @@ export type Database = {
           recorded_by: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           facilitator_notes?: string | null
           id?: string
@@ -679,6 +694,7 @@ export type Database = {
           storage_key: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -715,6 +731,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by: string
@@ -739,6 +756,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -770,6 +788,7 @@ export type Database = {
           submitted_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body_text?: string | null
           created_at?: string
@@ -833,6 +852,7 @@ export type Database = {
           sort_order: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -878,6 +898,7 @@ export type Database = {
           unit_price_kes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           buyer_contact: string
           buyer_name: string
@@ -959,6 +980,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           category_id?: string | null
@@ -1019,6 +1041,7 @@ export type Database = {
           key: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           value: string
@@ -1038,6 +1061,7 @@ export type Database = {
           subscribed_at: string
           unsubscribed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           email: string
           id?: string
@@ -1065,6 +1089,7 @@ export type Database = {
           order_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           changed_by?: string | null
           created_at?: string
@@ -1099,6 +1124,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -1131,6 +1157,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -1177,6 +1204,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           coming_soon_message?: string | null
           created_at?: string
@@ -1217,6 +1245,7 @@ export type Database = {
           variant_id: string | null
           variant_label: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           order_id: string
@@ -1279,6 +1308,7 @@ export type Database = {
           total_amount: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_email?: string | null
@@ -1321,6 +1351,7 @@ export type Database = {
           variant_name: string
           variant_value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1366,6 +1397,7 @@ export type Database = {
           stock_quantity: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           availability_status?: string
           category_id: string
@@ -1422,6 +1454,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -1457,6 +1490,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1484,6 +1518,7 @@ export type Database = {
           summary: string | null
           type: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -1502,7 +1537,10 @@ export type Database = {
       }
       learning_can_read_object: { Args: { _path: string }; Returns: boolean }
       learning_can_upload_object: { Args: { _path: string }; Returns: boolean }
-      learning_current_learner_id: { Args: never; Returns: string }
+      learning_current_learner_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       learning_facilitator_can_access_learner: {
         Args: { _learner_id: string }
         Returns: boolean
@@ -1512,7 +1550,7 @@ export type Database = {
         Returns: boolean
       }
       learning_has_role: { Args: { _role: string }; Returns: boolean }
-      learning_is_admin: { Args: never; Returns: boolean }
+      learning_is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       learning_is_class_facilitator: {
         Args: { _class_id: string }
         Returns: boolean
