@@ -540,35 +540,92 @@ export type Database = {
           },
         ]
       }
-      learning_lessons: {
+      learning_lesson_approval_history: {
         Row: {
-          class_id: string
-          content: string | null
+          acted_by: string | null
+          action: string
           created_at: string
           id: string
+          lesson_id: string
+          notes: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          acted_by?: string | null
+          action: string
+          created_at?: string
+          id?: string
+          lesson_id: string
+          notes?: string | null
+        }
+        Update: {
+          acted_by?: string | null
+          action?: string
+          created_at?: string
+          id?: string
+          lesson_id?: string
+          notes?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_lesson_approval_history_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "learning_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_lessons: {
+        Row: {
+          approval_status: string
+          class_id: string | null
+          content: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          module_id: string
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           sort_order: number
           status: string
+          submitted_at: string | null
           title: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
-          class_id: string
+          approval_status?: string
+          class_id?: string | null
           content?: string | null
           created_at?: string
+          created_by?: string | null
           id?: string
+          module_id: string
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           sort_order?: number
           status?: string
+          submitted_at?: string | null
           title: string
           updated_at?: string
         }
         Update: {
-          class_id?: string
+          approval_status?: string
+          class_id?: string | null
           content?: string | null
           created_at?: string
+          created_by?: string | null
           id?: string
+          module_id?: string
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           sort_order?: number
           status?: string
+          submitted_at?: string | null
           title?: string
           updated_at?: string
         }
@@ -579,6 +636,88 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "learning_classes"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_lessons_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "learning_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_module_tutor_assignments: {
+        Row: {
+          assigned_at: string
+          assigned_by: string
+          id: string
+          module_id: string
+          tutor_user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_at?: string
+          assigned_by?: string
+          id?: string
+          module_id: string
+          tutor_user_id: string
+        }
+        Update: {
+          assigned_at?: string
+          assigned_by?: string
+          id?: string
+          module_id?: string
+          tutor_user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_module_tutor_assignments_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "learning_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_modules: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          program_slug: string
+          sort_order: number
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          program_slug: string
+          sort_order?: number
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          program_slug?: string
+          sort_order?: number
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_modules_program_slug_fkey"
+            columns: ["program_slug"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["slug"]
           },
         ]
       }
@@ -687,30 +826,36 @@ export type Database = {
       learning_resources: {
         Row: {
           created_at: string
+          external_url: string | null
           id: string
-          lesson_id: string
+          lesson_id: string | null
           media_type: string
+          module_id: string | null
           sort_order: number
-          storage_key: string
+          storage_key: string | null
           title: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
+          external_url?: string | null
           id?: string
-          lesson_id: string
+          lesson_id?: string | null
           media_type: string
+          module_id?: string | null
           sort_order?: number
-          storage_key: string
+          storage_key?: string | null
           title: string
         }
         Update: {
           created_at?: string
+          external_url?: string | null
           id?: string
-          lesson_id?: string
+          lesson_id?: string | null
           media_type?: string
+          module_id?: string | null
           sort_order?: number
-          storage_key?: string
+          storage_key?: string | null
           title?: string
         }
         Relationships: [
@@ -719,6 +864,13 @@ export type Database = {
             columns: ["lesson_id"]
             isOneToOne: false
             referencedRelation: "learning_lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_resources_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "learning_modules"
             referencedColumns: ["id"]
           },
         ]
@@ -1559,7 +1711,23 @@ export type Database = {
         Args: { _class_id: string }
         Returns: boolean
       }
+      learning_list_registered_users: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          email: string
+          user_id: string
+        }[]
+      }
       learning_try_uuid: { Args: { _value: string }; Returns: string }
+      review_learning_lesson: {
+        Args: { _decision: string; _lesson_id: string; _notes?: string }
+        Returns: undefined
+      }
+      submit_learning_lesson_for_review: {
+        Args: { _lesson_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "editor" | "viewer"
