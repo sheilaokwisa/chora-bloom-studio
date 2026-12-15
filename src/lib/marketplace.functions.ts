@@ -126,6 +126,13 @@ export const setConsent = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ creator_id: z.string().uuid(), purpose: z.enum(["display", "sale", "promotion"]), granted: z.boolean() }).parse(d))
   .handler(async ({ context, data }) => {
+    const { data: creator, error: ownerError } = await context.supabase
+      .from("creator_profiles")
+      .select("id")
+      .eq("id", data.creator_id)
+      .eq("guardian_id", context.userId)
+      .maybeSingle();
+    if (ownerError || !creator) throw new Error("Not your creator profile.");
     const { error } = await context.supabase.from("consent_records").insert({ guardian_id: context.userId, ...data });
     if (error) throw new Error(error.message);
     // Withdrawing required consent hides the profile pending review.
@@ -227,7 +234,19 @@ export const adminSetCreatorStatus = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     if (data.status === "approved") {
-      const { data: cons } = await context.supabase.from("consent_records").select("purpose,granted,decided_at").eq("creator_id", data.id).order("decided_at");
+      const { data: creator, error: creatorError } = await context.supabase
+        .from("creator_profiles")
+        .select("guardian_id")
+        .eq("id", data.id)
+        .maybeSingle();
+      if (creatorError || !creator) throw new Error("Creator profile not found.");
+      const { data: cons, error: consentError } = await context.supabase
+        .from("consent_records")
+        .select("purpose,granted,decided_at")
+        .eq("creator_id", data.id)
+        .eq("guardian_id", creator.guardian_id)
+        .order("decided_at");
+      if (consentError) throw new Error("Could not verify guardian consent.");
       const latest: Record<string, boolean> = {};
       for (const c of cons ?? []) latest[c.purpose] = c.granted;
       if (!latest.display || !latest.sale) throw new Error("Guardian consent for display and sale is not recorded.");

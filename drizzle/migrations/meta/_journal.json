@@ -64,6 +64,13 @@
       "when": 1796651193805,
       "tag": "0008_verify_learning_hub_access",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797327644421,
+      "tag": "0009_harden_selected_marketplace_access",
+      "breakpoints": true
     }
   ]
 }

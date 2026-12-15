@@ -16,3 +16,4 @@
 - Textile club copy and activity lists are sourced from existing programs rows; shared programme Query data connects public pages, booking choices and admin edits without a parallel content store.
 - Public visual treatments use shared semantic tokens and site-shell styles; photographic headers reuse existing local assets so presentation changes do not alter data or workflows.
 - Shop and Marketplace category availability is independently persisted; marketplace server checks and database triggers enforce availability for creations and purchases, while owner/admin reads remain intact.
+- Public image proxy eligibility is decided by shared pure helpers and focused tests, so gallery publication and seller-folder ownership stay consistent across handlers.

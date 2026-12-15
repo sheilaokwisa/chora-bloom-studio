@@ -1,4 +1,5 @@
 # ChoraNami remaining work
+- [ ] Fix the three order-stock risks after approval to reduce stock only when an admin confirms an order; keep guest order requests available
 - [ ] Stage 1 Learning Hub security verification — audit the existing 11 tables, RLS policies, facilitator access, learner isolation, and private storage; preserve all existing schema and keep learner sign-in disabled
 - [ ] Stage 2 Learning Hub Super Admin Dashboard — build only after Stage 1 access checks pass; include schools, learners, facilitators, programmes, classes/terms, lessons/materials, assignments/projects, attendance and progress; keep AI for Teens as the only active learner programme
 - [ ] Restore the original ChoraNami logo as a real local project asset and update only the shared header import/display; verify local build and report changed files

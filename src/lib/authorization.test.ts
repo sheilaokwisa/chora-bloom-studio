@@ -15,6 +15,7 @@ let admin: SupabaseClient, anon: SupabaseClient, g1: SupabaseClient, g2: Supabas
 const users: string[] = [];
 const tag = Math.random().toString(36).slice(2, 8);
 let ownCreatorId = '';
+let protectedAdminId = '';
 
 async function guardian(n: number) {
   const email = `authz-${tag}-${n}@example.com`, password = `Pw-${tag}-${n}-x9!`;
@@ -36,10 +37,14 @@ before(async () => {
   const { data, error } = await admin.from('creator_profiles').insert({ guardian_id: a.id, display_name: 'Authz child', slug: `authz-${tag}`, status: 'approved' }).select('id').single();
   if (error) throw error;
   ownCreatorId = data.id;
+  const { data: adminRows, error: roleError } = await admin.from('user_roles').select('user_id').eq('role', 'admin').limit(1);
+  if (roleError) throw roleError;
+  protectedAdminId = adminRows?.[0]?.user_id ?? '';
 });
 
 after(async () => {
   if (skip) return;
+  await admin.from('marketplace_orders').delete().like('order_ref', `AUTHZ-${tag}%`);
   await admin.from('marketplace_products').delete().like('slug', `authz-${tag}%`);
   await admin.from('creator_profiles').delete().in('guardian_id', users);
   for (const id of users) await admin.auth.admin.deleteUser(id);
@@ -56,6 +61,32 @@ test('Signed-in users cannot make themselves admin', { skip }, async () => {
 test('Visitors cannot read marketplace settings', { skip }, async () => {
   const { data } = await anon.from('marketplace_settings').select('*');
   strictEqual((data ?? []).length, 0);
+});
+
+test('Public clients cannot insert marketplace ledger rows with paid status', { skip }, async () => {
+  const row = {
+    order_ref: `AUTHZ-${tag}-paid`, product_title: 'Security test item', unit_price_kes: 1000,
+    quantity: 1, total_kes: 1000, commission_rate: 5, commission_kes: 50,
+    creator_share_kes: 950, buyer_name: 'Test buyer', buyer_contact: '0700000000', payment_status: 'paid',
+  };
+  const publicInsert = await anon.from('marketplace_orders').insert(row);
+  const signedInInsert = await g1.from('marketplace_orders').insert({ ...row, order_ref: `AUTHZ-${tag}-signed` });
+  strictEqual(publicInsert.error !== null, true);
+  strictEqual(signedInInsert.error !== null, true);
+});
+
+test('Guardians cannot record consent for another guardian\'s creator', { skip }, async () => {
+  const { error } = await g2.from('consent_records').insert({
+    guardian_id: await uid(g2), creator_id: ownCreatorId, purpose: 'sale', granted: true,
+  });
+  strictEqual(error !== null, true);
+});
+
+test('Guardians cannot inspect another account\'s admin role', { skip }, async () => {
+  if (!protectedAdminId) throw new Error('An existing admin account is required for this check.');
+  const { data, error } = await g1.rpc('has_role', { _user_id: protectedAdminId, _role: 'admin' });
+  strictEqual(error, null);
+  strictEqual(data, false);
 });
 
 test('Guardians can add a pending child profile', { skip }, async () => {
