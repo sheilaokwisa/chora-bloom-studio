@@ -498,6 +498,119 @@ export type Database = {
         }
         Relationships: []
       }
+      learning_guardian_consents: {
+        Row: {
+          decided_at: string
+          granted: boolean
+          id: string
+          learner_guardian_id: string
+          purpose: string
+          recorded_by: string | null
+          terms_version: string
+        }
+        ComputedFields: never
+        Insert: {
+          decided_at?: string
+          granted: boolean
+          id?: string
+          learner_guardian_id: string
+          purpose: string
+          recorded_by?: string | null
+          terms_version: string
+        }
+        Update: {
+          decided_at?: string
+          granted?: boolean
+          id?: string
+          learner_guardian_id?: string
+          purpose?: string
+          recorded_by?: string | null
+          terms_version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_guardian_consents_learner_guardian_id_fkey"
+            columns: ["learner_guardian_id"]
+            isOneToOne: false
+            referencedRelation: "learning_learner_guardians"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_guardians: {
+        Row: {
+          auth_user_id: string | null
+          created_at: string
+          email: string | null
+          guardian_name: string
+          id: string
+          phone: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth_user_id?: string | null
+          created_at?: string
+          email?: string | null
+          guardian_name: string
+          id?: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          auth_user_id?: string | null
+          created_at?: string
+          email?: string | null
+          guardian_name?: string
+          id?: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      learning_learner_guardians: {
+        Row: {
+          created_at: string
+          guardian_id: string
+          id: string
+          is_primary_contact: boolean
+          learner_id: string
+          relationship: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          guardian_id: string
+          id?: string
+          is_primary_contact?: boolean
+          learner_id: string
+          relationship: string
+        }
+        Update: {
+          created_at?: string
+          guardian_id?: string
+          id?: string
+          is_primary_contact?: boolean
+          learner_id?: string
+          relationship?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_learner_guardians_guardian_id_fkey"
+            columns: ["guardian_id"]
+            isOneToOne: false
+            referencedRelation: "learning_guardians"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_learner_guardians_learner_id_fkey"
+            columns: ["learner_id"]
+            isOneToOne: false
+            referencedRelation: "learning_learners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       learning_learners: {
         Row: {
           auth_user_id: string
@@ -639,6 +752,210 @@ export type Database = {
           },
           {
             foreignKeyName: "learning_lessons_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "learning_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_module_access: {
+        Row: {
+          access_status: string
+          admin_notes: string | null
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          id: string
+          learner_id: string
+          module_id: string
+          payment_id: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_status?: string
+          admin_notes?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          id?: string
+          learner_id: string
+          module_id: string
+          payment_id?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          access_status?: string
+          admin_notes?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          id?: string
+          learner_id?: string
+          module_id?: string
+          payment_id?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_module_access_learner_id_fkey"
+            columns: ["learner_id"]
+            isOneToOne: false
+            referencedRelation: "learning_learners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_module_access_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "learning_modules"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_module_access_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "learning_module_payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_module_access_payment_match_fkey"
+            columns: ["payment_id", "learner_id", "module_id"]
+            isOneToOne: false
+            referencedRelation: "learning_module_payments"
+            referencedColumns: ["id", "learner_id", "module_id"]
+          },
+        ]
+      }
+      learning_module_access_history: {
+        Row: {
+          access_id: string
+          changed_at: string
+          changed_by: string | null
+          event_type: string
+          id: string
+          new_record: Json | null
+          old_record: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          access_id: string
+          changed_at?: string
+          changed_by?: string | null
+          event_type: string
+          id?: string
+          new_record?: Json | null
+          old_record?: Json | null
+        }
+        Update: {
+          access_id?: string
+          changed_at?: string
+          changed_by?: string | null
+          event_type?: string
+          id?: string
+          new_record?: Json | null
+          old_record?: Json | null
+        }
+        Relationships: []
+      }
+      learning_module_payment_history: {
+        Row: {
+          changed_at: string
+          changed_by: string | null
+          event_type: string
+          id: string
+          new_record: Json | null
+          old_record: Json | null
+          payment_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          changed_at?: string
+          changed_by?: string | null
+          event_type: string
+          id?: string
+          new_record?: Json | null
+          old_record?: Json | null
+          payment_id: string
+        }
+        Update: {
+          changed_at?: string
+          changed_by?: string | null
+          event_type?: string
+          id?: string
+          new_record?: Json | null
+          old_record?: Json | null
+          payment_id?: string
+        }
+        Relationships: []
+      }
+      learning_module_payments: {
+        Row: {
+          admin_notes: string | null
+          amount: number
+          created_at: string
+          currency: string
+          id: string
+          learner_id: string
+          module_id: string
+          payment_date: string | null
+          payment_method: string
+          payment_reference: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          updated_at: string
+          verification_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_notes?: string | null
+          amount: number
+          created_at?: string
+          currency?: string
+          id?: string
+          learner_id: string
+          module_id: string
+          payment_date?: string | null
+          payment_method: string
+          payment_reference?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          updated_at?: string
+          verification_status?: string
+        }
+        Update: {
+          admin_notes?: string | null
+          amount?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          learner_id?: string
+          module_id?: string
+          payment_date?: string | null
+          payment_method?: string
+          payment_reference?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          updated_at?: string
+          verification_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_module_payments_learner_id_fkey"
+            columns: ["learner_id"]
+            isOneToOne: false
+            referencedRelation: "learning_learners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_module_payments_module_id_fkey"
             columns: ["module_id"]
             isOneToOne: false
             referencedRelation: "learning_modules"
@@ -1675,6 +1992,15 @@ export type Database = {
       }
     }
     Functions: {
+      admin_link_learning_guardian: {
+        Args: {
+          p_guardian_id: string
+          p_is_primary_contact?: boolean
+          p_learner_id: string
+          p_relationship: string
+        }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
