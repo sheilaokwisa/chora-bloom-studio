@@ -83,6 +83,7 @@ function AdminPage() {
           <Link to="/admin/marketplace" className="px-4 py-2 text-sm font-semibold text-brand-blue">Marketplace</Link>
           <Link to="/admin/shop" className="px-4 py-2 text-sm font-semibold text-brand-blue">Shop</Link>
           <Link to="/admin/programs" className="px-4 py-2 text-sm font-semibold text-brand-blue">Programmes</Link>
+          <Link to="/admin/learning-hub" className="px-4 py-2 text-sm font-semibold text-brand-blue">Learning Hub</Link>
           {([
             ["overview", "Overview", Inbox],
             ["bookings", "Bookings", Calendar],

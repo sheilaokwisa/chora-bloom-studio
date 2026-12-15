@@ -49,7 +49,7 @@ function Page() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 text-brand-brown">
-      <nav className="flex flex-wrap gap-5 text-brand-blue"><Link to="/admin">Admin overview</Link><Link to="/admin/inbox">Inbox</Link><Link to="/admin/marketplace">Marketplace</Link><Link to="/shop">View shop</Link></nav>
+      <nav className="flex flex-wrap gap-5 text-brand-blue"><Link to="/admin">Admin overview</Link><Link to="/admin/inbox">Inbox</Link><Link to="/admin/marketplace">Marketplace</Link><Link to="/admin/learning-hub">Learning Hub</Link><Link to="/shop">View shop</Link></nav>
       <h1 className="font-display text-3xl">Shop management</h1>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
         {([["Total products", s.totalProducts], ["Active products", s.activeProducts], ["Out of stock", s.outOfStock], ["Total orders", s.totalOrders], ["New orders", s.newOrders], ["Completed", s.completedOrders], ["Paid sales", kes(s.paidSales)]] as const).map(([l, v]) => (

@@ -27,6 +27,7 @@ import { Route as MarketplaceIndexRouteImport } from './routes/marketplace.index
 import { Route as ProgrammesClubRouteImport } from './routes/programmes.$club'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminInboxRouteImport } from './routes/_authenticated/admin.inbox'
+import { Route as AuthenticatedAdminLearningHubRouteImport } from './routes/_authenticated/admin.learning-hub'
 import { Route as AuthenticatedAdminMarketplaceRouteImport } from './routes/_authenticated/admin.marketplace'
 import { Route as AuthenticatedAdminProgramsRouteImport } from './routes/_authenticated/admin.programs'
 import { Route as AuthenticatedAdminShopRouteImport } from './routes/_authenticated/admin.shop'
@@ -128,6 +129,12 @@ const AuthenticatedAdminInboxRoute = AuthenticatedAdminInboxRouteImport.update({
   path: '/admin/inbox',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminLearningHubRoute =
+  AuthenticatedAdminLearningHubRouteImport.update({
+    id: '/admin/learning-hub',
+    path: '/admin/learning-hub',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminMarketplaceRoute =
   AuthenticatedAdminMarketplaceRouteImport.update({
     id: '/admin/marketplace',
@@ -205,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/programmes/$club': typeof ProgrammesClubRoute
   '/marketplace/': typeof MarketplaceIndexRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
+  '/admin/learning-hub': typeof AuthenticatedAdminLearningHubRoute
   '/admin/marketplace': typeof AuthenticatedAdminMarketplaceRoute
   '/admin/programs': typeof AuthenticatedAdminProgramsRoute
   '/admin/shop': typeof AuthenticatedAdminShopRoute
@@ -234,6 +242,7 @@ export interface FileRoutesByTo {
   '/programmes/$club': typeof ProgrammesClubRoute
   '/marketplace': typeof MarketplaceIndexRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
+  '/admin/learning-hub': typeof AuthenticatedAdminLearningHubRoute
   '/admin/marketplace': typeof AuthenticatedAdminMarketplaceRoute
   '/admin/programs': typeof AuthenticatedAdminProgramsRoute
   '/admin/shop': typeof AuthenticatedAdminShopRoute
@@ -266,6 +275,7 @@ export interface FileRoutesById {
   '/programmes/$club': typeof ProgrammesClubRoute
   '/marketplace/': typeof MarketplaceIndexRoute
   '/_authenticated/admin/inbox': typeof AuthenticatedAdminInboxRoute
+  '/_authenticated/admin/learning-hub': typeof AuthenticatedAdminLearningHubRoute
   '/_authenticated/admin/marketplace': typeof AuthenticatedAdminMarketplaceRoute
   '/_authenticated/admin/programs': typeof AuthenticatedAdminProgramsRoute
   '/_authenticated/admin/shop': typeof AuthenticatedAdminShopRoute
@@ -298,6 +308,7 @@ export interface FileRouteTypes {
     | '/programmes/$club'
     | '/marketplace/'
     | '/admin/inbox'
+    | '/admin/learning-hub'
     | '/admin/marketplace'
     | '/admin/programs'
     | '/admin/shop'
@@ -327,6 +338,7 @@ export interface FileRouteTypes {
     | '/programmes/$club'
     | '/marketplace'
     | '/admin/inbox'
+    | '/admin/learning-hub'
     | '/admin/marketplace'
     | '/admin/programs'
     | '/admin/shop'
@@ -358,6 +370,7 @@ export interface FileRouteTypes {
     | '/programmes/$club'
     | '/marketplace/'
     | '/_authenticated/admin/inbox'
+    | '/_authenticated/admin/learning-hub'
     | '/_authenticated/admin/marketplace'
     | '/_authenticated/admin/programs'
     | '/_authenticated/admin/shop'
@@ -522,6 +535,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminInboxRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/learning-hub': {
+      id: '/_authenticated/admin/learning-hub'
+      path: '/admin/learning-hub'
+      fullPath: '/admin/learning-hub'
+      preLoaderRoute: typeof AuthenticatedAdminLearningHubRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/marketplace': {
       id: '/_authenticated/admin/marketplace'
       path: '/admin/marketplace'
@@ -605,6 +625,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedAdminInboxRoute: typeof AuthenticatedAdminInboxRoute
+  AuthenticatedAdminLearningHubRoute: typeof AuthenticatedAdminLearningHubRoute
   AuthenticatedAdminMarketplaceRoute: typeof AuthenticatedAdminMarketplaceRoute
   AuthenticatedAdminProgramsRoute: typeof AuthenticatedAdminProgramsRoute
   AuthenticatedAdminShopRoute: typeof AuthenticatedAdminShopRoute
@@ -614,6 +635,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedAdminInboxRoute: AuthenticatedAdminInboxRoute,
+  AuthenticatedAdminLearningHubRoute: AuthenticatedAdminLearningHubRoute,
   AuthenticatedAdminMarketplaceRoute: AuthenticatedAdminMarketplaceRoute,
   AuthenticatedAdminProgramsRoute: AuthenticatedAdminProgramsRoute,
   AuthenticatedAdminShopRoute: AuthenticatedAdminShopRoute,
