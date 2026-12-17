@@ -43,16 +43,43 @@ function ClubIndex() {
   return (
     <SiteLayout>
       <PageHero kicker="ChoraNami Clubs" title={`${club.name} ${club.slug === 'ai-teens' ? '' : 'Club'}`} subtitle={club.intro} image={club.cover.url}>
-        {club.comingSoon ? <span className="rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground">Coming Soon</span> : <Button asChild size="lg"><Link to="/contact" search={{ service: club.slug === 'textile-bead-art' ? club.slug : undefined }}>Book Now</Link></Button>}
+        {club.slug === 'ai-teens' ? <Button asChild size="lg"><Link to="/learn">Open the Learning Hub</Link></Button> : club.comingSoon ? <span className="rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground">Coming Soon</span> : <Button asChild size="lg"><Link to="/contact" search={{ service: club.slug === 'textile-bead-art' ? club.slug : undefined }}>Book Now</Link></Button>}
       </PageHero>
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
 
-        {club.comingSoon ? <NotifyMe /> : <Sections club={club} />}
+        {club.slug === 'ai-teens' ? <LearningHubEntry /> : club.comingSoon ? <NotifyMe /> : <Sections club={club} />}
         <GalleryStrip photos={club.photos} />
         <FaqList faqs={club.faqs} />
         {club.comingSoon ? null : <ActionRow brochureUrl={club.brochureUrl} service={club.slug === 'textile-bead-art' ? club.slug : undefined} />}
       </div>
     </SiteLayout>
+  );
+}
+
+const LEARNING_HUB_ENTRIES = [
+  { title: "Students", body: "Apply, get your place confirmed, then follow your lessons, assignments and progress in one place.", cta: "Apply as a student" },
+  { title: "Tutors", body: "Build modules and lessons, attach materials, and set assignments for your classes.", cta: "Teach with us" },
+  { title: "Reviewers", body: "Check tutors' lessons, approve them, or send them back with a clear reason.", cta: "Review lessons" },
+];
+
+function LearningHubEntry() {
+  return (
+    <section aria-labelledby="learning-hub-title" className="mb-16">
+      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold">The Learning Hub is open</p>
+      <h2 id="learning-hub-title" className="mt-2 font-display text-3xl text-brand-brown sm:text-4xl">Learn, teach and review AI for Teens</h2>
+      <p className="mt-3 max-w-2xl text-muted-foreground">Every place is confirmed by an administrator. Choose how you want to take part.</p>
+      <div className="mt-8 grid gap-5 md:grid-cols-3">
+        {LEARNING_HUB_ENTRIES.map((e) => (
+          <article key={e.title} className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-card transition hover:shadow-lg">
+            <h3 className="font-display text-2xl">{e.title}</h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{e.body}</p>
+            <Link to="/learn" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:underline">
+              {e.cta} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 

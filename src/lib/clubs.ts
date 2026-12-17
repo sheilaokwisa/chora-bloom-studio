@@ -266,7 +266,7 @@ export const CLUBS: Club[] = [
       "A future-focused programme introducing teenagers to the creative and practical possibilities of Artificial Intelligence — and how to use it responsibly. Launching soon.",
     heroImage: clubAiHero,
     accent: "turquoise",
-    comingSoon: true,
+    comingSoon: false,
     about: {
       teaches:
         "Creative AI tools, problem solving, research skills, digital literacy and responsible use of technology.",

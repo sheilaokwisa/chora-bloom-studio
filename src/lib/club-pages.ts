@@ -219,9 +219,9 @@ export const CLUB_PAGES: ClubPage[] = [
     name: "AI for Teens",
     line: "Teens learning to use AI tools to make and create.",
     intro:
-      "We are planning a club where teenagers learn how AI tools work and use them in creative projects. It is not open yet. Leave your email and we will tell you when it starts.",
+      "Teenagers learn how AI tools work and use them to make real creative projects. The Learning Hub is open: students, tutors and reviewers each have their own space, and an administrator confirms every place.",
     cover: { label: "Photo: AI for Teens" },
-    comingSoon: true,
+    comingSoon: false,
     photos: [],
     faqs: [],
     sections: [],

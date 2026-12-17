@@ -142,7 +142,11 @@ function Programs() {
                   ))}
                 </ul>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  {p.comingSoon ? (
+                  {p.slug === "ai-for-teens" ? (
+                    <Link to="/learn" className="btn-pill bg-primary text-primary-foreground shadow-glow-orange">
+                      {p.cta} <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  ) : p.comingSoon ? (
                     <Link to="/contact" className="btn-pill bg-brand-brown text-on-dark shadow-card">
                       {p.cta} <ArrowRight className="h-4 w-4" />
                     </Link>

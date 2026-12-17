@@ -71,6 +71,34 @@
       "when": 1797327644421,
       "tag": "0009_harden_selected_marketplace_access",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797446694526,
+      "tag": "0010_ensure_learning_hub_storage_bucket",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797448292213,
+      "tag": "0011_add_learning_modules_and_lessons",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797500000000,
+      "tag": "0012_learning_hub_stage2_super_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797600000000,
+      "tag": "0013_learning_hub_portals",
+      "breakpoints": true
     }
   ]
 }

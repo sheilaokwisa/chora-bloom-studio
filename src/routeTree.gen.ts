@@ -23,6 +23,8 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedLearnRouteImport } from './routes/_authenticated/learn'
+import { Route as AuthenticatedTutorRouteImport } from './routes/_authenticated/tutor'
 import { Route as MarketplaceIndexRouteImport } from './routes/marketplace.index'
 import { Route as ProgrammesClubRouteImport } from './routes/programmes.$club'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
@@ -36,6 +38,16 @@ import { Route as ClubsClubSectionRouteImport } from './routes/clubs.$club.$sect
 import { Route as MarketplaceCategorySlugRouteImport } from './routes/marketplace.category.$slug'
 import { Route as MarketplaceCreatorSlugRouteImport } from './routes/marketplace.creator.$slug'
 import { Route as MarketplaceProductSlugRouteImport } from './routes/marketplace.product.$slug'
+import { Route as AuthenticatedAdminLearningHubIndexRouteImport } from './routes/_authenticated/admin.learning-hub.index'
+import { Route as AuthenticatedAdminLearningHubAssignmentsRouteImport } from './routes/_authenticated/admin.learning-hub.assignments'
+import { Route as AuthenticatedAdminLearningHubAttendanceRouteImport } from './routes/_authenticated/admin.learning-hub.attendance'
+import { Route as AuthenticatedAdminLearningHubClassesRouteImport } from './routes/_authenticated/admin.learning-hub.classes'
+import { Route as AuthenticatedAdminLearningHubFacilitatorsRouteImport } from './routes/_authenticated/admin.learning-hub.facilitators'
+import { Route as AuthenticatedAdminLearningHubLearnersRouteImport } from './routes/_authenticated/admin.learning-hub.learners'
+import { Route as AuthenticatedAdminLearningHubModulesRouteImport } from './routes/_authenticated/admin.learning-hub.modules'
+import { Route as AuthenticatedAdminLearningHubProgressRouteImport } from './routes/_authenticated/admin.learning-hub.progress'
+import { Route as AuthenticatedAdminLearningHubRequestsRouteImport } from './routes/_authenticated/admin.learning-hub.requests'
+import { Route as AuthenticatedAdminLearningHubSchoolsRouteImport } from './routes/_authenticated/admin.learning-hub.schools'
 import { Route as ApiPublicGalleryImagePathRouteImport } from './routes/api/public/gallery-image.$path'
 import { Route as ApiPublicMarketplaceImagePathRouteImport } from './routes/api/public/marketplace-image.$path'
 import { Route as ApiPublicShopImagePathRouteImport } from './routes/api/public/shop-image.$path'
@@ -109,6 +121,16 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedLearnRoute = AuthenticatedLearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTutorRoute = AuthenticatedTutorRouteImport.update({
+  id: '/tutor',
+  path: '/tutor',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const MarketplaceIndexRoute = MarketplaceIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -177,6 +199,66 @@ const MarketplaceProductSlugRoute = MarketplaceProductSlugRouteImport.update({
   path: '/product/$slug',
   getParentRoute: () => MarketplaceRoute,
 } as any)
+const AuthenticatedAdminLearningHubIndexRoute =
+  AuthenticatedAdminLearningHubIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAdminLearningHubRoute,
+  } as any)
+const AuthenticatedAdminLearningHubAssignmentsRoute =
+  AuthenticatedAdminLearningHubAssignmentsRouteImport.update({
+    id: '/assignments',
+    path: '/assignments',
+    getParentRoute: () => AuthenticatedAdminLearningHubRoute,
+  } as any)
+const AuthenticatedAdminLearningHubAttendanceRoute =
+  AuthenticatedAdminLearningHubAttendanceRouteImport.update({
+    id: '/attendance',
+    path: '/attendance',
+    getParentRoute: () => AuthenticatedAdminLearningHubRoute,
+  } as any)
+const AuthenticatedAdminLearningHubClassesRoute =
+  AuthenticatedAdminLearningHubClassesRouteImport.update({
+    id: '/classes',
+    path: '/classes',
+    getParentRoute: () => AuthenticatedAdminLearningHubRoute,
+  } as any)
+const AuthenticatedAdminLearningHubFacilitatorsRoute =
+  AuthenticatedAdminLearningHubFacilitatorsRouteImport.update({
+    id: '/facilitators',
+    path: '/facilitators',
+    getParentRoute: () => AuthenticatedAdminLearningHubRoute,
+  } as any)
+const AuthenticatedAdminLearningHubLearnersRoute =
+  AuthenticatedAdminLearningHubLearnersRouteImport.update({
+    id: '/learners',
+    path: '/learners',
+    getParentRoute: () => AuthenticatedAdminLearningHubRoute,
+  } as any)
+const AuthenticatedAdminLearningHubModulesRoute =
+  AuthenticatedAdminLearningHubModulesRouteImport.update({
+    id: '/modules',
+    path: '/modules',
+    getParentRoute: () => AuthenticatedAdminLearningHubRoute,
+  } as any)
+const AuthenticatedAdminLearningHubProgressRoute =
+  AuthenticatedAdminLearningHubProgressRouteImport.update({
+    id: '/progress',
+    path: '/progress',
+    getParentRoute: () => AuthenticatedAdminLearningHubRoute,
+  } as any)
+const AuthenticatedAdminLearningHubRequestsRoute =
+  AuthenticatedAdminLearningHubRequestsRouteImport.update({
+    id: '/requests',
+    path: '/requests',
+    getParentRoute: () => AuthenticatedAdminLearningHubRoute,
+  } as any)
+const AuthenticatedAdminLearningHubSchoolsRoute =
+  AuthenticatedAdminLearningHubSchoolsRouteImport.update({
+    id: '/schools',
+    path: '/schools',
+    getParentRoute: () => AuthenticatedAdminLearningHubRoute,
+  } as any)
 const ApiPublicGalleryImagePathRoute =
   ApiPublicGalleryImagePathRouteImport.update({
     id: '/api/public/gallery-image/$path',
@@ -209,10 +291,12 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/learn': typeof AuthenticatedLearnRoute
+  '/tutor': typeof AuthenticatedTutorRoute
   '/programmes/$club': typeof ProgrammesClubRoute
   '/marketplace/': typeof MarketplaceIndexRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
-  '/admin/learning-hub': typeof AuthenticatedAdminLearningHubRoute
+  '/admin/learning-hub': typeof AuthenticatedAdminLearningHubRouteWithChildren
   '/admin/marketplace': typeof AuthenticatedAdminMarketplaceRoute
   '/admin/programs': typeof AuthenticatedAdminProgramsRoute
   '/admin/shop': typeof AuthenticatedAdminShopRoute
@@ -222,9 +306,19 @@ export interface FileRoutesByFullPath {
   '/marketplace/product/$slug': typeof MarketplaceProductSlugRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/clubs/$club/': typeof ClubsClubIndexRoute
+  '/admin/learning-hub/assignments': typeof AuthenticatedAdminLearningHubAssignmentsRoute
+  '/admin/learning-hub/attendance': typeof AuthenticatedAdminLearningHubAttendanceRoute
+  '/admin/learning-hub/classes': typeof AuthenticatedAdminLearningHubClassesRoute
+  '/admin/learning-hub/facilitators': typeof AuthenticatedAdminLearningHubFacilitatorsRoute
+  '/admin/learning-hub/learners': typeof AuthenticatedAdminLearningHubLearnersRoute
+  '/admin/learning-hub/modules': typeof AuthenticatedAdminLearningHubModulesRoute
+  '/admin/learning-hub/progress': typeof AuthenticatedAdminLearningHubProgressRoute
+  '/admin/learning-hub/requests': typeof AuthenticatedAdminLearningHubRequestsRoute
+  '/admin/learning-hub/schools': typeof AuthenticatedAdminLearningHubSchoolsRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
   '/api/public/marketplace-image/$path': typeof ApiPublicMarketplaceImagePathRoute
   '/api/public/shop-image/$path': typeof ApiPublicShopImagePathRoute
+  '/admin/learning-hub/': typeof AuthenticatedAdminLearningHubIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -239,10 +333,11 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/learn': typeof AuthenticatedLearnRoute
+  '/tutor': typeof AuthenticatedTutorRoute
   '/programmes/$club': typeof ProgrammesClubRoute
   '/marketplace': typeof MarketplaceIndexRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
-  '/admin/learning-hub': typeof AuthenticatedAdminLearningHubRoute
   '/admin/marketplace': typeof AuthenticatedAdminMarketplaceRoute
   '/admin/programs': typeof AuthenticatedAdminProgramsRoute
   '/admin/shop': typeof AuthenticatedAdminShopRoute
@@ -252,9 +347,19 @@ export interface FileRoutesByTo {
   '/marketplace/product/$slug': typeof MarketplaceProductSlugRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/clubs/$club': typeof ClubsClubIndexRoute
+  '/admin/learning-hub/assignments': typeof AuthenticatedAdminLearningHubAssignmentsRoute
+  '/admin/learning-hub/attendance': typeof AuthenticatedAdminLearningHubAttendanceRoute
+  '/admin/learning-hub/classes': typeof AuthenticatedAdminLearningHubClassesRoute
+  '/admin/learning-hub/facilitators': typeof AuthenticatedAdminLearningHubFacilitatorsRoute
+  '/admin/learning-hub/learners': typeof AuthenticatedAdminLearningHubLearnersRoute
+  '/admin/learning-hub/modules': typeof AuthenticatedAdminLearningHubModulesRoute
+  '/admin/learning-hub/progress': typeof AuthenticatedAdminLearningHubProgressRoute
+  '/admin/learning-hub/requests': typeof AuthenticatedAdminLearningHubRequestsRoute
+  '/admin/learning-hub/schools': typeof AuthenticatedAdminLearningHubSchoolsRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
   '/api/public/marketplace-image/$path': typeof ApiPublicMarketplaceImagePathRoute
   '/api/public/shop-image/$path': typeof ApiPublicShopImagePathRoute
+  '/admin/learning-hub': typeof AuthenticatedAdminLearningHubIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -272,10 +377,12 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/learn': typeof AuthenticatedLearnRoute
+  '/_authenticated/tutor': typeof AuthenticatedTutorRoute
   '/programmes/$club': typeof ProgrammesClubRoute
   '/marketplace/': typeof MarketplaceIndexRoute
   '/_authenticated/admin/inbox': typeof AuthenticatedAdminInboxRoute
-  '/_authenticated/admin/learning-hub': typeof AuthenticatedAdminLearningHubRoute
+  '/_authenticated/admin/learning-hub': typeof AuthenticatedAdminLearningHubRouteWithChildren
   '/_authenticated/admin/marketplace': typeof AuthenticatedAdminMarketplaceRoute
   '/_authenticated/admin/programs': typeof AuthenticatedAdminProgramsRoute
   '/_authenticated/admin/shop': typeof AuthenticatedAdminShopRoute
@@ -285,9 +392,19 @@ export interface FileRoutesById {
   '/marketplace/product/$slug': typeof MarketplaceProductSlugRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/clubs/$club/': typeof ClubsClubIndexRoute
+  '/_authenticated/admin/learning-hub/assignments': typeof AuthenticatedAdminLearningHubAssignmentsRoute
+  '/_authenticated/admin/learning-hub/attendance': typeof AuthenticatedAdminLearningHubAttendanceRoute
+  '/_authenticated/admin/learning-hub/classes': typeof AuthenticatedAdminLearningHubClassesRoute
+  '/_authenticated/admin/learning-hub/facilitators': typeof AuthenticatedAdminLearningHubFacilitatorsRoute
+  '/_authenticated/admin/learning-hub/learners': typeof AuthenticatedAdminLearningHubLearnersRoute
+  '/_authenticated/admin/learning-hub/modules': typeof AuthenticatedAdminLearningHubModulesRoute
+  '/_authenticated/admin/learning-hub/progress': typeof AuthenticatedAdminLearningHubProgressRoute
+  '/_authenticated/admin/learning-hub/requests': typeof AuthenticatedAdminLearningHubRequestsRoute
+  '/_authenticated/admin/learning-hub/schools': typeof AuthenticatedAdminLearningHubSchoolsRoute
   '/api/public/gallery-image/$path': typeof ApiPublicGalleryImagePathRoute
   '/api/public/marketplace-image/$path': typeof ApiPublicMarketplaceImagePathRoute
   '/api/public/shop-image/$path': typeof ApiPublicShopImagePathRoute
+  '/_authenticated/admin/learning-hub/': typeof AuthenticatedAdminLearningHubIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -305,6 +422,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/testimonials'
     | '/dashboard'
+    | '/learn'
+    | '/tutor'
     | '/programmes/$club'
     | '/marketplace/'
     | '/admin/inbox'
@@ -318,9 +437,19 @@ export interface FileRouteTypes {
     | '/marketplace/product/$slug'
     | '/admin/'
     | '/clubs/$club/'
+    | '/admin/learning-hub/assignments'
+    | '/admin/learning-hub/attendance'
+    | '/admin/learning-hub/classes'
+    | '/admin/learning-hub/facilitators'
+    | '/admin/learning-hub/learners'
+    | '/admin/learning-hub/modules'
+    | '/admin/learning-hub/progress'
+    | '/admin/learning-hub/requests'
+    | '/admin/learning-hub/schools'
     | '/api/public/gallery-image/$path'
     | '/api/public/marketplace-image/$path'
     | '/api/public/shop-image/$path'
+    | '/admin/learning-hub/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -335,10 +464,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/testimonials'
     | '/dashboard'
+    | '/learn'
+    | '/tutor'
     | '/programmes/$club'
     | '/marketplace'
     | '/admin/inbox'
-    | '/admin/learning-hub'
     | '/admin/marketplace'
     | '/admin/programs'
     | '/admin/shop'
@@ -348,9 +478,19 @@ export interface FileRouteTypes {
     | '/marketplace/product/$slug'
     | '/admin'
     | '/clubs/$club'
+    | '/admin/learning-hub/assignments'
+    | '/admin/learning-hub/attendance'
+    | '/admin/learning-hub/classes'
+    | '/admin/learning-hub/facilitators'
+    | '/admin/learning-hub/learners'
+    | '/admin/learning-hub/modules'
+    | '/admin/learning-hub/progress'
+    | '/admin/learning-hub/requests'
+    | '/admin/learning-hub/schools'
     | '/api/public/gallery-image/$path'
     | '/api/public/marketplace-image/$path'
     | '/api/public/shop-image/$path'
+    | '/admin/learning-hub'
   id:
     | '__root__'
     | '/'
@@ -367,6 +507,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/testimonials'
     | '/_authenticated/dashboard'
+    | '/_authenticated/learn'
+    | '/_authenticated/tutor'
     | '/programmes/$club'
     | '/marketplace/'
     | '/_authenticated/admin/inbox'
@@ -380,9 +522,19 @@ export interface FileRouteTypes {
     | '/marketplace/product/$slug'
     | '/_authenticated/admin/'
     | '/clubs/$club/'
+    | '/_authenticated/admin/learning-hub/assignments'
+    | '/_authenticated/admin/learning-hub/attendance'
+    | '/_authenticated/admin/learning-hub/classes'
+    | '/_authenticated/admin/learning-hub/facilitators'
+    | '/_authenticated/admin/learning-hub/learners'
+    | '/_authenticated/admin/learning-hub/modules'
+    | '/_authenticated/admin/learning-hub/progress'
+    | '/_authenticated/admin/learning-hub/requests'
+    | '/_authenticated/admin/learning-hub/schools'
     | '/api/public/gallery-image/$path'
     | '/api/public/marketplace-image/$path'
     | '/api/public/shop-image/$path'
+    | '/_authenticated/admin/learning-hub/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -507,6 +659,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/learn': {
+      id: '/_authenticated/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof AuthenticatedLearnRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tutor': {
+      id: '/_authenticated/tutor'
+      path: '/tutor'
+      fullPath: '/tutor'
+      preLoaderRoute: typeof AuthenticatedTutorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/marketplace/': {
       id: '/marketplace/'
       path: '/'
@@ -598,6 +764,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketplaceProductSlugRouteImport
       parentRoute: typeof MarketplaceRoute
     }
+    '/_authenticated/admin/learning-hub/': {
+      id: '/_authenticated/admin/learning-hub/'
+      path: '/'
+      fullPath: '/admin/learning-hub/'
+      preLoaderRoute: typeof AuthenticatedAdminLearningHubIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminLearningHubRoute
+    }
+    '/_authenticated/admin/learning-hub/assignments': {
+      id: '/_authenticated/admin/learning-hub/assignments'
+      path: '/assignments'
+      fullPath: '/admin/learning-hub/assignments'
+      preLoaderRoute: typeof AuthenticatedAdminLearningHubAssignmentsRouteImport
+      parentRoute: typeof AuthenticatedAdminLearningHubRoute
+    }
+    '/_authenticated/admin/learning-hub/attendance': {
+      id: '/_authenticated/admin/learning-hub/attendance'
+      path: '/attendance'
+      fullPath: '/admin/learning-hub/attendance'
+      preLoaderRoute: typeof AuthenticatedAdminLearningHubAttendanceRouteImport
+      parentRoute: typeof AuthenticatedAdminLearningHubRoute
+    }
+    '/_authenticated/admin/learning-hub/classes': {
+      id: '/_authenticated/admin/learning-hub/classes'
+      path: '/classes'
+      fullPath: '/admin/learning-hub/classes'
+      preLoaderRoute: typeof AuthenticatedAdminLearningHubClassesRouteImport
+      parentRoute: typeof AuthenticatedAdminLearningHubRoute
+    }
+    '/_authenticated/admin/learning-hub/facilitators': {
+      id: '/_authenticated/admin/learning-hub/facilitators'
+      path: '/facilitators'
+      fullPath: '/admin/learning-hub/facilitators'
+      preLoaderRoute: typeof AuthenticatedAdminLearningHubFacilitatorsRouteImport
+      parentRoute: typeof AuthenticatedAdminLearningHubRoute
+    }
+    '/_authenticated/admin/learning-hub/learners': {
+      id: '/_authenticated/admin/learning-hub/learners'
+      path: '/learners'
+      fullPath: '/admin/learning-hub/learners'
+      preLoaderRoute: typeof AuthenticatedAdminLearningHubLearnersRouteImport
+      parentRoute: typeof AuthenticatedAdminLearningHubRoute
+    }
+    '/_authenticated/admin/learning-hub/modules': {
+      id: '/_authenticated/admin/learning-hub/modules'
+      path: '/modules'
+      fullPath: '/admin/learning-hub/modules'
+      preLoaderRoute: typeof AuthenticatedAdminLearningHubModulesRouteImport
+      parentRoute: typeof AuthenticatedAdminLearningHubRoute
+    }
+    '/_authenticated/admin/learning-hub/progress': {
+      id: '/_authenticated/admin/learning-hub/progress'
+      path: '/progress'
+      fullPath: '/admin/learning-hub/progress'
+      preLoaderRoute: typeof AuthenticatedAdminLearningHubProgressRouteImport
+      parentRoute: typeof AuthenticatedAdminLearningHubRoute
+    }
+    '/_authenticated/admin/learning-hub/requests': {
+      id: '/_authenticated/admin/learning-hub/requests'
+      path: '/requests'
+      fullPath: '/admin/learning-hub/requests'
+      preLoaderRoute: typeof AuthenticatedAdminLearningHubRequestsRouteImport
+      parentRoute: typeof AuthenticatedAdminLearningHubRoute
+    }
+    '/_authenticated/admin/learning-hub/schools': {
+      id: '/_authenticated/admin/learning-hub/schools'
+      path: '/schools'
+      fullPath: '/admin/learning-hub/schools'
+      preLoaderRoute: typeof AuthenticatedAdminLearningHubSchoolsRouteImport
+      parentRoute: typeof AuthenticatedAdminLearningHubRoute
+    }
     '/api/public/gallery-image/$path': {
       id: '/api/public/gallery-image/$path'
       path: '/api/public/gallery-image/$path'
@@ -622,10 +858,54 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAdminLearningHubRouteChildren {
+  AuthenticatedAdminLearningHubAssignmentsRoute: typeof AuthenticatedAdminLearningHubAssignmentsRoute
+  AuthenticatedAdminLearningHubAttendanceRoute: typeof AuthenticatedAdminLearningHubAttendanceRoute
+  AuthenticatedAdminLearningHubClassesRoute: typeof AuthenticatedAdminLearningHubClassesRoute
+  AuthenticatedAdminLearningHubFacilitatorsRoute: typeof AuthenticatedAdminLearningHubFacilitatorsRoute
+  AuthenticatedAdminLearningHubLearnersRoute: typeof AuthenticatedAdminLearningHubLearnersRoute
+  AuthenticatedAdminLearningHubModulesRoute: typeof AuthenticatedAdminLearningHubModulesRoute
+  AuthenticatedAdminLearningHubProgressRoute: typeof AuthenticatedAdminLearningHubProgressRoute
+  AuthenticatedAdminLearningHubRequestsRoute: typeof AuthenticatedAdminLearningHubRequestsRoute
+  AuthenticatedAdminLearningHubSchoolsRoute: typeof AuthenticatedAdminLearningHubSchoolsRoute
+  AuthenticatedAdminLearningHubIndexRoute: typeof AuthenticatedAdminLearningHubIndexRoute
+}
+
+const AuthenticatedAdminLearningHubRouteChildren: AuthenticatedAdminLearningHubRouteChildren =
+  {
+    AuthenticatedAdminLearningHubAssignmentsRoute:
+      AuthenticatedAdminLearningHubAssignmentsRoute,
+    AuthenticatedAdminLearningHubAttendanceRoute:
+      AuthenticatedAdminLearningHubAttendanceRoute,
+    AuthenticatedAdminLearningHubClassesRoute:
+      AuthenticatedAdminLearningHubClassesRoute,
+    AuthenticatedAdminLearningHubFacilitatorsRoute:
+      AuthenticatedAdminLearningHubFacilitatorsRoute,
+    AuthenticatedAdminLearningHubLearnersRoute:
+      AuthenticatedAdminLearningHubLearnersRoute,
+    AuthenticatedAdminLearningHubModulesRoute:
+      AuthenticatedAdminLearningHubModulesRoute,
+    AuthenticatedAdminLearningHubProgressRoute:
+      AuthenticatedAdminLearningHubProgressRoute,
+    AuthenticatedAdminLearningHubRequestsRoute:
+      AuthenticatedAdminLearningHubRequestsRoute,
+    AuthenticatedAdminLearningHubSchoolsRoute:
+      AuthenticatedAdminLearningHubSchoolsRoute,
+    AuthenticatedAdminLearningHubIndexRoute:
+      AuthenticatedAdminLearningHubIndexRoute,
+  }
+
+const AuthenticatedAdminLearningHubRouteWithChildren =
+  AuthenticatedAdminLearningHubRoute._addFileChildren(
+    AuthenticatedAdminLearningHubRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedLearnRoute: typeof AuthenticatedLearnRoute
+  AuthenticatedTutorRoute: typeof AuthenticatedTutorRoute
   AuthenticatedAdminInboxRoute: typeof AuthenticatedAdminInboxRoute
-  AuthenticatedAdminLearningHubRoute: typeof AuthenticatedAdminLearningHubRoute
+  AuthenticatedAdminLearningHubRoute: typeof AuthenticatedAdminLearningHubRouteWithChildren
   AuthenticatedAdminMarketplaceRoute: typeof AuthenticatedAdminMarketplaceRoute
   AuthenticatedAdminProgramsRoute: typeof AuthenticatedAdminProgramsRoute
   AuthenticatedAdminShopRoute: typeof AuthenticatedAdminShopRoute
@@ -634,8 +914,11 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedLearnRoute: AuthenticatedLearnRoute,
+  AuthenticatedTutorRoute: AuthenticatedTutorRoute,
   AuthenticatedAdminInboxRoute: AuthenticatedAdminInboxRoute,
-  AuthenticatedAdminLearningHubRoute: AuthenticatedAdminLearningHubRoute,
+  AuthenticatedAdminLearningHubRoute:
+    AuthenticatedAdminLearningHubRouteWithChildren,
   AuthenticatedAdminMarketplaceRoute: AuthenticatedAdminMarketplaceRoute,
   AuthenticatedAdminProgramsRoute: AuthenticatedAdminProgramsRoute,
   AuthenticatedAdminShopRoute: AuthenticatedAdminShopRoute,
