@@ -26,6 +26,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedLearnRouteImport } from './routes/_authenticated/learn'
 import { Route as AuthenticatedTutorRouteImport } from './routes/_authenticated/tutor'
 import { Route as MarketplaceIndexRouteImport } from './routes/marketplace.index'
+import { Route as PreviewLearningHubRouteImport } from './routes/preview.learning-hub'
 import { Route as ProgrammesClubRouteImport } from './routes/programmes.$club'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminInboxRouteImport } from './routes/_authenticated/admin.inbox'
@@ -135,6 +136,11 @@ const MarketplaceIndexRoute = MarketplaceIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => MarketplaceRoute,
+} as any)
+const PreviewLearningHubRoute = PreviewLearningHubRouteImport.update({
+  id: '/preview/learning-hub',
+  path: '/preview/learning-hub',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProgrammesClubRoute = ProgrammesClubRouteImport.update({
   id: '/programmes/$club',
@@ -293,6 +299,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/learn': typeof AuthenticatedLearnRoute
   '/tutor': typeof AuthenticatedTutorRoute
+  '/preview/learning-hub': typeof PreviewLearningHubRoute
   '/programmes/$club': typeof ProgrammesClubRoute
   '/marketplace/': typeof MarketplaceIndexRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
@@ -335,6 +342,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/learn': typeof AuthenticatedLearnRoute
   '/tutor': typeof AuthenticatedTutorRoute
+  '/preview/learning-hub': typeof PreviewLearningHubRoute
   '/programmes/$club': typeof ProgrammesClubRoute
   '/marketplace': typeof MarketplaceIndexRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
@@ -379,6 +387,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/learn': typeof AuthenticatedLearnRoute
   '/_authenticated/tutor': typeof AuthenticatedTutorRoute
+  '/preview/learning-hub': typeof PreviewLearningHubRoute
   '/programmes/$club': typeof ProgrammesClubRoute
   '/marketplace/': typeof MarketplaceIndexRoute
   '/_authenticated/admin/inbox': typeof AuthenticatedAdminInboxRoute
@@ -424,6 +433,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/learn'
     | '/tutor'
+    | '/preview/learning-hub'
     | '/programmes/$club'
     | '/marketplace/'
     | '/admin/inbox'
@@ -466,6 +476,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/learn'
     | '/tutor'
+    | '/preview/learning-hub'
     | '/programmes/$club'
     | '/marketplace'
     | '/admin/inbox'
@@ -509,6 +520,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/learn'
     | '/_authenticated/tutor'
+    | '/preview/learning-hub'
     | '/programmes/$club'
     | '/marketplace/'
     | '/_authenticated/admin/inbox'
@@ -551,6 +563,7 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TestimonialsRoute: typeof TestimonialsRoute
+  PreviewLearningHubRoute: typeof PreviewLearningHubRoute
   ProgrammesClubRoute: typeof ProgrammesClubRoute
   ClubsClubSectionRoute: typeof ClubsClubSectionRoute
   ClubsClubIndexRoute: typeof ClubsClubIndexRoute
@@ -679,6 +692,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/marketplace/'
       preLoaderRoute: typeof MarketplaceIndexRouteImport
       parentRoute: typeof MarketplaceRoute
+    }
+    '/preview/learning-hub': {
+      id: '/preview/learning-hub'
+      path: '/preview/learning-hub'
+      fullPath: '/preview/learning-hub'
+      preLoaderRoute: typeof PreviewLearningHubRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/programmes/$club': {
       id: '/programmes/$club'
@@ -960,6 +980,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TestimonialsRoute: TestimonialsRoute,
+  PreviewLearningHubRoute: PreviewLearningHubRoute,
   ProgrammesClubRoute: ProgrammesClubRoute,
   ClubsClubSectionRoute: ClubsClubSectionRoute,
   ClubsClubIndexRoute: ClubsClubIndexRoute,

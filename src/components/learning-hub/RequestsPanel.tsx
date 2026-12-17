@@ -15,7 +15,7 @@ import { HUB_AREAS } from "./content";
 
 const area = HUB_AREAS.find((a) => a.to.endsWith("/requests"))!;
 type Status = "pending" | "approved" | "rejected";
-type Request = {
+export type Request = {
   id: string;
   requestedRole: "student" | "tutor" | "reviewer";
   displayName: string;
@@ -32,24 +32,28 @@ type Request = {
   createdAt: string;
 };
 
+const PREVIEW_SCHOOLS = [{ id: "nairobi-academy", name: "Nairobi Academy", status: "active" }];
+
 const ROLE_LABEL = { student: "Student", tutor: "Tutor", reviewer: "Reviewer" } as const;
 
-export function RequestsPanel() {
+/** `preview` supplies sample rows and skips the server calls (preview route only). */
+export function RequestsPanel({ preview }: { preview?: Request[] }) {
   const queryClient = useQueryClient();
   const [status, setStatus] = useState<Status>("pending");
   const listFn = useServerFn(listAccessRequests);
   const schoolsFn = useServerFn(listSchools);
   const q = useQuery({
+    enabled: !preview,
     queryKey: ["learning-requests", status],
     queryFn: () => listFn({ data: { status } }),
   });
-  const schoolsQ = useQuery({ queryKey: ["learning-schools"], queryFn: () => schoolsFn() });
+  const schoolsQ = useQuery({ queryKey: ["learning-schools"], queryFn: () => schoolsFn(), enabled: !preview });
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: ["learning-requests"] });
     queryClient.invalidateQueries({ queryKey: ["learning-overview"] });
   };
-  const rows = (q.data ?? []) as Request[];
-  const schools = (schoolsQ.data ?? []) as { id: string; name: string; status: string }[];
+  const rows = (preview ?? q.data ?? []) as Request[];
+  const schools = (schoolsQ.data ?? (preview ? PREVIEW_SCHOOLS : [])) as { id: string; name: string; status: string }[];
 
   return (
     <div className="space-y-8">

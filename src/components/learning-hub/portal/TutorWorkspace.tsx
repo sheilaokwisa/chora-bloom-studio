@@ -35,8 +35,16 @@ type Lesson = {
   reviewNotes: string | null;
   isAuthor: boolean;
 };
-type Module = { id: string; title: string; description: string; role: string; lessons: Lesson[] };
-type Workspace = {
+type Module = {
+  id: string;
+  title: string;
+  description: string;
+  programSlug: string | null;
+  status: string;
+  role: string;
+  lessons: Lesson[];
+};
+export type Workspace = {
   modules: Module[];
   classes: { id: string; name: string }[];
   assignments: {
@@ -52,15 +60,16 @@ type Workspace = {
   }[];
 };
 
-export function TutorWorkspace() {
+/** `preview` supplies sample data and skips the server call (preview route only). */
+export function TutorWorkspace({ preview }: { preview?: Workspace }) {
   const queryClient = useQueryClient();
   const fn = useServerFn(getTutorWorkspace);
-  const q = useQuery({ queryKey: ["tutor-workspace"], queryFn: () => fn() });
+  const q = useQuery({ queryKey: ["tutor-workspace"], queryFn: () => fn(), enabled: !preview });
   const [moduleId, setModuleId] = useState<string | null>(null);
 
-  if (q.isLoading) return <Loading />;
-  if (q.error) return <ErrorNote error={q.error} />;
-  const ws = q.data as Workspace;
+  if (!preview && q.isLoading) return <Loading />;
+  if (!preview && q.error) return <ErrorNote error={q.error} />;
+  const ws = (preview ?? q.data) as Workspace;
   if (ws.modules.length === 0) {
     return (
       <EmptyState>

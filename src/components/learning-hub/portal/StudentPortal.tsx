@@ -9,7 +9,7 @@ import { formatDate, nativeFieldClass } from "../format";
 import { StatusBadge } from "../StatusBadge";
 
 type Tab = "overview" | "lessons" | "assignments" | "profile";
-type Portal = Exclude<Awaited<ReturnType<typeof getStudentPortal>>, { learner: null }>;
+export type Portal = Exclude<Awaited<ReturnType<typeof getStudentPortal>>, { learner: null }>;
 
 const TABS: { id: Tab; label: string; Icon: typeof BookOpen }[] = [
   { id: "overview", label: "Overview", Icon: CheckCircle2 },
@@ -18,14 +18,15 @@ const TABS: { id: Tab; label: string; Icon: typeof BookOpen }[] = [
   { id: "profile", label: "Profile", Icon: UserRound },
 ];
 
-export function StudentPortal() {
+/** `preview` supplies sample data and skips the server call (preview route only). */
+export function StudentPortal({ preview }: { preview?: Portal }) {
   const [tab, setTab] = useState<Tab>("overview");
   const fn = useServerFn(getStudentPortal);
-  const q = useQuery({ queryKey: ["learn-portal"], queryFn: () => fn() });
+  const q = useQuery({ queryKey: ["learn-portal"], queryFn: () => fn(), enabled: !preview });
 
-  if (q.isLoading) return <Loading />;
-  if (q.error) return <ErrorNote error={q.error} />;
-  const data = q.data as Portal | undefined;
+  if (!preview && q.isLoading) return <Loading />;
+  if (!preview && q.error) return <ErrorNote error={q.error} />;
+  const data = (preview ?? q.data) as Portal | undefined;
   if (!data?.learner) return null;
 
   return (
