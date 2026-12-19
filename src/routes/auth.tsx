@@ -29,6 +29,7 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [pending, setPending] = useState(false);
+  const [awaitingEmail, setAwaitingEmail] = useState<string | null>(null);
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
@@ -41,13 +42,19 @@ function AuthPage() {
     setPending(true);
     try {
       if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
+        const { data: result, error } = await supabase.auth.signUp({
           email,
           password,
           options: { emailRedirectTo: `${window.location.origin}/auth` },
         });
         if (error) throw error;
-        toast.success("Account created! Check your email if confirmation is required.");
+        if (result.session) {
+          toast.success("Account created. Welcome!");
+          navigate({ to: "/learn" });
+        } else {
+          setAwaitingEmail(email);
+          toast.message("Confirm your email to finish signing up.");
+        }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -110,6 +117,31 @@ function AuthPage() {
             <div className="h-px flex-1 bg-brand-brown/15" /> OR <div className="h-px flex-1 bg-brand-brown/15" />
           </div>
 
+          {awaitingEmail ? (
+            <div role="status" className="space-y-3 rounded-2xl border border-amber-300/70 bg-amber-50/70 p-5 text-sm text-brand-brown">
+              <p className="font-medium">Confirm your email to continue</p>
+              <p>
+                We sent a confirmation link to <span className="font-mono">{awaitingEmail}</span>. It can take a few minutes and may land in spam.
+                If nothing arrives, the project's email settings may need changing: an administrator can confirm the account directly.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  className="btn-pill bg-gradient-button text-white"
+                  onClick={async () => {
+                    const { error } = await supabase.auth.resend({ type: "signup", email: awaitingEmail, options: { emailRedirectTo: `${window.location.origin}/auth` } });
+                    if (error) toast.error(error.message);
+                    else toast.success("Confirmation email sent again.");
+                  }}
+                >
+                  Resend email
+                </button>
+                <button type="button" className="btn-pill border border-border bg-card" onClick={() => { setAwaitingEmail(null); setMode("signin"); }}>
+                  I have confirmed, sign in
+                </button>
+              </div>
+            </div>
+          ) : null}
           <form onSubmit={handleEmail} className="space-y-4">
             <div className="relative">
               <Mail className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-brand-brown/50" />

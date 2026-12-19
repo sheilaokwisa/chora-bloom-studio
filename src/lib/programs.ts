@@ -178,14 +178,14 @@ export const PROGRAMS: Program[] = [
       "Innovation mindset",
       "Responsible use of technology",
     ],
-    cta: "Coming Soon — Register Interest",
+    cta: "Open the Learning Hub",
     Icon: Sparkles,
     color: "turquoise",
     image: aiForTeens,
-    badge: "Coming Soon",
+    badge: "Now open",
     emoji: "🤖",
     hue: "from-brand-turquoise to-brand-purple",
-    comingSoon: true,
+    comingSoon: false,
   },
 ];
 
